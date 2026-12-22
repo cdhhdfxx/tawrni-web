@@ -215,11 +215,14 @@ img:'M4 4h16v16H4zM4 16l5-5 4 4 3-3 4 4M15 9h.01'
 };
 const AONLY=['chart','settings','plus','up','down','menu','sun','upload'];
 Object.assign(P,{chart:'M4 20V10M10 20V4M16 20v-7M22 20H2',settings:'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z',plus:'M12 5v14M5 12h14',up:'M18 15l-6-6-6 6',down:'M6 9l6 6 6-6',menu:'M4 6h16M4 12h16M4 18h16',sun:'M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10zM12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4',upload:'M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12'});
-const REPO={owner:'cdhhdfxx',repo:'tawrni-web',file:'catalog.json',live:'gh-pages',mirror:'main'};
+// مصدر نشر واحد: فرع gh-pages (الذي يقرأ منه الموقع والتطبيق). سكربت النشر يأخذ catalog.json من هذا الفرع.
+const REPO={owner:'cdhhdfxx',repo:'tawrni-web',file:'catalog.json',live:'gh-pages'};
 const API='https://api.github.com';
 const DK='tawrni.admin.draft',BK='tawrni.admin.base';
 const SITE=location.href.replace(/admin\/?(index\.html)?(\?.*)?(#.*)?$/,'');
-let TOKEN=sessionStorage.getItem('tw.tok')||localStorage.getItem('tw.tok')||'';
+// الرمز يُحفظ في جلسة المتصفح فقط ويُمسح بإغلاقها. لا يُحفظ على الجهاز أبداً.
+try{localStorage.removeItem('tw.tok')}catch(e){}
+let TOKEN=sessionStorage.getItem('tw.tok')||'';let TOKINFO={};
 let ME=null,PERM=null,LIVE=null,SHA={},D=null,LOGS=null,COLLAB=null,ERR='';
 const UI={sec:'overview',lang:localStorage.getItem('tw.alang')||'ar',theme:localStorage.getItem('tw.atheme')||'auto',dr:null,menu:false,openQ:-1,calc:{a:'trading',b:'ai'}};
 const L=(ar,en)=>UI.lang==='en'?en:ar;
@@ -233,6 +236,7 @@ const fname=k=>D&&D.fields[k]?(UI.lang==='en'&&D.fields[k].en_t||D.fields[k].t):
 /* ---------- GitHub API: صلاحيات حقيقية يتحقق منها خادم GitHub ---------- */
 async function gh(path,opt={},tok=TOKEN){
  const r=await fetch(API+path,Object.assign({},opt,{headers:Object.assign({'Accept':'application/vnd.github+json','Authorization':'Bearer '+tok,'X-GitHub-Api-Version':'2022-11-28'},opt.body?{'Content-Type':'application/json'}:{})}));
+ const ex=r.headers.get('github-authentication-token-expiration');if(path==='/user')TOKINFO.exp=ex||'';
  if(!r.ok){const e=new Error('gh '+r.status);e.status=r.status;try{e.body=await r.json()}catch(x){}throw e}
  return r.status===204?null:r.json()}
 const b64e=s=>{const b=new TextEncoder().encode(s);let x='';for(let i=0;i<b.length;i+=0x8000)x+=String.fromCharCode.apply(null,b.subarray(i,i+0x8000));return btoa(x)};
@@ -240,24 +244,24 @@ const b64d=s=>new TextDecoder().decode(Uint8Array.from(atob(String(s).replace(/\
 const RP=()=>`/repos/${REPO.owner}/${REPO.repo}`;
 async function getFile(ref){const f=await gh(`${RP()}/contents/${REPO.file}?ref=${encodeURIComponent(ref)}`);return{sha:f.sha,json:JSON.parse(b64d(f.content))}}
 
-async function login(tok,remember){
+async function login(tok){
  ERR='';tok=String(tok||'').trim();if(!tok){ERR=L('أدخل رمز الوصول.','Enter the access token.');return render()}
+ if(!/^github_pat_/.test(tok)){ERR=L('استخدم رمزاً من نوع Fine-grained (يبدأ بـ github_pat_) ومحدداً لمستودع tawrni-web فقط. الرموز الكلاسيكية واسعة الصلاحية ومرفوضة هنا.','Use a fine-grained token (starts with github_pat_) limited to tawrni-web. Classic tokens are too broad and are refused.');return render()}
  try{
   const u=await gh('/user',{},tok);const r=await gh(RP(),{},tok);
   if(!r.permissions||!(r.permissions.admin||r.permissions.maintain||r.permissions.push)){ERR=L('هذا الحساب لا يملك صلاحية إدارة طوّرني.','This account has no admin access to Tawrni.');TOKEN='';return render()}
-  TOKEN=tok;ME=u;PERM=r.permissions;sessionStorage.setItem('tw.tok',tok);if(remember)localStorage.setItem('tw.tok',tok);else localStorage.removeItem('tw.tok');
+  TOKEN=tok;ME=u;PERM=r.permissions;sessionStorage.setItem('tw.tok',tok);
   await loadLive();
- }catch(e){TOKEN='';sessionStorage.removeItem('tw.tok');localStorage.removeItem('tw.tok');
+ }catch(e){TOKEN='';sessionStorage.removeItem('tw.tok');
   ERR=e.status===401?L('رمز الوصول غير صحيح أو منتهي الصلاحية.','The token is invalid or expired.'):e.status===403||e.status===404?L('الرمز لا يملك صلاحية على مستودع الموقع.','The token has no access to the site repository.'):L('تعذّر الاتصال. تحقق من الإنترنت وحاول مجدداً.','Could not connect. Check your internet and try again.')}
  render()}
 async function loadLive(){
  const a=await getFile(REPO.live);LIVE=a.json;SHA[REPO.live]=a.sha;
- try{SHA[REPO.mirror]=(await getFile(REPO.mirror)).sha}catch(e){SHA[REPO.mirror]=null}
  let dr=null;try{dr=JSON.parse(localStorage.getItem(DK)||'null')}catch(e){}
  const base=localStorage.getItem(BK);
  if(dr&&base===a.sha)D=dr;else{D=clone(LIVE);UI.oldDraft=dr&&JSON.stringify(dr)!==JSON.stringify(LIVE)?dr:null;saveDraft()}
  LOGS=null;COLLAB=null}
-function logout(){TOKEN='';ME=null;LIVE=null;D=null;sessionStorage.removeItem('tw.tok');localStorage.removeItem('tw.tok');render()}
+function logout(){TOKEN='';ME=null;LIVE=null;D=null;TOKINFO={};sessionStorage.removeItem('tw.tok');render()}
 function saveDraft(){try{localStorage.setItem(DK,JSON.stringify(D));localStorage.setItem(BK,SHA[REPO.live]||'')}catch(e){}}
 
 /* ---------- path helpers ---------- */
@@ -271,7 +275,7 @@ function diff(a,b,p='',out=[]){
  if(prim(a)||prim(b)||Array.isArray(a)!==Array.isArray(b)){if(JSON.stringify(a)!==JSON.stringify(b))out.push({p,a,b});return out}
  new Set([...Object.keys(a),...Object.keys(b)]).forEach(k=>{if(k==='updated')return;diff(a[k],b[k],p?p+'.'+k:k,out)});return out}
 const LB={p:['السعر','Price'],t:['الاسم المختصر','Short name'],tf:['الاسم الكامل','Full name'],en_t:['الاسم المختصر (EN)','Short name (EN)'],en_tf:['الاسم الكامل (EN)','Full name (EN)'],s:['الوصف المختصر','Short description'],en_s:['الوصف المختصر (EN)','Short description (EN)'],d:['الوصف','Description'],en_d:['الوصف (EN)','Description (EN)'],l:['عدد الدروس','Lessons'],h:['الساعات','Hours'],c:['اللون','Colour'],i:['الأيقونة','Icon'],lv:['المستوى','Level'],en_lv:['المستوى (EN)','Level (EN)'],beg:['للمبتدئين','Beginner'],mob:['يكفي الهاتف','Phone only'],cap:['دون رأس مال','No capital'],u:['الوحدات','Units'],en_u:['الوحدات (EN)','Units (EN)'],syn:['كلمات البحث','Search words'],comp:['المجال المكمّل','Matching field'],hidden:['مخفي','Hidden'],
- bundle:['سعر الباقة الشاملة','Bundle price'],comboRate:['نسبة خصم المجال المكمّل','Matching discount'],comboOn:['قاعدة الخصم','Discount rule'],fxRate:['سعر الصرف','Exchange rate'],supportPhone:['رقم واتساب الدعم','Support WhatsApp'],refundPolicy:['إظهار سياسة الاسترداد','Show refund policy'],order:['ترتيب المجالات','Field order'],n:['شرط الحصول','Threshold']};
+ bundle:['سعر الباقة الشاملة','Bundle price'],comboRate:['نسبة خصم المجال المكمّل','Matching discount'],comboOn:['قاعدة الخصم','Discount rule'],fxRate:['سعر الصرف','Exchange rate'],fxRound:['تقريب الدينار','IQD rounding'],fxSource:['مصدر سعر الصرف','Rate source'],supportPhone:['رقم واتساب الدعم','Support WhatsApp'],refundPolicy:['إظهار سياسة الاسترداد','Show refund policy'],order:['ترتيب المجالات','Field order'],n:['شرط الحصول','Threshold']};
 function label(p){const k=p.split('.');const lb=x=>LB[x]?L(LB[x][0],LB[x][1]):x;
  if(k[0]==='fields')return `${fname(k[1])} · ${lb(k[2])}${k[3]!=null?' '+(+k[3]+1):''}`;
  if(k[0]==='settings'){const m={maintenance:L('وضع الصيانة','Maintenance'),banner:L('شريط الإعلان','Banner'),show:L('أقسام الرئيسية','Home sections'),home:L('عنوان الرئيسية','Home heading'),links:L('روابط التواصل','Social links'),fees:L('رسوم الدفع','Payment fees')};return (m[k[1]]||lb(k[1]))+(k[2]?' · '+k[2]:'')}
@@ -284,17 +288,21 @@ function label(p){const k=p.split('.');const lb=x=>LB[x]?L(LB[x][0],LB[x][1]):x;
 function vshow(p,v){if(v===undefined)return '—';if(/\.p$|settings\.bundle$/.test(p))return usd(v);if(/comboRate$/.test(p))return Math.round(v*100)+'%';if(typeof v==='boolean')return v?L('نعم','Yes'):L('لا','No');
  let s=typeof v==='object'?JSON.stringify(v):String(v);return s.length>90?s.slice(0,90)+'…':s}
 const changes=()=>LIVE&&D?diff(LIVE,D):[];
-const critical=c=>c.some(x=>/^settings\.(bundle|comboRate|comboOn|fxRate|maintenance|fees)|^fields\.[^.]+\.(p|hidden)$|^quiz|^order/.test(x.p));
+const critical=c=>c.some(x=>/^settings\.(bundle|comboRate|comboOn|fxRate|fxRound|maintenance|fees)|^fields\.[^.]+\.(p|hidden)$|^quiz|^order/.test(x.p));
 
 /* ---------- calculations (تُحسب من الأسعار نفسها) ---------- */
 const visible=()=>{const o=[...(D.order||[]),...Object.keys(D.fields)];return o.filter((k,i)=>D.fields[k]&&!D.fields[k].hidden&&o.indexOf(k)===i)};
-function totals(){const ks=visible(),sum=ks.reduce((a,k)=>a+(+D.fields[k].p||0),0),b=+D.settings.bundle||0,save=Math.max(0,sum-b);
- return{n:ks.length,sum,b,save,pct:sum?Math.round(save/sum*1000)/10:0,avg:ks.length?b/ks.length:0}}
-function combo(a,b){const s=D.settings,pa=+D.fields[a].p,pb=+D.fields[b].p,r=+s.comboRate||0,sub=pa+pb;const disc=s.comboOn==='comp'?Math.round(pb*r):sub-Math.round(sub*(1-r));return{pa,pb,sub,disc,tot:sub-disc}}
+const ct=n=>Math.round((+n||0)*100);
+function totals(){const ks=visible(),cs=ks.reduce((a,k)=>a+ct(D.fields[k].p),0),cb=ct(D.settings.bundle),sum=cs/100,b=cb/100,save=Math.max(0,cs-cb)/100;
+ return{n:ks.length,sum,b,save,pct:cs?Math.round((cs-cb)/cs*1000)/10:0,avg:ks.length?Math.round(cb/ks.length)/100:0,over:cb>=cs}}
+// نفس معادلة التطبيق: بالسنت، والخصم = النسبة كاملة مقرّبة لأقرب سنت
+function combo(a,b){const s=D.settings,ca=ct(D.fields[a].p),cb=ct(D.fields[b].p),r=+s.comboRate||0,cs=ca+cb,cd=Math.round((s.comboOn==='comp'?cb:cs)*r);return{pa:ca/100,pb:cb/100,sub:cs/100,disc:cd/100,tot:(cs-cd)/100}}
 function maxScores(){const m={};Object.keys(D.fields).forEach(k=>m[k]=D.quiz.q.reduce((a,q)=>a+Math.max(0,...q.o.map(o=>+(o.w||{})[k]||0)),0));return m}
 function validate(c){const e=[];const T=x=>e.push(x);
  Object.entries(c.fields).forEach(([k,f])=>{if(!f.t||!f.tf)T(L(`المجال ${k}: الاسم مطلوب`,`Field ${k}: name required`));if(!(+f.p>=0))T(L(`${f.t}: السعر غير صحيح`,`${f.t}: invalid price`));if(!/^#[0-9a-fA-F]{6}$/.test(f.c||''))T(L(`${f.t}: اللون غير صحيح`,`${f.t}: invalid colour`));if(!f.u||!f.u.length)T(L(`${f.t}: أضف وحدة واحدة على الأقل`,`${f.t}: add at least one unit`))});
  const s=c.settings;if(!(+s.bundle>0))T(L('سعر الباقة يجب أن يكون أكبر من صفر','Bundle price must be above zero'));
+ {const ks=[...(c.order||[]),...Object.keys(c.fields)].filter((k,i,a)=>c.fields[k]&&!c.fields[k].hidden&&a.indexOf(k)===i),cs=ks.reduce((a,k)=>a+ct(c.fields[k].p),0);if(ct(s.bundle)>=cs)T(L('سعر الباقة يساوي أو يتجاوز مجموع المجالات منفردة، فعرض «التوفير» سيكون مضللاً. خفّض سعر الباقة أو راجع الأسعار.','The bundle costs as much as or more than the separate total, so a “saving” would mislead.'))}
+ if(!(Number.isInteger(+s.fxRound||0)&&(+s.fxRound||0)>=0))T(L('فئة تقريب الدينار يجب أن تكون عدداً صحيحاً','IQD rounding must be a whole number'));
  if(!(s.comboRate>=0&&s.comboRate<=.9))T(L('نسبة الخصم بين 0% و90%','Discount must be 0–90%'));
  if(!(+s.fxRate>=0))T(L('سعر الصرف غير صحيح','Invalid exchange rate'));
  if(s.supportPhone&&!/^9647\d{9}$/.test(s.supportPhone))T(L('رقم الدعم بصيغة 9647XXXXXXXXX','Support number format: 9647XXXXXXXXX'));
@@ -312,20 +320,30 @@ async function publish(){
  if(critical(ch)){const w=($('#cfm')||{}).value||'';if(!['نشر','publish'].includes(w.trim().toLowerCase())){toast(L('للتأكيد اكتب «نشر»','Type “publish” to confirm'));return}}
  const errs=validate(D);if(errs.length){toast(errs[0]);return}
  const btn=$('#pubB');if(btn){btn.disabled=true;btn.textContent=L('جارٍ النشر…','Publishing…')}
+ saveDraft();let step='check';
  try{
   const cur=await getFile(REPO.live);
   if(cur.sha!==SHA[REPO.live]){UI.dr={k:'conflict'};render();return}
   const cat=clone(D);cat.updated=new Date().toISOString();
+  if(+cat.settings.fxRate!==+LIVE.settings.fxRate)cat.settings.fxUpdated=cat.updated;
   if(JSON.stringify(cat.quiz.q)!==JSON.stringify(LIVE.quiz.q))cat.quiz.v=(+LIVE.quiz.v||1)+1;
   const body=JSON.stringify(cat,null,1)+'\n';
   const lines=ch.slice(0,40).map(c=>`- ${label(c.p)}: ${vshow(c.p,c.a)} → ${vshow(c.p,c.b)}`).join('\n')+(ch.length>40?`\n… +${ch.length-40}`:'');
   const msg=`لوحة التحكم: ${reason.trim()}\n\n${lines}`;
+  step='write';
+  // sha يجعل GitHub يرفض الكتابة إذا تغيّر الملف بعد قراءتنا له (كشف تعارض على الخادم نفسه)
   const r=await gh(`${RP()}/contents/${REPO.file}`,{method:'PUT',body:JSON.stringify({message:msg,content:b64e(body),sha:cur.sha,branch:REPO.live})});
-  SHA[REPO.live]=r.content.sha;
-  try{const m=await getFile(REPO.mirror);const r2=await gh(`${RP()}/contents/${REPO.file}`,{method:'PUT',body:JSON.stringify({message:msg,content:b64e(body),sha:m.sha,branch:REPO.mirror})});SHA[REPO.mirror]=r2.content.sha}catch(e){}
-  LIVE=clone(cat);D=clone(cat);saveDraft();LOGS=null;UI.dr={k:'done'};render();
- }catch(e){if(btn){btn.disabled=false;btn.textContent=L('نشر الآن','Publish now')}
-  toast(e.status===409||e.status===422?L('تغيّرت النسخة المنشورة. أعد التحميل.','The live version changed. Reload.'):e.status===403||e.status===404?L('لا تملك صلاحية النشر.','You have no publish permission.'):L('فشل النشر. لم يتغيّر شيء.','Publishing failed. Nothing changed.'))}}
+  step='verify';
+  const chk=await getFile(REPO.live);
+  if(chk.sha!==r.content.sha||JSON.stringify(chk.json)!==JSON.stringify(cat)){const e=new Error('verify');e.verify=1;throw e}
+  SHA[REPO.live]=chk.sha;LIVE=clone(cat);D=clone(cat);saveDraft();LOGS=null;UI.dr={k:'done'};render();
+ }catch(e){
+  const why=e.verify?L('كُتب الملف لكن النسخة المقروءة بعد النشر لا تطابق ما أرسلناه. افتح سجل النشاطات وتأكد قبل إعادة المحاولة.','The file was written but the read-back does not match. Check the audit log before retrying.')
+   :e.status===409||e.status===422?L('تغيّرت النسخة المنشورة أثناء النشر، فرفض GitHub الكتابة. لم يُمسح تعديل أحد.','The live version changed during publishing, so GitHub refused the write. Nothing was overwritten.')
+   :e.status===401?L('انتهت صلاحية رمز الوصول. سجّل الدخول من جديد.','The token expired. Sign in again.')
+   :e.status===403||e.status===404?L('الرمز لا يملك صلاحية الكتابة على المستودع (Contents: Read and write).','The token cannot write to the repository (Contents: Read and write).')
+   :L('انقطع الاتصال أو تعذّر الوصول إلى GitHub.','Connection lost or GitHub unreachable.');
+  UI.dr={k:'fail',why,step,code:e.status||''};render()}}
 
 /* ---------- UI ---------- */
 let tT;function toast(m){const o=$('.toast');if(o)o.remove();document.body.insertAdjacentHTML('beforeend',`<div class="toast" role="status">${esc(m)}</div>`);clearTimeout(tT);tT=setTimeout(()=>{const t=$('.toast');if(t)t.remove()},3200)}
@@ -365,6 +383,8 @@ function fieldDrawer(k){const f=D.fields[k],p=`fields.${k}`;
  <div class="grid g2" style="margin-top:12px">${fld(L('المستوى','Level'),inp(p+'.lv'))}${fld('Level (EN)',inp(p+'.en_lv','s','dir="ltr"'))}</div>
  <div style="margin-top:12px">${chk(p+'.beg',L('مناسب للمبتدئين (فلتر «للمبتدئين»)','Beginner friendly'))}${chk(p+'.mob',L('يكفي الهاتف (فلتر «بالهاتف فقط»)','Phone only'))}${chk(p+'.cap',L('لا يحتاج رأس مال لممارسة المهارة','No capital needed'))}${chk(p+'.hidden',L('مخفي (مسودة لا تظهر للطلاب)','Hidden (draft)'))}</div>
  ${fld(L('المجال المكمّل (يُقترح مع هذا المجال بخصم)','Matching field (suggested with a discount)'),`<select data-p="${p}.comp" data-r="1">${Object.keys(D.fields).filter(x=>x!==k).map(x=>`<option value="${x}" ${f.comp===x?'selected':''}>${esc(fname(x))}</option>`).join('')}</select>`)}
+ ${fld(L('سبب ترشيح المجال المكمّل (يظهر للطالب في النتيجة)','Why the matching field fits (shown on the result)'),`<div class="grid g2">${txt(p+'.compWhy','s','style="min-height:60px"')}${txt(p+'.en_compWhy','s','dir="ltr" style="min-height:60px"')}</div>`,L('اكتب سبباً محدداً لهذا الزوج، لا عبارة عامة.','Write a specific reason for this pair, not a generic phrase.'))}
+ ${fld(L('تنبيه متطلبات الممارسة (اختياري، يظهر في صفحة المجال)','Practice requirements notice (optional, on the field page)'),`<div class="grid g2">${txt(p+'.note','s','style="min-height:60px"')}${txt(p+'.en_note','s','dir="ltr" style="min-height:60px"')}</div>`,L('مثال: الفرق بين تكلفة التعلّم ورأس المال اللازم للممارسة.','E.g. the difference between learning cost and the capital needed to practise.'))}
  <div class="grid g2" style="margin-top:12px">${fld(L('اللون','Colour'),`<div class="row"><input type="color" data-p="${p}.c" data-r="1" value="${esc(f.c)}">${inp(p+'.c','s','dir="ltr" style="flex:1"')}</div>`)}${fld(L('كلمات بحث إضافية (مفصولة بفاصلة)','Extra search words (comma separated)'),inp(p+'.syn','csv'))}</div>
  ${fld(L('الأيقونة','Icon'),`<div class="icons">${Object.keys(P).filter(n=>!['back','fwd','logout','x'].concat(AONLY).includes(n)).map(n=>`<button class="${(f.i||k)===n?'on':''}" title="${n}" onclick="X.set('${p}.i','${n}')">${ic(n,18)}</button>`).join('')}</div>`)}
  ${fld(L('الوحدات التعليمية (وحدة بكل سطر)','Units (one per line)'),`<div class="grid g2">${txt(p+'.u','lines')}${txt(p+'.en_u','lines','dir="ltr"')}</div>`,L('الدرس الأول من كل كورس مجاني للمعاينة، وآخر درس بكل وحدة تطبيق عملي.','The first lesson is a free preview; the last lesson of each unit is practice.'))}
@@ -385,7 +405,7 @@ V.team=()=>{if(COLLAB===null)loadCollab();const T=D.tutors||[];
 V.finance=()=>{const s=D.settings,t=totals();
  return `<div class="card"><h2 style="margin-bottom:10px">${L('أسعار الكورسات','Course prices')}</h2><div class="tw"><table class="tbl"><tbody>${visible().map(k=>`<tr><td><div class="row" style="flex-wrap:nowrap">${icoBox(k)}<b>${esc(fname(k))}</b></div></td><td style="text-align:end"><span class="row" style="gap:4px;justify-content:flex-end;flex-wrap:nowrap"><span class="mut">$</span>${inp(`fields.${k}.p`,'n','class="money"')}</span></td></tr>`).join('')}</tbody></table></div>
  <div class="calc" id="calcBox" style="margin-top:12px">${calcHTML(t)}</div><p class="hint">${L('الأسعار الجديدة تطبَّق على المشتريات الجديدة فقط. مبالغ الفواتير السابقة لا تتغيّر.','New prices apply to new purchases only. Past invoice amounts never change.')}</p></div>
- <div class="sec grid g2"><div class="card"><h2>${L('سعر الصرف','Exchange rate')}</h2>${fld(L('كم ديناراً للدولار الواحد','Dinars per 1 USD'),inp('settings.fxRate','n','dir="ltr" placeholder="0"'),L('صفر = لم يُعتمد بعد، ويقول التطبيق «يُحسب بالدينار عند الدفع». عند إدخاله يظهر المبلغ بالدينار قبل تأكيد الدفع، مقرّباً لأقرب 250 ديناراً.','Zero = not set. Once set, the IQD amount shows before payment, rounded to 250.'))}</div>
+ <div class="sec grid g2"><div class="card"><h2>${L('سعر الصرف','Exchange rate')}</h2>${fld(L('كم ديناراً للدولار الواحد','Dinars per 1 USD'),inp('settings.fxRate','n','dir="ltr" placeholder="0"'),L('صفر = لم يُعتمد بعد، ويقول التطبيق «يُحسب بالدينار عند الدفع». عند إدخاله يظهر المبلغ بالدينار بدقة قبل تأكيد الدفع.','Zero = not set. Once set, the exact IQD amount shows before payment.'))}${fld(L('مصدر السعر','Rate source'),inp('settings.fxSource','s','placeholder="'+L('مثال: سعر مزود الدفع','e.g. payment provider rate')+'"'))}${fld(L('فئة التقريب المطلوبة من مزود الدفع (دينار)','Provider rounding unit (IQD)'),inp('settings.fxRound','n','dir="ltr" placeholder="0"'),L('صفر = بدون تقريب. لا تُدخل قيمة إلا إذا اشترطها مزود الدفع فعلاً. يظهر فرق التقريب للطالب.','Zero = no rounding. Only set if the provider requires it. The difference is shown to the student.'))}${D.settings.fxUpdated?`<p class="hint">${L('آخر تعديل','Last change')}: <span dir="ltr">${esc(new Date(D.settings.fxUpdated).toLocaleString('en-GB'))}</span> · ${L('من عدّله: في سجل النشاطات','Who: see the audit log')}</p>`:''}</div>
  <div class="card"><h2>${L('الرسوم الفعلية لكل وسيلة دفع','Actual fee per method')}</h2><div class="grid g3">${[['zain','ZainCash'],['qi','Qi Card'],['visa','Visa / Mastercard']].map(([k,n])=>fld(n+' %',inp(`settings.fees.${k}`,'n','dir="ltr"'))).join('')}</div><p class="hint">${L('أدخل الرسوم الحقيقية فقط بعد الاتفاق مع مزود الدفع. تظهر للطالب قبل التأكيد.','Enter real fees only once agreed with the provider. Shown before confirmation.')}</p></div></div>
  <div class="sec">${need(L('المبيعات والعمليات المالية','Sales & transactions'),[L('سجل الطلبات وعمليات الدفع (ناجحة، معلقة، فاشلة)','Orders and payments'),L('الاستردادات والفواتير','Refunds and invoices'),L('الإيرادات حسب المجال والفترة ووسيلة الدفع','Revenue by field, period, method'),L('تصدير التقارير المالية','Export reports'),L('منع تعديل مبالغ العمليات المكتملة','Completed amounts are locked')],L('عقود وتكامل برمجي مع ZainCash وQi Card وبوابة بطاقات، وخادم يستقبل تأكيد الدفع (Webhook) ويتحقق منه قبل فتح الكورس. الدفع في التطبيق الآن تجريبي ومكتوب ذلك بوضوح.','Contracts and integration with ZainCash, Qi Card and a card gateway, plus a server that verifies payment webhooks before unlocking. In-app payment is a clearly labelled demo today.'))}</div>`};
 V.bundles=()=>{const s=D.settings,t=totals(),a=D.fields[UI.calc.a]?UI.calc.a:visible()[0],b=D.fields[UI.calc.b]&&UI.calc.b!==a?UI.calc.b:visible().find(x=>x!==a),x=combo(a,b);
@@ -404,6 +424,7 @@ V.quiz=()=>{const M=maxScores(),ks=Object.keys(D.fields);
  <div class="grid g2">${fld(L('نص السؤال','Question'),inp(`quiz.q.${i}.q`))}${fld('Question (EN)',inp(`quiz.q.${i}.en_q`,'s','dir="ltr"'))}</div>
  ${q.o.map((o,j)=>`<div class="opt"><div class="row"><b class="sm">${L('الإجابة','Answer')} ${j+1}</b><span class="sp"></span><button class="ib" ${j?'':'disabled'} onclick="X.mv('quiz.q.${i}.o',${j},-1)">${ic('up',15)}</button><button class="ib" ${j<q.o.length-1?'':'disabled'} onclick="X.mv('quiz.q.${i}.o',${j},1)">${ic('down',15)}</button><button class="ib" ${q.o.length>2?'':'disabled'} onclick="X.delAt('quiz.q.${i}.o',${j})">${ic('trash',15)}</button></div>
  <div class="grid g2" style="margin-top:8px">${inp(`quiz.q.${i}.o.${j}.t`)}${inp(`quiz.q.${i}.o.${j}.en_t`,'s','dir="ltr" placeholder="English"')}</div>
+ <label class="f" style="margin-top:8px"><span>${L('شرط أساسي (يستبعد المجالات التي لا تحققه مهما كانت أوزانها)','Hard requirement (excludes fields that do not meet it, whatever the weights)')}</span><select onchange="X.req(${i},${j},this.value)">${[['',L('لا شرط، أوزان فقط','None, weights only')],['mob',L('يكفي الهاتف','Phone only')],['cap',L('دون رأس مال للممارسة','No practice capital')],['beg',L('مناسب للمبتدئين','Beginner friendly')]].map(([v,n])=>`<option value="${v}" ${Object.keys(o.req||{})[0]===v||(!v&&!Object.keys(o.req||{}).length)?'selected':''}>${n}</option>`).join('')}</select></label>
  <div class="wts">${ks.map(k=>{const v=+(o.w||{})[k]||0;return `<label>${esc(fname(k))}<input class="${v?'nz':''}" data-p="quiz.q.${i}.o.${j}.w.${k}" data-t="w" inputmode="numeric" value="${v||''}" placeholder="0"></label>`}).join('')}</div></div>`).join('')}
  <button class="btn sec sm" style="margin-top:10px" onclick="X.addO(${i})">${ic('plus',15)} ${L('إضافة إجابة','Add answer')}</button></div></details>`).join('')}
  <div class="sec"><h2>${L('أعلى درجة ممكنة لكل مجال','Maximum possible score per field')}</h2><div class="card"><p class="mut sm" style="margin-bottom:8px">${L('نسبة التوافق = درجة الطالب ÷ أعلى درجة ممكنة للمجال. المجال الذي درجته صفر لن يُرشَّح أبداً.','Match % = student score ÷ maximum for the field. A field with zero is never recommended.')}</p><div class="row">${ks.map(k=>`<span class="pill ${M[k]?'':'bad'}">${esc(fname(k))}: <b class="ltr">${M[k]}</b></span>`).join('')}</div></div></div>
@@ -440,7 +461,7 @@ V.settings=()=>{const m=D.settings.maintenance||{};
  <p class="hint">${L('العملة الأساسية: الدولار. اللغات: العربية والإنجليزية. وسائل الدفع المستهدفة: ZainCash وQi Card وVisa وMastercard، ولا تظهر كمفعّلة قبل ربطها.','Base currency USD. Languages Arabic & English. Target methods ZainCash, Qi Card, Visa, Mastercard; never shown as live before integration.')}</p></div></div>`};
 V.security=()=>{if(!LOGS)loadLogs();
  return `<div class="grid g2"><div class="card"><h2>${L('حسابك','Your account')}</h2><div class="row" style="margin-top:10px"><img src="${esc(ME.avatar_url)}" alt="" style="width:46px;height:46px;border-radius:50%"><div><b class="ltr">${esc(ME.login)}</b><div class="mut sm">${PERM.admin&&ME.login===REPO.owner?L('المالك الرئيسي (Super Admin)','Super Admin'):PERM.admin?L('مدير','Admin'):L('محرر محتوى','Content editor')}</div></div></div>
- <table class="tbl" style="margin-top:10px"><tbody><tr><td>${L('المصادقة الثنائية','Two-factor auth')}</td><td style="text-align:end">${ME.two_factor_authentication===true?`<span class="pill ok">${L('مفعّلة','On')}</span>`:ME.two_factor_authentication===false?`<span class="pill bad">${L('غير مفعّلة، فعّلها فوراً','Off, enable it now')}</span>`:`<a href="https://github.com/settings/security" target="_blank" rel="noopener">${L('تحقق منها','Check it')}</a>`}</td></tr></tbody></table>
+ <table class="tbl" style="margin-top:10px"><tbody><tr><td>${L('انتهاء رمز الوصول','Token expiry')}</td><td style="text-align:end">${TOKINFO.exp?`<span class="pill ok" dir="ltr">${esc(TOKINFO.exp.slice(0,16))}</span>`:`<span class="pill bad">${L('بدون تاريخ انتهاء، أنشئ رمزاً مدته 30 يوماً','No expiry, create a 30-day token')}</span>`}</td></tr><tr><td>${L('المصادقة الثنائية','Two-factor auth')}</td><td style="text-align:end">${ME.two_factor_authentication===true?`<span class="pill ok">${L('مفعّلة','On')}</span>`:ME.two_factor_authentication===false?`<span class="pill bad">${L('غير مفعّلة، فعّلها فوراً','Off, enable it now')}</span>`:`<a href="https://github.com/settings/security" target="_blank" rel="noopener">${L('تحقق منها','Check it')}</a>`}</td></tr></tbody></table>
  <div class="row" style="margin-top:12px"><a class="btn sec sm" href="https://github.com/settings/security" target="_blank" rel="noopener">${ic('shield',15)} ${L('2FA والأجهزة','2FA & devices')}</a><a class="btn sec sm" href="https://github.com/settings/personal-access-tokens" target="_blank" rel="noopener">${ic('lock',15)} ${L('إنهاء الجلسات (سحب الرموز)','End sessions (revoke tokens)')}</a><button class="btn ghost sm" onclick="X.logout()">${ic('logout',15)} ${L('تسجيل الخروج','Log out')}</button></div></div>
  <div class="card"><h2>${L('كيف تعمل الحماية','How protection works')}</h2><ul class="mut sm" style="padding-inline-start:18px;margin-top:8px;line-height:1.9"><li>${L('كل عملية نشر يتحقق منها خادم GitHub. إخفاء الصفحة ليس هو الحماية.','Every publish is verified by GitHub’s servers; hiding the page is not the protection.')}</li><li>${L('الطلاب ليس لديهم أي صلاحية كتابة، فيرفض الخادم أي محاولة منهم.','Students have no write access, so the server rejects them.')}</li><li>${L('لا توجد كلمات مرور أو مفاتيح داخل الكود. الرمز يبقى على جهازك فقط.','No passwords or keys in code; your token stays on your device.')}</li><li>${L('استعادة الوصول: عبر استعادة حساب GitHub (رموز الاسترداد للمصادقة الثنائية).','Recovery: GitHub account recovery (2FA recovery codes).')}</li><li>${L('كل نسخة منشورة محفوظة، ويمكن استرجاعها من السجل أدناه.','Every published version is kept and can be restored below.')}</li></ul></div></div>
  <div class="sec"><h2>${ic('doc')} ${L('سجل النشاطات الإدارية','Admin audit log')}</h2><div class="card">${LOGS===null?'…':LOGS.length?LOGS.map((c,i)=>`<div class="log"><div class="row"><img src="${esc((c.author||{}).avatar_url||'')}" alt="" style="width:26px;height:26px;border-radius:50%;${c.author?'':'display:none'}"><b>${esc(c.commit.author.name)}</b><span class="mut sm">${new Date(c.commit.author.date).toLocaleString(UI.lang==='en'?'en-GB':'ar-IQ-u-nu-latn')}</span><span class="pill ok">${L('نجحت','Succeeded')}</span><span class="sp"></span><button class="btn sec sm" onclick="X.patch(${i})">${L('القيم السابقة والجديدة','Old & new values')}</button><button class="btn ghost sm" onclick="X.restore(${i})">${ic('refresh',14)} ${L('استرجاع للمسودة','Restore to draft')}</button></div><div class="msg">${esc(c.commit.message)}</div><div id="patch${i}"></div></div>`).join(''):`<span class="mut">${L('لا يوجد','None')}</span>`}</div></div>`};
@@ -464,9 +485,9 @@ function render0(){
 function loginHTML(){return `<div class="login"><div class="lbox"><div class="lg">${document.documentElement.dataset.theme==='dark'?LOGO.D:LOGO.L}</div><h1 style="margin-top:10px">${L('لوحة تحكم المالك','Owner dashboard')}</h1>
  <p class="mut" style="margin:6px 0 14px">${L('الدخول بحساب GitHub المرتبط بموقع طوّرني. الحماية يطبّقها خادم GitHub، فلا يستطيع أي شخص بدون صلاحية تعديل شيء.','Sign in with the GitHub account linked to the Tawrni site. GitHub’s servers enforce access.')}</p>
  <form onsubmit="event.preventDefault();X.login()"><label class="f"><span>${L('رمز الوصول (Fine-grained token)','Access token (fine-grained)')}</span><input id="tok" type="password" autocomplete="off" dir="ltr" placeholder="github_pat_…"></label>
- <label class="chk"><input type="checkbox" id="rem"><span>${L('تذكّر هذا الجهاز (جهازك الشخصي فقط)','Remember this device (personal device only)')}</span></label>
+ <p class="hint">${L('يبقى الرمز في هذه النافذة فقط، ويُمسح عند إغلاقها. لا يُحفظ على الجهاز.','The token stays in this tab only and is cleared when you close it. It is never stored on the device.')}</p>
  <button class="btn" style="width:100%;margin-top:6px" id="lgB">${L('دخول','Sign in')}</button></form>${ERR?`<div class="err">${esc(ERR)}</div>`:''}
- <details style="margin-top:16px"><summary class="mut sm" style="cursor:pointer">${L('كيف أحصل على الرمز؟','How do I get the token?')}</summary><ol><li>${L('افتح','Open')} <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a></li><li>${L('الاسم: Tawrni Admin، والمدة: 90 يوماً','Name: Tawrni Admin, expiry: 90 days')}</li><li>${L('Repository access: Only select repositories، واختر tawrni-web فقط','Repository access: only tawrni-web')}</li><li>${L('Permissions ← Contents: Read and write','Permissions → Contents: Read and write')}</li><li>${L('أنشئ الرمز وانسخه هنا. لا تشاركه مع أحد.','Generate, paste it here. Never share it.')}</li></ol></details>
+ <details style="margin-top:16px"><summary class="mut sm" style="cursor:pointer">${L('كيف أحصل على الرمز؟','How do I get the token?')}</summary><ol><li>${L('افتح','Open')} <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a></li><li>${L('الاسم: Tawrni Admin، والمدة: 30 يوماً (أقصر أفضل). عند الشك اسحبه فوراً من نفس الصفحة.','Name: Tawrni Admin, expiry: 30 days (shorter is better). Revoke it from the same page if in doubt.')}</li><li>${L('Repository access: Only select repositories، واختر tawrni-web فقط','Repository access: only tawrni-web')}</li><li>${L('Permissions ← Contents: Read and write','Permissions → Contents: Read and write')}</li><li>${L('أنشئ الرمز وانسخه هنا. لا تشاركه مع أحد.','Generate, paste it here. Never share it.')}</li></ol></details>
  <div class="row" style="margin-top:14px;justify-content:center"><div class="seg"><button class="${UI.lang==='ar'?'on':''}" onclick="X.lang('ar')">العربية</button><button class="${UI.lang==='en'?'on':''}" onclick="X.lang('en')">English</button></div></div></div></div>`}
 function drawer(){const d=UI.dr;if(!d)return '';
  const shell=(t,b,c)=>`<div class="ov ${c?'c':''}" onclick="if(event.target===this)X.close()"><div class="dr" role="dialog" aria-modal="true"><div class="dh"><h2>${t}</h2><button class="ib" aria-label="close" onclick="X.close()">${ic('x',18)}</button></div><div class="db">${b}</div></div></div>`;
@@ -479,6 +500,7 @@ function drawer(){const d=UI.dr;if(!d)return '';
   <p class="hint">${L('بعد النشر يتحدث الموقع والتطبيق خلال دقيقة أو دقيقتين، بدون تحديث للتطبيق من المتجر.','The site and apps update within a minute or two, no store update needed.')}</p>
   <div class="row" style="margin-top:14px"><button class="btn" id="pubB" ${errs.length?'disabled':''} onclick="X.doPub()">${L('نشر الآن','Publish now')}</button><a class="btn sec" href="${SITE}?preview=1" target="_blank" rel="noopener">${L('معاينة أولاً','Preview first')}</a></div>`,1)}
  if(d.k==='done')return shell(L('تم النشر','Published'),`<p>${L('تم حفظ النسخة الجديدة في السجل. يتحدث الموقع والتطبيق خلال دقيقة أو دقيقتين.','The new version is saved in the log. The site and apps update within a minute or two.')}</p><div class="row" style="margin-top:14px"><button class="btn" onclick="X.close()">${L('تم','Done')}</button><a class="btn sec" href="${SITE}" target="_blank" rel="noopener">${L('فتح الموقع','Open site')}</a></div>`,1);
+ if(d.k==='fail')return shell(L('لم يكتمل النشر','Publishing did not complete'),`<div class="err" style="margin:0 0 12px">${esc(d.why)}</div><p class="mut sm">${L('المرحلة','Step')}: <span dir="ltr">${esc(d.step)}${d.code?' · HTTP '+esc(d.code):''}</span></p><p>${d.step==='verify'?'':L('لم تتغير النسخة المنشورة. مسودتك محفوظة على هذا الجهاز.','The live version did not change. Your draft is saved on this device.')}</p><div class="row" style="margin-top:14px"><button class="btn" onclick="X.pub()">${L('إعادة المحاولة','Try again')}</button><button class="btn sec" onclick="X.reload()">${L('إعادة التحميل','Reload')}</button></div>`,1);
  if(d.k==='conflict')return shell(L('تغيّرت النسخة المنشورة','The live version changed'),`<p>${L('نشر شخص آخر تعديلاً بعد أن فتحت اللوحة. لم ننشر شيئاً حتى لا نمسح تعديله. أعد التحميل، وستبقى مسودتك محفوظة لتسترجعها.','Someone published after you opened the dashboard. Nothing was published so their change is not lost. Reload; your draft is kept to restore.')}</p><div class="row" style="margin-top:14px"><button class="btn" onclick="X.reload()">${L('إعادة التحميل','Reload')}</button></div>`,1);
  if(d.k==='add')return shell(L('إضافة مجال','Add field'),`${fld(L('المعرّف بالإنجليزية (حروف صغيرة بدون مسافات، لا يتغير لاحقاً)','ID in English (lowercase, no spaces, permanent)'),'<input id="nk" dir="ltr" placeholder="photography">')}${fld(L('الاسم بالعربية','Arabic name'),'<input id="nt">')}${fld('English name','<input id="ne" dir="ltr">')}${fld(L('السعر بالدولار','Price (USD)'),'<input id="np" dir="ltr" inputmode="decimal">')}<p class="hint">${L('يُضاف المجال مخفياً (مسودة) حتى تكمل بياناته وتنشره.','The field is added hidden (draft) until you complete and publish it.')}</p><button class="btn" style="margin-top:14px" onclick="X.doAdd()">${L('إضافة','Add')}</button>`,1);
  if(d.k==='maint')return shell(L('تفعيل وضع الصيانة؟','Enable maintenance?'),`<p>${L('بعد النشر لن يستطيع أي طالب استخدام المنصة حتى تلغيه. للتأكيد اكتب «صيانة».','After publishing no student can use the platform until you turn it off. Type “maintenance” to confirm.')}</p><input id="mw" style="margin-top:12px"><div class="row" style="margin-top:14px"><button class="btn red" onclick="X.doMaint()">${L('تفعيل','Enable')}</button><button class="btn sec" onclick="X.close()">${L('إلغاء','Cancel')}</button></div>`,1);
@@ -503,7 +525,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&UI.dr){X.close()}})
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if(UI.theme==='auto')render()});
 
 const X={
- login(){X._b=$('#lgB');if(X._b){X._b.disabled=true;X._b.textContent='…'}login($('#tok').value,$('#rem').checked)},
+ login(){X._b=$('#lgB');if(X._b){X._b.disabled=true;X._b.textContent='…'}login($('#tok').value)},
  logout(){if(confirm(L('تسجيل الخروج من اللوحة؟ تبقى المسودة محفوظة على هذا الجهاز.','Log out? Your draft stays on this device.')))logout()},
  go(k){UI.sec=k;UI.menu=false;render();const m=$('.main');if(m)m.scrollTop=0;window.scrollTo(0,0)},
  menu(o){UI.menu=!!o;render()},
@@ -531,6 +553,7 @@ const X={
  doMaint(){const w=($('#mw').value||'').trim().toLowerCase();if(!['صيانة','maintenance'].includes(w)){toast(L('اكتب «صيانة» للتأكيد','Type “maintenance” to confirm'));return}D.settings.maintenance=D.settings.maintenance||{};D.settings.maintenance.on=true;saveDraft();UI.dr=null;render();toast(L('فُعّل في المسودة. انشر ليطبَّق.','Enabled in the draft. Publish to apply.'))},
  discard(){if(confirm(L('تجاهل كل التغييرات غير المنشورة؟','Discard all unpublished changes?'))){D=clone(LIVE);saveDraft();render()}},
  pub(){UI.dr={k:'pub'};render()},
+ req(i,j,v){const o=D.quiz.q[i].o[j];if(v)o.req={[v]:1};else delete o.req;saveDraft();render()},
  doPub:()=>publish(),
  async reload(){UI.dr=null;const keep=D;await loadLive();UI.oldDraft=keep;render()},
  useOld(){D=UI.oldDraft;UI.oldDraft=null;saveDraft();render()},
