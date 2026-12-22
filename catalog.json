@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-22",
+ "updated": "2026-12-22T2",
  "settings": {
   "bundle": 399,
   "comboRate": 0.2,
@@ -39,7 +39,11 @@
    "facebook": "",
    "youtube": "",
    "website": ""
-  }
+  },
+  "fxRound": 0,
+  "certLive": false,
+  "fxSource": "",
+  "fxUpdated": ""
  },
  "order": [
   "trading",
@@ -101,7 +105,11 @@
    ],
    "comp": "ai",
    "hidden": false,
-   "featured": false
+   "featured": false,
+   "compWhy": "أدوات الذكاء الاصطناعي تساعدك على تلخيص الأخبار وتنظيم دفتر صفقاتك ومراجعته بسرعة أكبر.",
+   "en_compWhy": "AI tools help you summarise news and organise and review your trading journal faster.",
+   "note": "سعر الكورس هو تكلفة التعلّم فقط. ممارسة التداول تحتاج رأس مال منفصلاً قد تخسره كله أو بعضه، وهو ليس مصدر دخل مضموناً أو سريعاً. ابدأ بحساب تجريبي.",
+   "en_note": "The course price is the cost of learning only. Trading needs separate capital that you may lose in part or in full, and it is not a guaranteed or quick income. Start with a demo account."
   },
   "marketing": {
    "t": "التسويق الرقمي",
@@ -142,7 +150,11 @@
    ],
    "comp": "ads",
    "hidden": false,
-   "featured": false
+   "featured": false,
+   "compWhy": "التسويق يعلّمك الخطة والجمهور، والإعلانات الممولة تعلّمك كيف تصل إلى هذا الجمهور بميزانية مدروسة.",
+   "en_compWhy": "Marketing teaches you the plan and the audience; paid ads teach you how to reach that audience on a planned budget.",
+   "note": "",
+   "en_note": ""
   },
   "sales": {
    "t": "المبيعات",
@@ -183,7 +195,11 @@
    ],
    "comp": "marketing",
    "hidden": false,
-   "featured": false
+   "featured": false,
+   "compWhy": "التسويق يجلب لك العملاء المهتمين، والمبيعات تحوّل اهتمامهم إلى شراء.",
+   "en_compWhy": "Marketing brings you interested customers; sales turns their interest into a purchase.",
+   "note": "",
+   "en_note": ""
   },
   "ai": {
    "t": "الذكاء الاصطناعي",
@@ -225,7 +241,11 @@
    ],
    "comp": "automation",
    "hidden": false,
-   "featured": false
+   "featured": false,
+   "compWhy": "بعد إتقان أدوات الذكاء الاصطناعي، تساعدك الأتمتة على ربطها لتنجز المهام المتكررة وحدها.",
+   "en_compWhy": "Once you master AI tools, automation helps you connect them so repetitive tasks run on their own.",
+   "note": "",
+   "en_note": ""
   },
   "ads": {
    "t": "الإعلانات الممولة",
@@ -268,7 +288,11 @@
    ],
    "comp": "marketing",
    "hidden": false,
-   "featured": false
+   "featured": false,
+   "compWhy": "فهم التسويق والجمهور والرسالة يجعل إعلاناتك أوضح وأقل هدراً للميزانية.",
+   "en_compWhy": "Understanding marketing, audience and message makes your ads clearer and less wasteful.",
+   "note": "",
+   "en_note": ""
   },
   "ecom": {
    "t": "التجارة الإلكترونية",
@@ -310,7 +334,11 @@
    ],
    "comp": "ads",
    "hidden": false,
-   "featured": false
+   "featured": false,
+   "compWhy": "المتجر يحتاج زواراً، والإعلانات الممولة طريقة مدروسة لجلبهم.",
+   "en_compWhy": "A store needs visitors, and paid ads are a planned way to bring them.",
+   "note": "",
+   "en_note": ""
   },
   "content": {
    "t": "صناعة المحتوى",
@@ -353,7 +381,11 @@
    ],
    "comp": "video",
    "hidden": false,
-   "featured": false
+   "featured": false,
+   "compWhy": "المونتاج يرفع جودة المحتوى الذي تصنعه ويوفّر عليك الاستعانة بمونتير.",
+   "en_compWhy": "Editing raises the quality of your content and saves you hiring an editor.",
+   "note": "",
+   "en_note": ""
   },
   "video": {
    "t": "المونتاج",
@@ -396,7 +428,11 @@
    ],
    "comp": "sales",
    "hidden": false,
-   "featured": false
+   "featured": false,
+   "compWhy": "المبيعات تساعدك على عرض خدمات المونتاج وإقناع العملاء والتفاوض على السعر.",
+   "en_compWhy": "Sales helps you pitch your editing services, convince clients and negotiate the price.",
+   "note": "",
+   "en_note": ""
   },
   "design": {
    "t": "التصميم",
@@ -439,7 +475,11 @@
    ],
    "comp": "freelance",
    "hidden": false,
-   "featured": false
+   "featured": false,
+   "compWhy": "العمل الحر يعلّمك كيف تعرض تصاميمك على منصات العمل وتحصل على أول عميل.",
+   "en_compWhy": "Freelancing teaches you how to present your designs on work platforms and land your first client.",
+   "note": "",
+   "en_note": ""
   },
   "smm": {
    "t": "إدارة السوشيال",
@@ -480,7 +520,11 @@
    ],
    "comp": "sales",
    "hidden": false,
-   "featured": false
+   "featured": false,
+   "compWhy": "إدارة الحسابات خدمة تُباع، والمبيعات تعلّمك كيف تقنع أصحاب المشاريع بها.",
+   "en_compWhy": "Account management is a service you sell; sales teaches you how to convince business owners.",
+   "note": "",
+   "en_note": ""
   },
   "nocode": {
    "t": "بناء المواقع",
@@ -522,7 +566,11 @@
    ],
    "comp": "sales",
    "hidden": false,
-   "featured": false
+   "featured": false,
+   "compWhy": "المبيعات تساعدك على عرض خدمة بناء المواقع على أصحاب المشاريع وإتمام الاتفاق.",
+   "en_compWhy": "Sales helps you offer website building to business owners and close the deal.",
+   "note": "",
+   "en_note": ""
   },
   "automation": {
    "t": "الأتمتة",
@@ -565,7 +613,11 @@
    ],
    "comp": "sales",
    "hidden": false,
-   "featured": false
+   "featured": false,
+   "compWhy": "المبيعات تعلّمك كيف تشرح قيمة الأتمتة لأصحاب المشاريع بلغة يفهمونها.",
+   "en_compWhy": "Sales teaches you to explain the value of automation to business owners in their language.",
+   "note": "",
+   "en_note": ""
   },
   "freelance": {
    "t": "العمل الحر",
@@ -608,7 +660,11 @@
    ],
    "comp": "sales",
    "hidden": false,
-   "featured": false
+   "featured": false,
+   "compWhy": "العمل الحر يحتاج مهارة إقناع العميل وكتابة عرض واضح، وهذا جوهر المبيعات.",
+   "en_compWhy": "Freelancing needs the skill of convincing clients and writing a clear proposal, the core of sales.",
+   "note": "",
+   "en_note": ""
   }
  },
  "tutors": [
@@ -705,7 +761,7 @@
   }
  },
  "quiz": {
-  "v": 2,
+  "v": 3,
   "q": [
    {
     "q": "كم ساعة يمكنك أن تخصص يومياً؟",
@@ -759,6 +815,9 @@
        "smm": 2,
        "freelance": 2,
        "ai": 2
+      },
+      "req": {
+       "cap": 1
       }
      },
      {
@@ -946,6 +1005,9 @@
        "content": 2,
        "sales": 2,
        "ecom": 1
+      },
+      "req": {
+       "mob": 1
       }
      },
      {
