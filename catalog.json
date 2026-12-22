@@ -1,0 +1,1153 @@
+{
+ "schema": 1,
+ "updated": "2026-12-22",
+ "settings": {
+  "bundle": 399,
+  "comboRate": 0.2,
+  "comboOn": "both",
+  "fxRate": 0,
+  "fees": {
+   "zain": 0,
+   "qi": 0,
+   "visa": 0
+  },
+  "supportPhone": "",
+  "refundPolicy": false,
+  "maintenance": {
+   "on": false,
+   "ar": "نجري تحسينات على المنصة، ونعود خلال وقت قصير.",
+   "en": "We are improving the platform and will be back shortly."
+  },
+  "banner": {
+   "on": false,
+   "ar": "",
+   "en": "",
+   "k": ""
+  },
+  "show": {
+   "bundle": true,
+   "tutors": true,
+   "trust": true
+  },
+  "home": {
+   "ar": "ماذا ستتعلّم اليوم؟",
+   "en": "What will you learn today?"
+  },
+  "links": {
+   "instagram": "",
+   "tiktok": "",
+   "facebook": "",
+   "youtube": "",
+   "website": ""
+  }
+ },
+ "order": [
+  "trading",
+  "marketing",
+  "sales",
+  "ai",
+  "ads",
+  "ecom",
+  "content",
+  "video",
+  "design",
+  "smm",
+  "nocode",
+  "automation",
+  "freelance"
+ ],
+ "fields": {
+  "trading": {
+   "t": "التداول",
+   "en_t": "Trading",
+   "tf": "التداول",
+   "en_tf": "Trading",
+   "p": 149,
+   "l": 24,
+   "h": 9,
+   "c": "#16A34A",
+   "i": "trading",
+   "lv": "مبتدئ إلى متوسط",
+   "en_lv": "Beginner to intermediate",
+   "beg": 1,
+   "mob": 0,
+   "cap": 0,
+   "s": "تحليل الأسواق وإدارة المخاطر واتخاذ قرارات مدروسة.",
+   "en_s": "Analyse markets, manage risk and make considered decisions.",
+   "d": "أساسيات الأسواق والتحليل وإدارة المخاطر، بطريقة واضحة ومسؤولة.",
+   "en_d": "Market basics, analysis and risk management, taught clearly and responsibly.",
+   "u": [
+    "أساسيات الأسواق",
+    "التحليل الفني والأساسي",
+    "إدارة رأس المال والمخاطر",
+    "نفسية المتداول وخطة التداول"
+   ],
+   "en_u": [
+    "Market basics",
+    "Technical and fundamental analysis",
+    "Capital and risk management",
+    "Trader psychology and trading plan"
+   ],
+   "syn": [
+    "فوركس",
+    "forex",
+    "اسهم",
+    "عملات",
+    "كريبتو",
+    "بورصه",
+    "crypto",
+    "stocks",
+    "ذهب"
+   ],
+   "comp": "ai",
+   "hidden": false,
+   "featured": false
+  },
+  "marketing": {
+   "t": "التسويق الرقمي",
+   "en_t": "Digital Marketing",
+   "tf": "التسويق الرقمي",
+   "en_tf": "Digital Marketing",
+   "p": 89,
+   "l": 20,
+   "h": 7,
+   "c": "#F97316",
+   "i": "marketing",
+   "lv": "مبتدئ",
+   "en_lv": "Beginner",
+   "beg": 1,
+   "mob": 0,
+   "cap": 0,
+   "s": "الوصول إلى العملاء وتسويق المنتجات والخدمات رقمياً.",
+   "en_s": "Reach customers and market products and services online.",
+   "d": "كيف توصل أي منتج أو خدمة إلى الناس المناسبين وتقنعهم بالشراء.",
+   "en_d": "How to get any product or service to the right people and convince them to buy.",
+   "u": [
+    "فهم العميل والسوق",
+    "صياغة العرض والعلامة",
+    "التسويق عبر السوشيال ميديا",
+    "قياس النتائج وتحسينها"
+   ],
+   "en_u": [
+    "Understanding the customer and market",
+    "Crafting the offer and brand",
+    "Social media marketing",
+    "Measuring and improving results"
+   ],
+   "syn": [
+    "ماركتنج",
+    "تسويق",
+    "marketing",
+    "براند"
+   ],
+   "comp": "ads",
+   "hidden": false,
+   "featured": false
+  },
+  "sales": {
+   "t": "المبيعات",
+   "en_t": "Sales",
+   "tf": "المبيعات",
+   "en_tf": "Sales",
+   "p": 89,
+   "l": 15,
+   "h": 5,
+   "c": "#E11D48",
+   "i": "sales",
+   "lv": "مبتدئ",
+   "en_lv": "Beginner",
+   "beg": 1,
+   "mob": 1,
+   "cap": 1,
+   "s": "مهارات البيع والتفاوض والتعامل مع العملاء.",
+   "en_s": "Selling, negotiating and working with customers.",
+   "d": "كيف تبيع بثقة، وترد على الاعتراضات، وتُغلق الصفقة.",
+   "en_d": "How to sell with confidence, handle objections and close the deal.",
+   "u": [
+    "نفسية الشراء",
+    "الرد على الاعتراضات",
+    "إغلاق الصفقة",
+    "البيع عبر واتساب والرسائل"
+   ],
+   "en_u": [
+    "Buyer psychology",
+    "Handling objections",
+    "Closing the deal",
+    "Selling on WhatsApp and DMs"
+   ],
+   "syn": [
+    "بيع",
+    "sales",
+    "تفاوض",
+    "اقناع"
+   ],
+   "comp": "marketing",
+   "hidden": false,
+   "featured": false
+  },
+  "ai": {
+   "t": "الذكاء الاصطناعي",
+   "en_t": "AI",
+   "tf": "الذكاء الاصطناعي في العمل",
+   "en_tf": "AI at Work",
+   "p": 99,
+   "l": 22,
+   "h": 8,
+   "c": "#7C3AED",
+   "i": "ai",
+   "lv": "مبتدئ",
+   "en_lv": "Beginner",
+   "beg": 1,
+   "mob": 0,
+   "cap": 1,
+   "s": "أدوات الذكاء الاصطناعي لتوفير الوقت في عملك اليومي.",
+   "en_s": "AI tools that save time in your daily work.",
+   "d": "اجعل الذكاء الاصطناعي يعمل معك، ويوفر وقتك في المهام اليومية.",
+   "en_d": "Put AI to work for you and save time on everyday tasks.",
+   "u": [
+    "كتابة الأوامر الصحيحة",
+    "الذكاء الاصطناعي في الكتابة",
+    "الصور والفيديو بالذكاء الاصطناعي",
+    "أتمتة المهام اليومية"
+   ],
+   "en_u": [
+    "Writing the right prompts",
+    "AI for writing",
+    "AI images and video",
+    "Automating daily tasks"
+   ],
+   "syn": [
+    "شات جي بي تي",
+    "chatgpt",
+    "gpt",
+    "ai",
+    "ذكاء"
+   ],
+   "comp": "automation",
+   "hidden": false,
+   "featured": false
+  },
+  "ads": {
+   "t": "الإعلانات الممولة",
+   "en_t": "Paid Ads",
+   "tf": "الإعلانات الممولة",
+   "en_tf": "Paid Ads",
+   "p": 79,
+   "l": 18,
+   "h": 7,
+   "c": "#2563EB",
+   "i": "ads",
+   "lv": "مبتدئ",
+   "en_lv": "Beginner",
+   "beg": 1,
+   "mob": 0,
+   "cap": 0,
+   "s": "إدارة إعلانات ميتا وتيك توك وقراءة نتائجها.",
+   "en_s": "Run Meta and TikTok ads and read the results.",
+   "d": "إدارة إعلانات ميتا وتيك توك للمتاجر والشركات بأقل تكلفة.",
+   "en_d": "Run Meta and TikTok ads for shops and businesses at the lowest cost.",
+   "u": [
+    "إعلانات ميتا",
+    "إعلانات تيك توك",
+    "استهداف الجمهور المناسب",
+    "قراءة الأرقام وخفض التكلفة"
+   ],
+   "en_u": [
+    "Meta ads",
+    "TikTok ads",
+    "Targeting the right audience",
+    "Reading the numbers and cutting costs"
+   ],
+   "syn": [
+    "اعلانات",
+    "ميتا",
+    "فيسبوك",
+    "تيك توك",
+    "ads",
+    "ممول"
+   ],
+   "comp": "marketing",
+   "hidden": false,
+   "featured": false
+  },
+  "ecom": {
+   "t": "التجارة الإلكترونية",
+   "en_t": "E-commerce",
+   "tf": "التجارة الإلكترونية",
+   "en_tf": "E-commerce",
+   "p": 99,
+   "l": 20,
+   "h": 7,
+   "c": "#DB2777",
+   "i": "ecom",
+   "lv": "مبتدئ",
+   "en_lv": "Beginner",
+   "beg": 1,
+   "mob": 1,
+   "cap": 0,
+   "s": "إطلاق متجر إلكتروني وإدارته من المنتج إلى التوصيل.",
+   "en_s": "Launch and run an online store, from product to delivery.",
+   "d": "افتح متجرك الإلكتروني: من اختيار المنتج حتى التوصيل.",
+   "en_d": "Open your online store: from choosing the product to delivery.",
+   "u": [
+    "اختيار المنتج الرابح",
+    "الاستيراد والتوريد",
+    "بناء المتجر",
+    "الشحن والدفع عند الاستلام"
+   ],
+   "en_u": [
+    "Picking a winning product",
+    "Importing and sourcing",
+    "Building the store",
+    "Shipping and cash on delivery"
+   ],
+   "syn": [
+    "متجر",
+    "دروبشيبنغ",
+    "shopify",
+    "store",
+    "بيع اونلاين"
+   ],
+   "comp": "ads",
+   "hidden": false,
+   "featured": false
+  },
+  "content": {
+   "t": "صناعة المحتوى",
+   "en_t": "Content Creation",
+   "tf": "صناعة المحتوى والعلامة الشخصية",
+   "en_tf": "Content Creation & Personal Brand",
+   "p": 89,
+   "l": 16,
+   "h": 6,
+   "c": "#0891B2",
+   "i": "content",
+   "lv": "مبتدئ",
+   "en_lv": "Beginner",
+   "beg": 1,
+   "mob": 1,
+   "cap": 1,
+   "s": "صناعة محتوى مفيد وبناء حضور شخصي على المنصات.",
+   "en_s": "Create useful content and build a personal presence online.",
+   "d": "ابنِ جمهوراً وحوّله إلى مصدر دخل.",
+   "en_d": "Build an audience and turn it into income.",
+   "u": [
+    "اختيار المجال المناسب",
+    "كتابة النص",
+    "التصوير بالهاتف",
+    "تحويل المتابعين إلى دخل"
+   ],
+   "en_u": [
+    "Choosing the right niche",
+    "Scriptwriting",
+    "Filming with your phone",
+    "Turning followers into income"
+   ],
+   "syn": [
+    "يوتيوب",
+    "بلوغر",
+    "محتوى",
+    "content",
+    "creator",
+    "انفلونسر"
+   ],
+   "comp": "video",
+   "hidden": false,
+   "featured": false
+  },
+  "video": {
+   "t": "المونتاج",
+   "en_t": "Video Editing",
+   "tf": "المونتاج بالذكاء الاصطناعي",
+   "en_tf": "AI Video Editing",
+   "p": 97,
+   "l": 16,
+   "h": 6,
+   "c": "#C026D3",
+   "i": "video",
+   "lv": "مبتدئ",
+   "en_lv": "Beginner",
+   "beg": 1,
+   "mob": 1,
+   "cap": 1,
+   "s": "مونتاج الريلز والإعلانات بأدوات الذكاء الاصطناعي.",
+   "en_s": "Edit reels and ads with AI tools.",
+   "d": "مهارة مطلوبة يمكنك البدء بها من هاتفك.",
+   "en_d": "An in-demand skill you can start from your phone.",
+   "u": [
+    "أساسيات المونتاج",
+    "CapCut وأدوات الذكاء الاصطناعي",
+    "مونتاج الريلز والإعلانات",
+    "بيع الخدمة للعملاء"
+   ],
+   "en_u": [
+    "Editing basics",
+    "CapCut and AI tools",
+    "Editing reels and ads",
+    "Selling the service to clients"
+   ],
+   "syn": [
+    "كاب كت",
+    "capcut",
+    "مونتاج",
+    "editing",
+    "video",
+    "ريلز"
+   ],
+   "comp": "sales",
+   "hidden": false,
+   "featured": false
+  },
+  "design": {
+   "t": "التصميم",
+   "en_t": "Design",
+   "tf": "التصميم بالذكاء الاصطناعي",
+   "en_tf": "AI Graphic Design",
+   "p": 99,
+   "l": 16,
+   "h": 6,
+   "c": "#65A30D",
+   "i": "design",
+   "lv": "مبتدئ",
+   "en_lv": "Beginner",
+   "beg": 1,
+   "mob": 0,
+   "cap": 1,
+   "s": "تصميم المنشورات والهويات بأدوات حديثة وسهلة.",
+   "en_s": "Design posts and brand identities with modern, easy tools.",
+   "d": "صمّم منشورات وهويات احترافية حتى لو بدأت من الصفر.",
+   "en_d": "Design professional posts and brand identities, even from zero.",
+   "u": [
+    "أساسيات التصميم",
+    "Canva وأدوات الذكاء الاصطناعي",
+    "المنشورات والهويات",
+    "بناء معرض أعمال"
+   ],
+   "en_u": [
+    "Design basics",
+    "Canva and AI tools",
+    "Posts and brand identities",
+    "Building a portfolio"
+   ],
+   "syn": [
+    "كانفا",
+    "canva",
+    "فوتوشوب",
+    "design",
+    "جرافيك",
+    "تصميم"
+   ],
+   "comp": "freelance",
+   "hidden": false,
+   "featured": false
+  },
+  "smm": {
+   "t": "إدارة السوشيال",
+   "en_t": "Social Media",
+   "tf": "إدارة السوشيال ميديا",
+   "en_tf": "Social Media Management",
+   "p": 79,
+   "l": 14,
+   "h": 5,
+   "c": "#4F46E5",
+   "i": "smm",
+   "lv": "مبتدئ",
+   "en_lv": "Beginner",
+   "beg": 1,
+   "mob": 1,
+   "cap": 1,
+   "s": "إدارة حسابات المتاجر والشركات وخطط المحتوى.",
+   "en_s": "Manage accounts and content plans for shops and businesses.",
+   "d": "كل متجر يحتاج من يدير حساباته، ويمكن أن تكون أنت.",
+   "en_d": "Every shop needs someone to run its accounts, and that can be you.",
+   "u": [
+    "خطة المحتوى الشهرية",
+    "إدارة الحسابات باحتراف",
+    "التعامل مع العملاء",
+    "تسعير الخدمة"
+   ],
+   "en_u": [
+    "Monthly content plan",
+    "Managing accounts professionally",
+    "Working with clients",
+    "Pricing the service"
+   ],
+   "syn": [
+    "سوشيال",
+    "انستغرام",
+    "social",
+    "ادمن"
+   ],
+   "comp": "sales",
+   "hidden": false,
+   "featured": false
+  },
+  "nocode": {
+   "t": "بناء المواقع",
+   "en_t": "Websites",
+   "tf": "بناء المواقع بالذكاء الاصطناعي",
+   "en_tf": "AI Website Building",
+   "p": 97,
+   "l": 18,
+   "h": 7,
+   "c": "#0D9488",
+   "i": "nocode",
+   "lv": "مبتدئ",
+   "en_lv": "Beginner",
+   "beg": 1,
+   "mob": 0,
+   "cap": 1,
+   "s": "بناء المواقع وصفحات الهبوط دون كتابة كود.",
+   "en_s": "Build websites and landing pages without code.",
+   "d": "ابنِ مواقع وتطبيقات بدون كتابة كود.",
+   "en_d": "Build websites and apps without writing code.",
+   "u": [
+    "بناء موقع في دقائق",
+    "صفحات الهبوط",
+    "تطبيقات بسيطة بدون برمجة",
+    "بيع الخدمة للشركات"
+   ],
+   "en_u": [
+    "A website in minutes",
+    "Landing pages",
+    "Simple no-code apps",
+    "Selling the service to businesses"
+   ],
+   "syn": [
+    "موقع",
+    "ويب",
+    "website",
+    "no code",
+    "صفحه"
+   ],
+   "comp": "sales",
+   "hidden": false,
+   "featured": false
+  },
+  "automation": {
+   "t": "الأتمتة",
+   "en_t": "Automation",
+   "tf": "الأتمتة وروبوتات المحادثة",
+   "en_tf": "Automation & Chatbots",
+   "p": 79,
+   "l": 18,
+   "h": 7,
+   "c": "#475569",
+   "i": "automation",
+   "lv": "مبتدئ",
+   "en_lv": "Beginner",
+   "beg": 1,
+   "mob": 0,
+   "cap": 1,
+   "s": "روبوتات المحادثة وأتمتة الأعمال المتكررة.",
+   "en_s": "Chatbots and automating repetitive work.",
+   "d": "اجعل أعمال الشركات المتكررة تسير تلقائياً عبر روبوتات المحادثة.",
+   "en_d": "Automate repetitive business work with chatbots.",
+   "u": [
+    "روبوت محادثة لواتساب وإنستغرام",
+    "أدوات n8n وMake",
+    "أتمتة أعمال الشركات",
+    "تسعير المشاريع"
+   ],
+   "en_u": [
+    "WhatsApp and Instagram chatbots",
+    "n8n and Make tools",
+    "Automating business work",
+    "Pricing projects"
+   ],
+   "syn": [
+    "بوت",
+    "شات بوت",
+    "n8n",
+    "make",
+    "bot",
+    "chatbot"
+   ],
+   "comp": "sales",
+   "hidden": false,
+   "featured": false
+  },
+  "freelance": {
+   "t": "العمل الحر",
+   "en_t": "Freelancing",
+   "tf": "العمل الحر",
+   "en_tf": "Freelancing",
+   "p": 49,
+   "l": 12,
+   "h": 4,
+   "c": "#B45309",
+   "i": "freelance",
+   "lv": "مبتدئ",
+   "en_lv": "Beginner",
+   "beg": 1,
+   "mob": 0,
+   "cap": 1,
+   "s": "إيجاد العملاء وتسعير عملك واستلام أموالك.",
+   "en_s": "Find clients, price your work and get paid.",
+   "d": "كيف تجد العملاء، وتسعّر عملك، وتستلم أموالك في العراق.",
+   "en_d": "How to find clients, price your work and get paid in Iraq.",
+   "u": [
+    "بناء ملف احترافي",
+    "منصات العمل الحر",
+    "الوصول إلى العملاء",
+    "استلام الأموال في العراق"
+   ],
+   "en_u": [
+    "Building a professional profile",
+    "Freelance platforms",
+    "Reaching clients",
+    "Getting paid in Iraq"
+   ],
+   "syn": [
+    "فريلانس",
+    "مستقل",
+    "freelance",
+    "upwork",
+    "fiverr",
+    "خمسات"
+   ],
+   "comp": "sales",
+   "hidden": false,
+   "featured": false
+  }
+ },
+ "tutors": [
+  {
+   "id": "founder",
+   "name": "",
+   "en_name": "",
+   "role": "مؤسس طوّرني",
+   "en_role": "Tawrni founder",
+   "spec": "مدرّب التداول",
+   "en_spec": "Trading instructor",
+   "bio": "",
+   "en_bio": "",
+   "photo": "",
+   "courses": [
+    "trading"
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "كيف أختار المجال المناسب؟",
+   "a": "أجب عن اختبار المجالات (10 أسئلة)، وسنرشح لك مجالاً رئيسياً ومجالاً مكمّلاً وبدائل. القرار النهائي لك، ويمكنك تصفّح جميع المجالات.",
+   "en_q": "How do I choose the right field?",
+   "en_a": "Take the field quiz (10 questions) and we’ll recommend a main field, a matching field and alternatives. The final choice is yours, and you can browse every field."
+  },
+  {
+   "q": "هل أحتاج إلى حاسوب؟",
+   "a": "بعض المجالات يكفي فيها الهاتف. استخدم فلتر «بالهاتف فقط» في الرئيسية لعرضها. وصفحة كل مجال توضح الأجهزة المطلوبة.",
+   "en_q": "Do I need a computer?",
+   "en_a": "Some fields only need a phone. Use the “Phone only” filter on Home to see them. Each field page shows the devices you need."
+  },
+  {
+   "q": "هل أحتاج إلى رأس مال للعمل؟",
+   "a": "بعض المهارات يمكن ممارستها دون رأس مال، مثل المبيعات والتصميم والمونتاج. استخدم فلتر «دون رأس مال للعمل». هذا منفصل عن سعر الكورس.",
+   "en_q": "Do I need capital to practise?",
+   "en_a": "Some skills need no capital, like sales, design and video editing. Use the “No capital to practise” filter. This is separate from the course price."
+  },
+  {
+   "q": "كيف يمكنني الدفع؟",
+   "a": "عبر زين كاش أو كي كارد أو ماستر كارد وفيزا. السعر بالدولار، ويُحسب بالدينار العراقي عند الدفع.",
+   "en_q": "How can I pay?",
+   "en_a": "With ZainCash, Qi Card, Mastercard or Visa. Prices are in USD and charged in Iraqi dinars."
+  },
+  {
+   "q": "هل أدفع مرة واحدة أم شهرياً؟",
+   "a": "تدفع مرة واحدة لكل كورس أو للباقة الشاملة، دون اشتراك شهري.",
+   "en_q": "Do I pay once or monthly?",
+   "en_a": "You pay once per course or for the bundle, with no monthly subscription."
+  },
+  {
+   "q": "ما مدة الوصول إلى الكورس؟",
+   "a": "تُوضَّح مدة الوصول في شروط الاستخدام عند الإطلاق.",
+   "en_q": "How long do I have access?",
+   "en_a": "Access duration will be set out in the terms of use at launch."
+  },
+  {
+   "q": "كيف أشاهد الدروس؟",
+   "a": "من صفحة «كورساتي» في التطبيق. ويُحفظ تقدّمك تلقائياً، وتكمل من حيث توقفت.",
+   "en_q": "How do I watch lessons?",
+   "en_a": "From “My courses” in the app. Your progress is saved automatically so you continue where you left off."
+  },
+  {
+   "q": "كيف أحصل على شهادتي؟",
+   "a": "عند إكمال جميع دروس الكورس تصدر شهادة إتمام باسمك، برقم تحقق ورمز QR.",
+   "en_q": "How do I get my certificate?",
+   "en_a": "When you finish every lesson, a certificate is issued in your name with a verification ID and QR code."
+  },
+  {
+   "q": "هل توجد سياسة لاسترداد المبلغ؟",
+   "a": "سياسة الاسترداد قيد الإعداد، وتُنشر قبل تفعيل الدفع.",
+   "en_q": "Is there a refund policy?",
+   "en_a": "The refund policy is being prepared and will be published before payments go live."
+  },
+  {
+   "q": "كيف أتواصل مع الدعم؟",
+   "a": "من «حسابي» ثم «تواصل معنا عبر واتساب».",
+   "en_q": "How do I contact support?",
+   "en_a": "Go to “Account”, then “Contact us on WhatsApp”."
+  }
+ ],
+ "legal": {
+  "privacy": {
+   "ar": "مسودة، تُراجع قانونياً قبل النشر.\n## البيانات التي نجمعها\nالاسم، ورقم الهاتف (واتساب)، وإجابات اختبار المجالات، وتقدّمك في الدروس.\n## لماذا نجمعها\nلإنشاء حسابك، وإرسال نتيجة الاختبار وخطة البداية، وحفظ تقدّمك وإصدار شهاداتك، والتواصل معك بخصوص الدعم.\n## الدفع\nتتم عمليات الدفع عبر مزودي دفع معتمدين. لا نخزّن بيانات بطاقتك.\n## مشاركة البيانات\nلا نبيع بياناتك لأي جهة. نشاركها فقط مع مزودي الخدمة الضروريين لتشغيل المنصة.\n## حذف الحساب\nيمكنك حذف حسابك وبياناتك في أي وقت من داخل التطبيق.\n## الأطفال\nالتطبيق غير موجّه لمن هم دون 13 عاماً.",
+   "en": "Draft, to be legally reviewed before publishing.\n## Data we collect\nYour name, phone (WhatsApp) number, field-quiz answers and lesson progress.\n## Why we collect it\nTo create your account, send your quiz result and starter plan, save your progress, issue certificates and contact you about support.\n## Payment\nPayments go through licensed payment providers. We don’t store your card details.\n## Data sharing\nWe never sell your data. We share it only with service providers needed to run the platform.\n## Delete account\nYou can delete your account and data at any time from within the app.\n## Children\nThe app is not intended for children under 13."
+  },
+  "terms": {
+   "ar": "",
+   "en": ""
+  },
+  "refund": {
+   "ar": "",
+   "en": ""
+  }
+ },
+ "quiz": {
+  "v": 2,
+  "q": [
+   {
+    "q": "كم ساعة يمكنك أن تخصص يومياً؟",
+    "en_q": "How many hours can you give each day?",
+    "o": [
+     {
+      "t": "أقل من ساعتين",
+      "en_t": "Less than two hours",
+      "w": {
+       "sales": 2,
+       "freelance": 1,
+       "design": 1,
+       "ai": 2
+      }
+     },
+     {
+      "t": "من ساعتين إلى أربع",
+      "en_t": "Two to four hours",
+      "w": {
+       "marketing": 2,
+       "video": 2,
+       "smm": 2,
+       "ads": 1,
+       "design": 1
+      }
+     },
+     {
+      "t": "أكثر من أربع ساعات",
+      "en_t": "More than four hours",
+      "w": {
+       "ecom": 2,
+       "trading": 1,
+       "content": 2,
+       "automation": 1,
+       "nocode": 1
+      }
+     }
+    ]
+   },
+   {
+    "q": "هل لديك مبلغ تبدأ به؟",
+    "en_q": "Do you have money to start with?",
+    "o": [
+     {
+      "t": "لا، أريد البدء بدون رأس مال",
+      "en_t": "No, I want to start without capital",
+      "w": {
+       "sales": 3,
+       "design": 2,
+       "video": 2,
+       "smm": 2,
+       "freelance": 2,
+       "ai": 2
+      }
+     },
+     {
+      "t": "مبلغ بسيط (100 إلى 500$)",
+      "en_t": "A small amount ($100 to $500)",
+      "w": {
+       "ads": 2,
+       "content": 1,
+       "nocode": 2,
+       "automation": 2,
+       "marketing": 2
+      }
+     },
+     {
+      "t": "أكثر من 500$",
+      "en_t": "More than $500",
+      "w": {
+       "ecom": 3,
+       "trading": 3,
+       "ads": 1
+      }
+     }
+    ]
+   },
+   {
+    "q": "ما الذي يصفك أكثر؟",
+    "en_q": "What describes you best?",
+    "o": [
+     {
+      "t": "أحب التحدث مع الناس",
+      "en_t": "I like talking to people",
+      "w": {
+       "sales": 3,
+       "smm": 2,
+       "content": 1,
+       "marketing": 1
+      }
+     },
+     {
+      "t": "أحب العمل وحدي بهدوء",
+      "en_t": "I like working alone, quietly",
+      "w": {
+       "design": 2,
+       "video": 2,
+       "nocode": 2,
+       "automation": 2,
+       "trading": 2
+      }
+     },
+     {
+      "t": "بين الاثنين",
+      "en_t": "Somewhere in between",
+      "w": {
+       "marketing": 2,
+       "ads": 2,
+       "ecom": 2,
+       "freelance": 2
+      }
+     }
+    ]
+   },
+   {
+    "q": "هل تشعر بالراحة أمام الكاميرا؟",
+    "en_q": "Are you comfortable on camera?",
+    "o": [
+     {
+      "t": "نعم، تماماً",
+      "en_t": "Yes, totally",
+      "w": {
+       "content": 4,
+       "sales": 1
+      }
+     },
+     {
+      "t": "أحياناً",
+      "en_t": "Sometimes",
+      "w": {
+       "video": 2,
+       "smm": 2,
+       "marketing": 1
+      }
+     },
+     {
+      "t": "لا، أفضّل البقاء خلفها",
+      "en_t": "No, I prefer to stay behind it",
+      "w": {
+       "design": 2,
+       "trading": 2,
+       "automation": 2,
+       "nocode": 2,
+       "ads": 1
+      }
+     }
+    ]
+   },
+   {
+    "q": "ما الذي يجذبك أكثر؟",
+    "en_q": "What attracts you most?",
+    "o": [
+     {
+      "t": "الأرقام والتحليل",
+      "en_t": "Numbers and analysis",
+      "w": {
+       "trading": 3,
+       "ads": 3,
+       "marketing": 1
+      }
+     },
+     {
+      "t": "الإبداع والتصميم",
+      "en_t": "Creativity and design",
+      "w": {
+       "design": 3,
+       "video": 3,
+       "content": 1
+      }
+     },
+     {
+      "t": "الإقناع والتفاوض",
+      "en_t": "Persuasion and negotiation",
+      "w": {
+       "sales": 3,
+       "ecom": 2,
+       "freelance": 1
+      }
+     },
+     {
+      "t": "التقنية والأدوات الجديدة",
+      "en_t": "Tech and new tools",
+      "w": {
+       "ai": 3,
+       "nocode": 3,
+       "automation": 3
+      }
+     }
+    ]
+   },
+   {
+    "q": "كيف تتعامل مع المخاطرة؟",
+    "en_q": "How do you handle risk?",
+    "o": [
+     {
+      "t": "أتقبلها إذا كان الربح يستحق",
+      "en_t": "I accept it if the reward is worth it",
+      "w": {
+       "trading": 3,
+       "ecom": 2,
+       "ads": 1
+      }
+     },
+     {
+      "t": "مخاطرة محسوبة فقط",
+      "en_t": "Calculated risk only",
+      "w": {
+       "marketing": 2,
+       "content": 2,
+       "ads": 1,
+       "nocode": 1
+      }
+     },
+     {
+      "t": "أفضّل دخلاً ثابتاً ومضموناً",
+      "en_t": "I prefer a steady, secure income",
+      "w": {
+       "freelance": 2,
+       "design": 2,
+       "video": 2,
+       "smm": 2,
+       "sales": 1,
+       "ai": 1
+      }
+     }
+    ]
+   },
+   {
+    "q": "ما الأجهزة التي لديك؟",
+    "en_q": "What devices do you have?",
+    "o": [
+     {
+      "t": "هاتف فقط",
+      "en_t": "Just a phone",
+      "w": {
+       "video": 2,
+       "smm": 2,
+       "content": 2,
+       "sales": 2,
+       "ecom": 1
+      }
+     },
+     {
+      "t": "لابتوب أو حاسوب",
+      "en_t": "A laptop or computer",
+      "w": {
+       "design": 2,
+       "nocode": 2,
+       "automation": 2,
+       "ads": 1,
+       "trading": 1,
+       "ai": 1
+      }
+     }
+    ]
+   },
+   {
+    "q": "ما هدفك الأساسي؟",
+    "en_q": "What’s your main goal?",
+    "o": [
+     {
+      "t": "دخل سريع بأقرب وقت",
+      "en_t": "Quick income as soon as possible",
+      "w": {
+       "sales": 2,
+       "smm": 2,
+       "freelance": 3,
+       "ecom": 1
+      }
+     },
+     {
+      "t": "بناء مشروعي الخاص",
+      "en_t": "Building my own business",
+      "w": {
+       "ecom": 2,
+       "marketing": 2,
+       "automation": 1,
+       "nocode": 1
+      }
+     },
+     {
+      "t": "تطوير عملي الحالي",
+      "en_t": "Growing my current work",
+      "w": {
+       "ai": 3,
+       "marketing": 2,
+       "sales": 1,
+       "ads": 1
+      }
+     },
+     {
+      "t": "استثمار أموالي وتنميتها",
+      "en_t": "Investing and growing my money",
+      "w": {
+       "trading": 4
+      }
+     }
+    ]
+   },
+   {
+    "q": "كم تستخدم أدوات الذكاء الاصطناعي مثل ChatGPT؟",
+    "en_q": "How much do you use AI tools like ChatGPT?",
+    "o": [
+     {
+      "t": "لم أستخدمها أبداً",
+      "en_t": "Never",
+      "w": {
+       "ai": 2,
+       "sales": 1
+      }
+     },
+     {
+      "t": "أستخدمها قليلاً",
+      "en_t": "A little",
+      "w": {
+       "ai": 1,
+       "content": 1,
+       "design": 1
+      }
+     },
+     {
+      "t": "أستخدمها كثيراً",
+      "en_t": "A lot",
+      "w": {
+       "automation": 2,
+       "nocode": 2
+      }
+     }
+    ]
+   },
+   {
+    "q": "لو عندك ساعة فراغ، ماذا تفعل؟",
+    "en_q": "With a free hour, what do you do?",
+    "o": [
+     {
+      "t": "أتابع الأسواق والتحليلات",
+      "en_t": "Follow markets and analysis",
+      "w": {
+       "trading": 2
+      }
+     },
+     {
+      "t": "أصمم أو أعدّل فيديو",
+      "en_t": "Design or edit a video",
+      "w": {
+       "design": 1,
+       "video": 2
+      }
+     },
+     {
+      "t": "أتصفح تيك توك وإنستغرام",
+      "en_t": "Scroll TikTok and Instagram",
+      "w": {
+       "content": 2,
+       "smm": 2,
+       "marketing": 1
+      }
+     },
+     {
+      "t": "أجرّب تطبيقات وأدوات جديدة",
+      "en_t": "Try new apps and tools",
+      "w": {
+       "ai": 1,
+       "nocode": 2,
+       "automation": 1
+      }
+     },
+     {
+      "t": "أبيع وأشتري أشياء",
+      "en_t": "Buy and sell things",
+      "w": {
+       "ecom": 2,
+       "sales": 2
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "badges": {
+  "path": {
+   "i": "compass",
+   "t": "عرفت طريقي",
+   "en_t": "Found my path",
+   "d": "أكمل اختبار المجالات",
+   "en_d": "Complete the field quiz"
+  },
+  "step": {
+   "i": "steps",
+   "t": "أول خطوة",
+   "en_t": "First step",
+   "d": "أكمل أول درس",
+   "en_d": "Finish your first lesson"
+  },
+  "start": {
+   "i": "bookopen",
+   "t": "بداية الرحلة",
+   "en_t": "Journey begins",
+   "d": "أكمل 3 دروس في كورس واحد",
+   "en_d": "Finish 3 lessons in one course"
+  },
+  "d3": {
+   "i": "cal",
+   "t": "ثلاثة أيام من التطور",
+   "en_t": "Three days of growth",
+   "d": "تعلّم 3 أيام متتالية",
+   "en_d": "Learn 3 days in a row"
+  },
+  "d7": {
+   "i": "flame",
+   "t": "متعلّم مثابر",
+   "en_t": "Persistent learner",
+   "d": "تعلّم 7 أيام متتالية",
+   "en_d": "Learn 7 days in a row"
+  },
+  "l10": {
+   "i": "layers",
+   "t": "عشرة دروس",
+   "en_t": "Ten lessons",
+   "d": "أكمل 10 دروس",
+   "en_d": "Finish 10 lessons"
+  },
+  "unit": {
+   "i": "boxes",
+   "t": "أول وحدة",
+   "en_t": "First unit",
+   "d": "أكمل وحدة تعليمية كاملة",
+   "en_d": "Finish a whole unit"
+  },
+  "prac": {
+   "i": "pen",
+   "t": "تعلمت وطبّقت",
+   "en_t": "Learned & applied",
+   "d": "أكمل أول درس تطبيق عملي",
+   "en_d": "Finish your first practice lesson"
+  },
+  "cert": {
+   "i": "award",
+   "t": "أول شهادة",
+   "en_t": "First certificate",
+   "d": "احصل على أول شهادة إتمام",
+   "en_d": "Earn your first certificate"
+  }
+ }
+}

@@ -76,6 +76,7 @@ svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .nav button{display:flex;flex-direction:column;align-items:center;gap:3px;font:500 12px "Readex Pro";color:var(--mut);width:76px;min-height:48px;position:relative}
 .nav button.on::before{content:"";position:absolute;top:-10px;width:28px;height:3px;border-radius:3px;background:var(--gold)}
 .nav button.on span{font-weight:600}
+.ph[dir=ltr] .nav button{width:auto;flex:1;min-width:0;font-size:11px;letter-spacing:-.1px}.ph[dir=ltr] .nav button span{white-space:nowrap}
 .nav button.on{color:var(--head)}
 .nav button.on svg{color:var(--gold)}
 .ph.dark .nav button.on{color:#fff}
@@ -478,10 +479,22 @@ body.dk .bcell .bs{color:#8E9AB8}
 .bstack{position:absolute;top:18px;inset-inline-end:18px;display:grid;grid-template-columns:repeat(3,14px);gap:5px;opacity:.85}.bstack i{width:14px;height:14px;border-radius:5px}
 .bf{display:flex;justify-content:space-between;align-items:center;margin-top:14px;gap:10px}
 .pr{display:flex;align-items:baseline;gap:8px;direction:ltr}.pr b{font:700 26px "Readex Pro"}.pr s{opacity:.6}
-.bundle .btn{width:auto;padding:0 16px}
+.bundle .btn{width:auto;padding:0 16px;white-space:nowrap}.bundle .bf{flex-wrap:wrap}
 .bhero{border-radius:22px;padding:22px;background:linear-gradient(150deg,#152347,#1E3366);color:#fff;margin-bottom:14px}
 .bhero h1{font-size:24px;margin:10px 0 4px}.bhero p{color:#C9D3EA}.bhero .pr{margin:12px 0 6px;justify-content:flex-start}
 .ph[dir=rtl] .bhero .pr{justify-content:flex-end}
+.bf .pr{flex-direction:column;align-items:flex-start;gap:2px;direction:inherit}.bf .pr b{direction:ltr}.pr .sep{font:500 11.5px "IBM Plex Sans Arabic";color:#C9D3EA;opacity:1}
+.bsv{color:#F2C46D!important;font:600 14px "Readex Pro";margin-bottom:6px}
+.bmath{padding:14px 16px;margin-bottom:14px}.bmath div{display:flex;justify-content:space-between;gap:10px;padding:7px 0;font-size:14px;border-bottom:1px solid var(--line)}.bmath div:last-child{border:0}.bmath b{font:600 15px "Readex Pro";color:var(--head)}.bmath .ok,.bmath .ok b{color:var(--ok)}
+.csum2{background:var(--soft);border-radius:14px;padding:6px 12px;margin-top:4px}.csum2>div{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;font-size:13.5px;border-bottom:1px dashed var(--line)}.csum2>div:last-child{border:0}
+.csum2 span>small{display:block;font-size:11.5px}.csum2 span>b{font:600 14px "Readex Pro";color:var(--head)}.csum2>div>b{font:600 15px "Readex Pro";color:var(--head)}.csum2 .ok,.csum2 .ok b{color:var(--ok)}.csum2 .tot span,.csum2 .tot b{font:700 16px "Readex Pro";color:var(--head)}
+.pr2{display:flex;gap:6px;align-items:baseline}.pr2 s{color:var(--mut);font-size:13px}.pr2 b{font:600 15px "Readex Pro";color:var(--ok)}
+.card.combo .csum2+.note{margin-bottom:4px}
+.bnr{display:flex;align-items:center;gap:10px;margin:0 20px 14px;padding:12px 14px;border:1px solid color-mix(in srgb,#E9A93A 45%,transparent);background:color-mix(in srgb,#E9A93A 12%,var(--card));font-size:14px;color:var(--head);cursor:pointer}.bnr span{flex:1}.bnr svg{color:#C8891F;flex-shrink:0}
+.iqd{margin-top:12px}.iqd .note{margin-top:6px}
+.prv{position:fixed;top:env(safe-area-inset-top);left:50%;transform:translateX(-50%);z-index:99;background:#E9A93A;color:#152347;font:600 12px "Readex Pro";padding:5px 14px;border-radius:0 0 12px 12px;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+.maint{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 30px;gap:14px;background:#0F1A33;color:#DCE3F2}.maint .lg{height:64px}.maint h1{font:700 22px "Readex Pro";color:#fff}.maint p{color:#AAB8D1;max-width:300px}
+.links{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}.links a{padding:8px 14px;border-radius:12px;background:var(--soft);color:var(--head);font:500 13px "Readex Pro";text-decoration:none}
 .note2{display:flex;gap:10px;padding:14px;margin-bottom:12px;font-size:13.5px}.note2>svg{color:var(--gold);flex:none;margin-top:2px}.note2 p{color:var(--mut);margin-top:2px}
 /* tutors & trust */
 .tutors{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 20px}
@@ -840,6 +853,13 @@ ENR.unshift(
 [/^لأنك اخترت: «(.+)»$/,m=>`Because you chose: “${tr(m[1])}”`],[/^يكمّل ما تتعلمه في (.+)$/,m=>`Complements what you learn in ${tr(m[1])}`],
 [/^الدرس التالي: (.+)$/,m=>`Next: ${tr(m[1])}`],[/^أول درس: (.+)$/,m=>`First lesson: ${tr(m[1])}`],[/^حققته في (.+)$/,m=>`Earned on ${m[1]}`],[/^المدرّب: (.+)$/,m=>`Instructor: ${m[1]}`]
 );
+/* pricing v3 + catalog */
+Object.assign(EN,{'وفّر':'Save','استكشف الباقة الشاملة':'Explore the bundle','اشترِ الباقة الشاملة':'Buy the bundle','تكلفة المجالات منفردة':'Fields bought separately','سعر الباقة الشاملة':'Bundle price','التوفير':'You save','متوسط تكلفة المجال ضمن الباقة':'Average per field in the bundle','توفّر مع الباقة':'You save with the bundle',
+'المجال الرئيسي':'Main field','المجال المكمّل':'Matching field','المجموع قبل الخصم':'Total before discount','الإجمالي بعد الخصم':'Total after discount','خصم':'Discount','المبلغ بالدينار العراقي':'Amount in Iraqi dinars','رسوم وسيلة الدفع':'Payment method fee','المبلغ النهائي':'Final amount','سعر الصرف المعتمد:':'Exchange rate:',
+'نعود قريباً':'Back soon','إعادة المحاولة':'Try again','نجري تحسينات على المنصة، ونعود خلال وقت قصير.':'We are improving the platform and will be back shortly.','معاينة غير منشورة':'Unpublished preview'});
+ENR.unshift([/^بدل (\$[\d,]+) عند شراء المجالات منفردة$/,m=>`instead of ${m[1]} bought separately`],[/^وفّر (\$[\d,]+) عند شراء الباقة الشاملة$/,m=>`Save ${m[1]} with the bundle`],
+[/^توفّر (\$[\d,]+) عند شراء المجالين معاً، ويمكنك شراء المجال الرئيسي وحده\.$/,m=>`You save ${m[1]} buying both. You can also buy the main field alone.`],
+[/^خصم المجالين معاً \($/,()=>'Discount on both ('],[/^خصم المجال المكمّل \($/,()=>'Matching-field discount ('],[/^([\d,]+) د\.ع$/,m=>`${m[1]} IQD`],[/^تعلّم جميع المجالات الـ(\d+) ضمن باقة واحدة\.$/,m=>`Learn all ${m[1]} fields in one bundle.`]);
 
 //---------------------------------------------------------------------
 //
@@ -3208,59 +3228,48 @@ target:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0zM17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 
 tagp:'M9 14l6-6M9.5 8.5h.01M14.5 13.5h.01M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z',
 img:'M4 4h16v16H4zM4 16l5-5 4 4 3-3 4 4M15 9h.01'
 };
-const ic=(n,s)=>`<svg class="i${['back','fwd','logout'].includes(n)?' fl':''}" viewBox="0 0 24 24"${s?` style="width:${s}px;height:${s}px"`:''}><path d="${P[n]}"/></svg>`;
+const ic=(n,s)=>{if(!P[n])n=F[n]&&P[F[n].i]?F[n].i:'layers';return `<svg class="i${['back','fwd','logout'].includes(n)?' fl':''}" viewBox="0 0 24 24"${s?` style="width:${s}px;height:${s}px"`:''}><path d="${P[n]}"/></svg>`};
 
 /* ===== config (one place for everything that may change) ===== */
 const CONFIG={
  version:'1.0.0',
- supportPhone:'',            // رقم واتساب الدعم الرسمي، مثل 9647XXXXXXXXX. فارغ = لم يُحدد بعد
  webUrl:'https://cdhhdfxx.github.io/tawrni-web/',
  verifyBase:'https://cdhhdfxx.github.io/tawrni-web/verify.html?id=',
- bundle:499,
- comboRate:.2,               // خصم المجال المكمّل، يُطبّق على مجموع المجالين
- refundPolicy:false,         // صار عندنا سياسة استرداد معتمدة؟
- weekStart:6                 // السبت
+ weekStart:6,                // السبت
+ // القيم التالية تأتي من catalog.json (لوحة تحكم المالك)، وهذه احتياط فقط
+ bundle:0,comboRate:0,comboOn:'both',fxRate:0,fees:{},supportPhone:'',refundPolicy:false,maintenance:{},banner:{},show:{bundle:true,tutors:true,trust:true},home:{},links:{}
 };
 
-/* ===== data ===== */
-// s: وصف قصير للبطاقة · mob: يمكن ممارسته كاملاً بالهاتف · cap: لا يحتاج رأس مال لممارسة المهارة · beg: مناسب للمبتدئين
-const F={
-trading:{t:'التداول',tf:'التداول',p:200,l:24,h:9,c:'#16A34A',lv:'مبتدئ إلى متوسط',beg:1,mob:0,cap:0,s:'تحليل الأسواق وإدارة المخاطر واتخاذ قرارات مدروسة.',d:'أساسيات الأسواق والتحليل وإدارة المخاطر، بطريقة واضحة ومسؤولة.',u:['أساسيات الأسواق','التحليل الفني والأساسي','إدارة رأس المال والمخاطر','نفسية المتداول وخطة التداول']},
-marketing:{t:'التسويق الرقمي',tf:'التسويق الرقمي',p:100,l:20,h:7,c:'#F97316',lv:'مبتدئ',beg:1,mob:0,cap:0,s:'الوصول إلى العملاء وتسويق المنتجات والخدمات رقمياً.',d:'كيف توصل أي منتج أو خدمة إلى الناس المناسبين وتقنعهم بالشراء.',u:['فهم العميل والسوق','صياغة العرض والعلامة','التسويق عبر السوشيال ميديا','قياس النتائج وتحسينها']},
-sales:{t:'المبيعات',tf:'المبيعات',p:50,l:15,h:5,c:'#E11D48',lv:'مبتدئ',beg:1,mob:1,cap:1,s:'مهارات البيع والتفاوض والتعامل مع العملاء.',d:'كيف تبيع بثقة، وترد على الاعتراضات، وتُغلق الصفقة.',u:['نفسية الشراء','الرد على الاعتراضات','إغلاق الصفقة','البيع عبر واتساب والرسائل']},
-ai:{t:'الذكاء الاصطناعي',tf:'الذكاء الاصطناعي في العمل',p:99,l:22,h:8,c:'#7C3AED',lv:'مبتدئ',beg:1,mob:0,cap:1,s:'أدوات الذكاء الاصطناعي لتوفير الوقت في عملك اليومي.',d:'اجعل الذكاء الاصطناعي يعمل معك، ويوفر وقتك في المهام اليومية.',u:['كتابة الأوامر الصحيحة','الذكاء الاصطناعي في الكتابة','الصور والفيديو بالذكاء الاصطناعي','أتمتة المهام اليومية']},
-ads:{t:'الإعلانات الممولة',tf:'الإعلانات الممولة',p:100,l:18,h:7,c:'#2563EB',lv:'مبتدئ',beg:1,mob:0,cap:0,s:'إدارة إعلانات ميتا وتيك توك وقراءة نتائجها.',d:'إدارة إعلانات ميتا وتيك توك للمتاجر والشركات بأقل تكلفة.',u:['إعلانات ميتا','إعلانات تيك توك','استهداف الجمهور المناسب','قراءة الأرقام وخفض التكلفة']},
-ecom:{t:'التجارة الإلكترونية',tf:'التجارة الإلكترونية',p:100,l:20,h:7,c:'#DB2777',lv:'مبتدئ',beg:1,mob:1,cap:0,s:'إطلاق متجر إلكتروني وإدارته من المنتج إلى التوصيل.',d:'افتح متجرك الإلكتروني: من اختيار المنتج حتى التوصيل.',u:['اختيار المنتج الرابح','الاستيراد والتوريد','بناء المتجر','الشحن والدفع عند الاستلام']},
-content:{t:'صناعة المحتوى',tf:'صناعة المحتوى والعلامة الشخصية',p:75,l:16,h:6,c:'#0891B2',lv:'مبتدئ',beg:1,mob:1,cap:1,s:'صناعة محتوى مفيد وبناء حضور شخصي على المنصات.',d:'ابنِ جمهوراً وحوّله إلى مصدر دخل.',u:['اختيار المجال المناسب','كتابة النص','التصوير بالهاتف','تحويل المتابعين إلى دخل']},
-video:{t:'المونتاج',tf:'المونتاج بالذكاء الاصطناعي',p:75,l:16,h:6,c:'#C026D3',lv:'مبتدئ',beg:1,mob:1,cap:1,s:'مونتاج الريلز والإعلانات بأدوات الذكاء الاصطناعي.',d:'مهارة مطلوبة يمكنك البدء بها من هاتفك.',u:['أساسيات المونتاج','CapCut وأدوات الذكاء الاصطناعي','مونتاج الريلز والإعلانات','بيع الخدمة للعملاء']},
-design:{t:'التصميم',tf:'التصميم بالذكاء الاصطناعي',p:75,l:16,h:6,c:'#65A30D',lv:'مبتدئ',beg:1,mob:0,cap:1,s:'تصميم المنشورات والهويات بأدوات حديثة وسهلة.',d:'صمّم منشورات وهويات احترافية حتى لو بدأت من الصفر.',u:['أساسيات التصميم','Canva وأدوات الذكاء الاصطناعي','المنشورات والهويات','بناء معرض أعمال']},
-smm:{t:'إدارة السوشيال',tf:'إدارة السوشيال ميديا',p:75,l:14,h:5,c:'#4F46E5',lv:'مبتدئ',beg:1,mob:1,cap:1,s:'إدارة حسابات المتاجر والشركات وخطط المحتوى.',d:'كل متجر يحتاج من يدير حساباته، ويمكن أن تكون أنت.',u:['خطة المحتوى الشهرية','إدارة الحسابات باحتراف','التعامل مع العملاء','تسعير الخدمة']},
-nocode:{t:'بناء المواقع',tf:'بناء المواقع بالذكاء الاصطناعي',p:99,l:18,h:7,c:'#0D9488',lv:'مبتدئ',beg:1,mob:0,cap:1,s:'بناء المواقع وصفحات الهبوط دون كتابة كود.',d:'ابنِ مواقع وتطبيقات بدون كتابة كود.',u:['بناء موقع في دقائق','صفحات الهبوط','تطبيقات بسيطة بدون برمجة','بيع الخدمة للشركات']},
-automation:{t:'الأتمتة',tf:'الأتمتة وروبوتات المحادثة',p:99,l:18,h:7,c:'#475569',lv:'مبتدئ',beg:1,mob:0,cap:1,s:'روبوتات المحادثة وأتمتة الأعمال المتكررة.',d:'اجعل أعمال الشركات المتكررة تسير تلقائياً عبر روبوتات المحادثة.',u:['روبوت محادثة لواتساب وإنستغرام','أدوات n8n وMake','أتمتة أعمال الشركات','تسعير المشاريع']},
-freelance:{t:'العمل الحر',tf:'العمل الحر',p:50,l:12,h:4,c:'#B45309',lv:'مبتدئ',beg:1,mob:0,cap:1,s:'إيجاد العملاء وتسعير عملك واستلام أموالك.',d:'كيف تجد العملاء، وتسعّر عملك، وتستلم أموالك في العراق.',u:['بناء ملف احترافي','منصات العمل الحر','الوصول إلى العملاء','استلام الأموال في العراق']}
-};
-const KEYS=Object.keys(F);
-const SUM=KEYS.reduce((a,k)=>a+F[k].p,0), BUNDLE=CONFIG.bundle;
-const COMP={trading:'ai',marketing:'ads',sales:'marketing',ai:'automation',ads:'marketing',ecom:'ads',content:'video',video:'sales',design:'freelance',smm:'sales',nocode:'sales',automation:'sales',freelance:'sales'};
-const SYN={trading:['فوركس','forex','اسهم','عملات','كريبتو','بورصه','crypto','stocks','ذهب'],marketing:['ماركتنج','تسويق','marketing','براند'],sales:['بيع','sales','تفاوض','اقناع'],ai:['شات جي بي تي','chatgpt','gpt','ai','ذكاء'],ads:['اعلانات','ميتا','فيسبوك','تيك توك','ads','ممول'],ecom:['متجر','دروبشيبنغ','shopify','store','بيع اونلاين'],content:['يوتيوب','بلوغر','محتوى','content','creator','انفلونسر'],video:['كاب كت','capcut','مونتاج','editing','video','ريلز'],design:['كانفا','canva','فوتوشوب','design','جرافيك','تصميم'],smm:['سوشيال','انستغرام','social','ادمن'],nocode:['موقع','ويب','website','no code','صفحه'],automation:['بوت','شات بوت','n8n','make','bot','chatbot'],freelance:['فريلانس','مستقل','freelance','upwork','fiverr','خمسات']};
-// المدرّبون: لا نعرض معلومات غير مؤكدة. تُملأ الحقول عند توفر الصور والنبذات الحقيقية.
-const TUTORS=[{id:'founder',name:'',role:'مؤسس طوّرني',spec:'مدرّب التداول',courses:['trading'],photo:'',bio:''}];
-const tutorOf=k=>TUTORS.find(t=>t.courses.includes(k));
-
-const Q=[
-{q:'كم ساعة يمكنك أن تخصص يومياً؟',o:[['أقل من ساعتين',{sales:2,freelance:1,design:1,ai:2}],['من ساعتين إلى أربع',{marketing:2,video:2,smm:2,ads:1,design:1}],['أكثر من أربع ساعات',{ecom:2,trading:1,content:2,automation:1,nocode:1}]]},
-{q:'هل لديك مبلغ تبدأ به؟',o:[['لا، أريد البدء بدون رأس مال',{sales:3,design:2,video:2,smm:2,freelance:2,ai:2}],['مبلغ بسيط (100 إلى 500$)',{ads:2,content:1,nocode:2,automation:2,marketing:2}],['أكثر من 500$',{ecom:3,trading:3,ads:1}]]},
-{q:'ما الذي يصفك أكثر؟',o:[['أحب التحدث مع الناس',{sales:3,smm:2,content:1,marketing:1}],['أحب العمل وحدي بهدوء',{design:2,video:2,nocode:2,automation:2,trading:2}],['بين الاثنين',{marketing:2,ads:2,ecom:2,freelance:2}]]},
-{q:'هل تشعر بالراحة أمام الكاميرا؟',o:[['نعم، تماماً',{content:4,sales:1}],['أحياناً',{video:2,smm:2,marketing:1}],['لا، أفضّل البقاء خلفها',{design:2,trading:2,automation:2,nocode:2,ads:1}]]},
-{q:'ما الذي يجذبك أكثر؟',o:[['الأرقام والتحليل',{trading:3,ads:3,marketing:1}],['الإبداع والتصميم',{design:3,video:3,content:1}],['الإقناع والتفاوض',{sales:3,ecom:2,freelance:1}],['التقنية والأدوات الجديدة',{ai:3,nocode:3,automation:3}]]},
-{q:'كيف تتعامل مع المخاطرة؟',o:[['أتقبلها إذا كان الربح يستحق',{trading:3,ecom:2,ads:1}],['مخاطرة محسوبة فقط',{marketing:2,content:2,ads:1,nocode:1}],['أفضّل دخلاً ثابتاً ومضموناً',{freelance:2,design:2,video:2,smm:2,sales:1,ai:1}]]},
-{q:'ما الأجهزة التي لديك؟',o:[['هاتف فقط',{video:2,smm:2,content:2,sales:2,ecom:1}],['لابتوب أو حاسوب',{design:2,nocode:2,automation:2,ads:1,trading:1,ai:1}]]},
-{q:'ما هدفك الأساسي؟',o:[['دخل سريع بأقرب وقت',{sales:2,smm:2,freelance:3,ecom:1}],['بناء مشروعي الخاص',{ecom:2,marketing:2,automation:1,nocode:1}],['تطوير عملي الحالي',{ai:3,marketing:2,sales:1,ads:1}],['استثمار أموالي وتنميتها',{trading:4}]]},
-{q:'كم تستخدم أدوات الذكاء الاصطناعي مثل ChatGPT؟',o:[['لم أستخدمها أبداً',{ai:2,sales:1}],['أستخدمها قليلاً',{ai:1,content:1,design:1}],['أستخدمها كثيراً',{automation:2,nocode:2}]]},
-{q:'لو عندك ساعة فراغ، ماذا تفعل؟',o:[['أتابع الأسواق والتحليلات',{trading:2}],['أصمم أو أعدّل فيديو',{design:1,video:2}],['أتصفح تيك توك وإنستغرام',{content:2,smm:2,marketing:1}],['أجرّب تطبيقات وأدوات جديدة',{ai:1,nocode:2,automation:1}],['أبيع وأشتري أشياء',{ecom:2,sales:2}]]}
-];
-// أعلى درجة ممكنة لكل مجال، حتى تكون نسبة التوافق حقيقية: درجتك ÷ أعلى درجة ممكنة
-const MAXS={};KEYS.forEach(k=>MAXS[k]=Q.reduce((a,q)=>a+Math.max(0,...q.o.map(o=>o[1][k]||0)),0));
+/* ===== data: المصدر الوحيد هو catalog.json، ويُعدَّل من لوحة تحكم المالك ===== */
+const F={},KEYS=[],COMP={},SYN={},TUTORS=[],Q=[],MAXS={},FAQ=[],LEGAL={};
+let SUM=0,BUNDLE=0;
+const tutorOf=k=>TUTORS.find(t=>(t.courses||[]).includes(k));
+const CAT0={"schema":1,"updated":"2026-12-22","settings":{"bundle":399,"comboRate":0.2,"comboOn":"both","fxRate":0,"fees":{"zain":0,"qi":0,"visa":0},"supportPhone":"","refundPolicy":false,"maintenance":{"on":false,"ar":"نجري تحسينات على المنصة، ونعود خلال وقت قصير.","en":"We are improving the platform and will be back shortly."},"banner":{"on":false,"ar":"","en":"","k":""},"show":{"bundle":true,"tutors":true,"trust":true},"home":{"ar":"ماذا ستتعلّم اليوم؟","en":"What will you learn today?"},"links":{"instagram":"","tiktok":"","facebook":"","youtube":"","website":""}},"order":["trading","marketing","sales","ai","ads","ecom","content","video","design","smm","nocode","automation","freelance"],"fields":{"trading":{"t":"التداول","en_t":"Trading","tf":"التداول","en_tf":"Trading","p":149,"l":24,"h":9,"c":"#16A34A","i":"trading","lv":"مبتدئ إلى متوسط","en_lv":"Beginner to intermediate","beg":1,"mob":0,"cap":0,"s":"تحليل الأسواق وإدارة المخاطر واتخاذ قرارات مدروسة.","en_s":"Analyse markets, manage risk and make considered decisions.","d":"أساسيات الأسواق والتحليل وإدارة المخاطر، بطريقة واضحة ومسؤولة.","en_d":"Market basics, analysis and risk management, taught clearly and responsibly.","u":["أساسيات الأسواق","التحليل الفني والأساسي","إدارة رأس المال والمخاطر","نفسية المتداول وخطة التداول"],"en_u":["Market basics","Technical and fundamental analysis","Capital and risk management","Trader psychology and trading plan"],"syn":["فوركس","forex","اسهم","عملات","كريبتو","بورصه","crypto","stocks","ذهب"],"comp":"ai","hidden":false,"featured":false},"marketing":{"t":"التسويق الرقمي","en_t":"Digital Marketing","tf":"التسويق الرقمي","en_tf":"Digital Marketing","p":89,"l":20,"h":7,"c":"#F97316","i":"marketing","lv":"مبتدئ","en_lv":"Beginner","beg":1,"mob":0,"cap":0,"s":"الوصول إلى العملاء وتسويق المنتجات والخدمات رقمياً.","en_s":"Reach customers and market products and services online.","d":"كيف توصل أي منتج أو خدمة إلى الناس المناسبين وتقنعهم بالشراء.","en_d":"How to get any product or service to the right people and convince them to buy.","u":["فهم العميل والسوق","صياغة العرض والعلامة","التسويق عبر السوشيال ميديا","قياس النتائج وتحسينها"],"en_u":["Understanding the customer and market","Crafting the offer and brand","Social media marketing","Measuring and improving results"],"syn":["ماركتنج","تسويق","marketing","براند"],"comp":"ads","hidden":false,"featured":false},"sales":{"t":"المبيعات","en_t":"Sales","tf":"المبيعات","en_tf":"Sales","p":89,"l":15,"h":5,"c":"#E11D48","i":"sales","lv":"مبتدئ","en_lv":"Beginner","beg":1,"mob":1,"cap":1,"s":"مهارات البيع والتفاوض والتعامل مع العملاء.","en_s":"Selling, negotiating and working with customers.","d":"كيف تبيع بثقة، وترد على الاعتراضات، وتُغلق الصفقة.","en_d":"How to sell with confidence, handle objections and close the deal.","u":["نفسية الشراء","الرد على الاعتراضات","إغلاق الصفقة","البيع عبر واتساب والرسائل"],"en_u":["Buyer psychology","Handling objections","Closing the deal","Selling on WhatsApp and DMs"],"syn":["بيع","sales","تفاوض","اقناع"],"comp":"marketing","hidden":false,"featured":false},"ai":{"t":"الذكاء الاصطناعي","en_t":"AI","tf":"الذكاء الاصطناعي في العمل","en_tf":"AI at Work","p":99,"l":22,"h":8,"c":"#7C3AED","i":"ai","lv":"مبتدئ","en_lv":"Beginner","beg":1,"mob":0,"cap":1,"s":"أدوات الذكاء الاصطناعي لتوفير الوقت في عملك اليومي.","en_s":"AI tools that save time in your daily work.","d":"اجعل الذكاء الاصطناعي يعمل معك، ويوفر وقتك في المهام اليومية.","en_d":"Put AI to work for you and save time on everyday tasks.","u":["كتابة الأوامر الصحيحة","الذكاء الاصطناعي في الكتابة","الصور والفيديو بالذكاء الاصطناعي","أتمتة المهام اليومية"],"en_u":["Writing the right prompts","AI for writing","AI images and video","Automating daily tasks"],"syn":["شات جي بي تي","chatgpt","gpt","ai","ذكاء"],"comp":"automation","hidden":false,"featured":false},"ads":{"t":"الإعلانات الممولة","en_t":"Paid Ads","tf":"الإعلانات الممولة","en_tf":"Paid Ads","p":79,"l":18,"h":7,"c":"#2563EB","i":"ads","lv":"مبتدئ","en_lv":"Beginner","beg":1,"mob":0,"cap":0,"s":"إدارة إعلانات ميتا وتيك توك وقراءة نتائجها.","en_s":"Run Meta and TikTok ads and read the results.","d":"إدارة إعلانات ميتا وتيك توك للمتاجر والشركات بأقل تكلفة.","en_d":"Run Meta and TikTok ads for shops and businesses at the lowest cost.","u":["إعلانات ميتا","إعلانات تيك توك","استهداف الجمهور المناسب","قراءة الأرقام وخفض التكلفة"],"en_u":["Meta ads","TikTok ads","Targeting the right audience","Reading the numbers and cutting costs"],"syn":["اعلانات","ميتا","فيسبوك","تيك توك","ads","ممول"],"comp":"marketing","hidden":false,"featured":false},"ecom":{"t":"التجارة الإلكترونية","en_t":"E-commerce","tf":"التجارة الإلكترونية","en_tf":"E-commerce","p":99,"l":20,"h":7,"c":"#DB2777","i":"ecom","lv":"مبتدئ","en_lv":"Beginner","beg":1,"mob":1,"cap":0,"s":"إطلاق متجر إلكتروني وإدارته من المنتج إلى التوصيل.","en_s":"Launch and run an online store, from product to delivery.","d":"افتح متجرك الإلكتروني: من اختيار المنتج حتى التوصيل.","en_d":"Open your online store: from choosing the product to delivery.","u":["اختيار المنتج الرابح","الاستيراد والتوريد","بناء المتجر","الشحن والدفع عند الاستلام"],"en_u":["Picking a winning product","Importing and sourcing","Building the store","Shipping and cash on delivery"],"syn":["متجر","دروبشيبنغ","shopify","store","بيع اونلاين"],"comp":"ads","hidden":false,"featured":false},"content":{"t":"صناعة المحتوى","en_t":"Content Creation","tf":"صناعة المحتوى والعلامة الشخصية","en_tf":"Content Creation & Personal Brand","p":89,"l":16,"h":6,"c":"#0891B2","i":"content","lv":"مبتدئ","en_lv":"Beginner","beg":1,"mob":1,"cap":1,"s":"صناعة محتوى مفيد وبناء حضور شخصي على المنصات.","en_s":"Create useful content and build a personal presence online.","d":"ابنِ جمهوراً وحوّله إلى مصدر دخل.","en_d":"Build an audience and turn it into income.","u":["اختيار المجال المناسب","كتابة النص","التصوير بالهاتف","تحويل المتابعين إلى دخل"],"en_u":["Choosing the right niche","Scriptwriting","Filming with your phone","Turning followers into income"],"syn":["يوتيوب","بلوغر","محتوى","content","creator","انفلونسر"],"comp":"video","hidden":false,"featured":false},"video":{"t":"المونتاج","en_t":"Video Editing","tf":"المونتاج بالذكاء الاصطناعي","en_tf":"AI Video Editing","p":97,"l":16,"h":6,"c":"#C026D3","i":"video","lv":"مبتدئ","en_lv":"Beginner","beg":1,"mob":1,"cap":1,"s":"مونتاج الريلز والإعلانات بأدوات الذكاء الاصطناعي.","en_s":"Edit reels and ads with AI tools.","d":"مهارة مطلوبة يمكنك البدء بها من هاتفك.","en_d":"An in-demand skill you can start from your phone.","u":["أساسيات المونتاج","CapCut وأدوات الذكاء الاصطناعي","مونتاج الريلز والإعلانات","بيع الخدمة للعملاء"],"en_u":["Editing basics","CapCut and AI tools","Editing reels and ads","Selling the service to clients"],"syn":["كاب كت","capcut","مونتاج","editing","video","ريلز"],"comp":"sales","hidden":false,"featured":false},"design":{"t":"التصميم","en_t":"Design","tf":"التصميم بالذكاء الاصطناعي","en_tf":"AI Graphic Design","p":99,"l":16,"h":6,"c":"#65A30D","i":"design","lv":"مبتدئ","en_lv":"Beginner","beg":1,"mob":0,"cap":1,"s":"تصميم المنشورات والهويات بأدوات حديثة وسهلة.","en_s":"Design posts and brand identities with modern, easy tools.","d":"صمّم منشورات وهويات احترافية حتى لو بدأت من الصفر.","en_d":"Design professional posts and brand identities, even from zero.","u":["أساسيات التصميم","Canva وأدوات الذكاء الاصطناعي","المنشورات والهويات","بناء معرض أعمال"],"en_u":["Design basics","Canva and AI tools","Posts and brand identities","Building a portfolio"],"syn":["كانفا","canva","فوتوشوب","design","جرافيك","تصميم"],"comp":"freelance","hidden":false,"featured":false},"smm":{"t":"إدارة السوشيال","en_t":"Social Media","tf":"إدارة السوشيال ميديا","en_tf":"Social Media Management","p":79,"l":14,"h":5,"c":"#4F46E5","i":"smm","lv":"مبتدئ","en_lv":"Beginner","beg":1,"mob":1,"cap":1,"s":"إدارة حسابات المتاجر والشركات وخطط المحتوى.","en_s":"Manage accounts and content plans for shops and businesses.","d":"كل متجر يحتاج من يدير حساباته، ويمكن أن تكون أنت.","en_d":"Every shop needs someone to run its accounts, and that can be you.","u":["خطة المحتوى الشهرية","إدارة الحسابات باحتراف","التعامل مع العملاء","تسعير الخدمة"],"en_u":["Monthly content plan","Managing accounts professionally","Working with clients","Pricing the service"],"syn":["سوشيال","انستغرام","social","ادمن"],"comp":"sales","hidden":false,"featured":false},"nocode":{"t":"بناء المواقع","en_t":"Websites","tf":"بناء المواقع بالذكاء الاصطناعي","en_tf":"AI Website Building","p":97,"l":18,"h":7,"c":"#0D9488","i":"nocode","lv":"مبتدئ","en_lv":"Beginner","beg":1,"mob":0,"cap":1,"s":"بناء المواقع وصفحات الهبوط دون كتابة كود.","en_s":"Build websites and landing pages without code.","d":"ابنِ مواقع وتطبيقات بدون كتابة كود.","en_d":"Build websites and apps without writing code.","u":["بناء موقع في دقائق","صفحات الهبوط","تطبيقات بسيطة بدون برمجة","بيع الخدمة للشركات"],"en_u":["A website in minutes","Landing pages","Simple no-code apps","Selling the service to businesses"],"syn":["موقع","ويب","website","no code","صفحه"],"comp":"sales","hidden":false,"featured":false},"automation":{"t":"الأتمتة","en_t":"Automation","tf":"الأتمتة وروبوتات المحادثة","en_tf":"Automation & Chatbots","p":79,"l":18,"h":7,"c":"#475569","i":"automation","lv":"مبتدئ","en_lv":"Beginner","beg":1,"mob":0,"cap":1,"s":"روبوتات المحادثة وأتمتة الأعمال المتكررة.","en_s":"Chatbots and automating repetitive work.","d":"اجعل أعمال الشركات المتكررة تسير تلقائياً عبر روبوتات المحادثة.","en_d":"Automate repetitive business work with chatbots.","u":["روبوت محادثة لواتساب وإنستغرام","أدوات n8n وMake","أتمتة أعمال الشركات","تسعير المشاريع"],"en_u":["WhatsApp and Instagram chatbots","n8n and Make tools","Automating business work","Pricing projects"],"syn":["بوت","شات بوت","n8n","make","bot","chatbot"],"comp":"sales","hidden":false,"featured":false},"freelance":{"t":"العمل الحر","en_t":"Freelancing","tf":"العمل الحر","en_tf":"Freelancing","p":49,"l":12,"h":4,"c":"#B45309","i":"freelance","lv":"مبتدئ","en_lv":"Beginner","beg":1,"mob":0,"cap":1,"s":"إيجاد العملاء وتسعير عملك واستلام أموالك.","en_s":"Find clients, price your work and get paid.","d":"كيف تجد العملاء، وتسعّر عملك، وتستلم أموالك في العراق.","en_d":"How to find clients, price your work and get paid in Iraq.","u":["بناء ملف احترافي","منصات العمل الحر","الوصول إلى العملاء","استلام الأموال في العراق"],"en_u":["Building a professional profile","Freelance platforms","Reaching clients","Getting paid in Iraq"],"syn":["فريلانس","مستقل","freelance","upwork","fiverr","خمسات"],"comp":"sales","hidden":false,"featured":false}},"tutors":[{"id":"founder","name":"","en_name":"","role":"مؤسس طوّرني","en_role":"Tawrni founder","spec":"مدرّب التداول","en_spec":"Trading instructor","bio":"","en_bio":"","photo":"","courses":["trading"]}],"faq":[{"q":"كيف أختار المجال المناسب؟","a":"أجب عن اختبار المجالات (10 أسئلة)، وسنرشح لك مجالاً رئيسياً ومجالاً مكمّلاً وبدائل. القرار النهائي لك، ويمكنك تصفّح جميع المجالات.","en_q":"How do I choose the right field?","en_a":"Take the field quiz (10 questions) and we’ll recommend a main field, a matching field and alternatives. The final choice is yours, and you can browse every field."},{"q":"هل أحتاج إلى حاسوب؟","a":"بعض المجالات يكفي فيها الهاتف. استخدم فلتر «بالهاتف فقط» في الرئيسية لعرضها. وصفحة كل مجال توضح الأجهزة المطلوبة.","en_q":"Do I need a computer?","en_a":"Some fields only need a phone. Use the “Phone only” filter on Home to see them. Each field page shows the devices you need."},{"q":"هل أحتاج إلى رأس مال للعمل؟","a":"بعض المهارات يمكن ممارستها دون رأس مال، مثل المبيعات والتصميم والمونتاج. استخدم فلتر «دون رأس مال للعمل». هذا منفصل عن سعر الكورس.","en_q":"Do I need capital to practise?","en_a":"Some skills need no capital, like sales, design and video editing. Use the “No capital to practise” filter. This is separate from the course price."},{"q":"كيف يمكنني الدفع؟","a":"عبر زين كاش أو كي كارد أو ماستر كارد وفيزا. السعر بالدولار، ويُحسب بالدينار العراقي عند الدفع.","en_q":"How can I pay?","en_a":"With ZainCash, Qi Card, Mastercard or Visa. Prices are in USD and charged in Iraqi dinars."},{"q":"هل أدفع مرة واحدة أم شهرياً؟","a":"تدفع مرة واحدة لكل كورس أو للباقة الشاملة، دون اشتراك شهري.","en_q":"Do I pay once or monthly?","en_a":"You pay once per course or for the bundle, with no monthly subscription."},{"q":"ما مدة الوصول إلى الكورس؟","a":"تُوضَّح مدة الوصول في شروط الاستخدام عند الإطلاق.","en_q":"How long do I have access?","en_a":"Access duration will be set out in the terms of use at launch."},{"q":"كيف أشاهد الدروس؟","a":"من صفحة «كورساتي» في التطبيق. ويُحفظ تقدّمك تلقائياً، وتكمل من حيث توقفت.","en_q":"How do I watch lessons?","en_a":"From “My courses” in the app. Your progress is saved automatically so you continue where you left off."},{"q":"كيف أحصل على شهادتي؟","a":"عند إكمال جميع دروس الكورس تصدر شهادة إتمام باسمك، برقم تحقق ورمز QR.","en_q":"How do I get my certificate?","en_a":"When you finish every lesson, a certificate is issued in your name with a verification ID and QR code."},{"q":"هل توجد سياسة لاسترداد المبلغ؟","a":"سياسة الاسترداد قيد الإعداد، وتُنشر قبل تفعيل الدفع.","en_q":"Is there a refund policy?","en_a":"The refund policy is being prepared and will be published before payments go live."},{"q":"كيف أتواصل مع الدعم؟","a":"من «حسابي» ثم «تواصل معنا عبر واتساب».","en_q":"How do I contact support?","en_a":"Go to “Account”, then “Contact us on WhatsApp”."}],"legal":{"privacy":{"ar":"مسودة، تُراجع قانونياً قبل النشر.\n## البيانات التي نجمعها\nالاسم، ورقم الهاتف (واتساب)، وإجابات اختبار المجالات، وتقدّمك في الدروس.\n## لماذا نجمعها\nلإنشاء حسابك، وإرسال نتيجة الاختبار وخطة البداية، وحفظ تقدّمك وإصدار شهاداتك، والتواصل معك بخصوص الدعم.\n## الدفع\nتتم عمليات الدفع عبر مزودي دفع معتمدين. لا نخزّن بيانات بطاقتك.\n## مشاركة البيانات\nلا نبيع بياناتك لأي جهة. نشاركها فقط مع مزودي الخدمة الضروريين لتشغيل المنصة.\n## حذف الحساب\nيمكنك حذف حسابك وبياناتك في أي وقت من داخل التطبيق.\n## الأطفال\nالتطبيق غير موجّه لمن هم دون 13 عاماً.","en":"Draft, to be legally reviewed before publishing.\n## Data we collect\nYour name, phone (WhatsApp) number, field-quiz answers and lesson progress.\n## Why we collect it\nTo create your account, send your quiz result and starter plan, save your progress, issue certificates and contact you about support.\n## Payment\nPayments go through licensed payment providers. We don’t store your card details.\n## Data sharing\nWe never sell your data. We share it only with service providers needed to run the platform.\n## Delete account\nYou can delete your account and data at any time from within the app.\n## Children\nThe app is not intended for children under 13."},"terms":{"ar":"","en":""},"refund":{"ar":"","en":""}},"quiz":{"v":2,"q":[{"q":"كم ساعة يمكنك أن تخصص يومياً؟","en_q":"How many hours can you give each day?","o":[{"t":"أقل من ساعتين","en_t":"Less than two hours","w":{"sales":2,"freelance":1,"design":1,"ai":2}},{"t":"من ساعتين إلى أربع","en_t":"Two to four hours","w":{"marketing":2,"video":2,"smm":2,"ads":1,"design":1}},{"t":"أكثر من أربع ساعات","en_t":"More than four hours","w":{"ecom":2,"trading":1,"content":2,"automation":1,"nocode":1}}]},{"q":"هل لديك مبلغ تبدأ به؟","en_q":"Do you have money to start with?","o":[{"t":"لا، أريد البدء بدون رأس مال","en_t":"No, I want to start without capital","w":{"sales":3,"design":2,"video":2,"smm":2,"freelance":2,"ai":2}},{"t":"مبلغ بسيط (100 إلى 500$)","en_t":"A small amount ($100 to $500)","w":{"ads":2,"content":1,"nocode":2,"automation":2,"marketing":2}},{"t":"أكثر من 500$","en_t":"More than $500","w":{"ecom":3,"trading":3,"ads":1}}]},{"q":"ما الذي يصفك أكثر؟","en_q":"What describes you best?","o":[{"t":"أحب التحدث مع الناس","en_t":"I like talking to people","w":{"sales":3,"smm":2,"content":1,"marketing":1}},{"t":"أحب العمل وحدي بهدوء","en_t":"I like working alone, quietly","w":{"design":2,"video":2,"nocode":2,"automation":2,"trading":2}},{"t":"بين الاثنين","en_t":"Somewhere in between","w":{"marketing":2,"ads":2,"ecom":2,"freelance":2}}]},{"q":"هل تشعر بالراحة أمام الكاميرا؟","en_q":"Are you comfortable on camera?","o":[{"t":"نعم، تماماً","en_t":"Yes, totally","w":{"content":4,"sales":1}},{"t":"أحياناً","en_t":"Sometimes","w":{"video":2,"smm":2,"marketing":1}},{"t":"لا، أفضّل البقاء خلفها","en_t":"No, I prefer to stay behind it","w":{"design":2,"trading":2,"automation":2,"nocode":2,"ads":1}}]},{"q":"ما الذي يجذبك أكثر؟","en_q":"What attracts you most?","o":[{"t":"الأرقام والتحليل","en_t":"Numbers and analysis","w":{"trading":3,"ads":3,"marketing":1}},{"t":"الإبداع والتصميم","en_t":"Creativity and design","w":{"design":3,"video":3,"content":1}},{"t":"الإقناع والتفاوض","en_t":"Persuasion and negotiation","w":{"sales":3,"ecom":2,"freelance":1}},{"t":"التقنية والأدوات الجديدة","en_t":"Tech and new tools","w":{"ai":3,"nocode":3,"automation":3}}]},{"q":"كيف تتعامل مع المخاطرة؟","en_q":"How do you handle risk?","o":[{"t":"أتقبلها إذا كان الربح يستحق","en_t":"I accept it if the reward is worth it","w":{"trading":3,"ecom":2,"ads":1}},{"t":"مخاطرة محسوبة فقط","en_t":"Calculated risk only","w":{"marketing":2,"content":2,"ads":1,"nocode":1}},{"t":"أفضّل دخلاً ثابتاً ومضموناً","en_t":"I prefer a steady, secure income","w":{"freelance":2,"design":2,"video":2,"smm":2,"sales":1,"ai":1}}]},{"q":"ما الأجهزة التي لديك؟","en_q":"What devices do you have?","o":[{"t":"هاتف فقط","en_t":"Just a phone","w":{"video":2,"smm":2,"content":2,"sales":2,"ecom":1}},{"t":"لابتوب أو حاسوب","en_t":"A laptop or computer","w":{"design":2,"nocode":2,"automation":2,"ads":1,"trading":1,"ai":1}}]},{"q":"ما هدفك الأساسي؟","en_q":"What’s your main goal?","o":[{"t":"دخل سريع بأقرب وقت","en_t":"Quick income as soon as possible","w":{"sales":2,"smm":2,"freelance":3,"ecom":1}},{"t":"بناء مشروعي الخاص","en_t":"Building my own business","w":{"ecom":2,"marketing":2,"automation":1,"nocode":1}},{"t":"تطوير عملي الحالي","en_t":"Growing my current work","w":{"ai":3,"marketing":2,"sales":1,"ads":1}},{"t":"استثمار أموالي وتنميتها","en_t":"Investing and growing my money","w":{"trading":4}}]},{"q":"كم تستخدم أدوات الذكاء الاصطناعي مثل ChatGPT؟","en_q":"How much do you use AI tools like ChatGPT?","o":[{"t":"لم أستخدمها أبداً","en_t":"Never","w":{"ai":2,"sales":1}},{"t":"أستخدمها قليلاً","en_t":"A little","w":{"ai":1,"content":1,"design":1}},{"t":"أستخدمها كثيراً","en_t":"A lot","w":{"automation":2,"nocode":2}}]},{"q":"لو عندك ساعة فراغ، ماذا تفعل؟","en_q":"With a free hour, what do you do?","o":[{"t":"أتابع الأسواق والتحليلات","en_t":"Follow markets and analysis","w":{"trading":2}},{"t":"أصمم أو أعدّل فيديو","en_t":"Design or edit a video","w":{"design":1,"video":2}},{"t":"أتصفح تيك توك وإنستغرام","en_t":"Scroll TikTok and Instagram","w":{"content":2,"smm":2,"marketing":1}},{"t":"أجرّب تطبيقات وأدوات جديدة","en_t":"Try new apps and tools","w":{"ai":1,"nocode":2,"automation":1}},{"t":"أبيع وأشتري أشياء","en_t":"Buy and sell things","w":{"ecom":2,"sales":2}}]}]},"badges":{"path":{"i":"compass","t":"عرفت طريقي","en_t":"Found my path","d":"أكمل اختبار المجالات","en_d":"Complete the field quiz"},"step":{"i":"steps","t":"أول خطوة","en_t":"First step","d":"أكمل أول درس","en_d":"Finish your first lesson"},"start":{"i":"bookopen","t":"بداية الرحلة","en_t":"Journey begins","d":"أكمل 3 دروس في كورس واحد","en_d":"Finish 3 lessons in one course"},"d3":{"i":"cal","t":"ثلاثة أيام من التطور","en_t":"Three days of growth","d":"تعلّم 3 أيام متتالية","en_d":"Learn 3 days in a row"},"d7":{"i":"flame","t":"متعلّم مثابر","en_t":"Persistent learner","d":"تعلّم 7 أيام متتالية","en_d":"Learn 7 days in a row"},"l10":{"i":"layers","t":"عشرة دروس","en_t":"Ten lessons","d":"أكمل 10 دروس","en_d":"Finish 10 lessons"},"unit":{"i":"boxes","t":"أول وحدة","en_t":"First unit","d":"أكمل وحدة تعليمية كاملة","en_d":"Finish a whole unit"},"prac":{"i":"pen","t":"تعلمت وطبّقت","en_t":"Learned & applied","d":"أكمل أول درس تطبيق عملي","en_d":"Finish your first practice lesson"},"cert":{"i":"award","t":"أول شهادة","en_t":"First certificate","d":"احصل على أول شهادة إتمام","en_d":"Earn your first certificate"}}};
+const nAll=()=>KEYS.length;
+function recalc(){SUM=KEYS.reduce((a,k)=>a+(+F[k].p||0),0);BUNDLE=+CONFIG.bundle||0;
+ Object.keys(MAXS).forEach(k=>delete MAXS[k]);Object.keys(F).forEach(k=>MAXS[k]=Q.reduce((a,q)=>a+Math.max(0,...q.o.map(o=>+o[1][k]||0)),0))}
+// خصم المجال المكمّل: comboOn='both' على مجموع المجالين (المعتمد)، أو 'comp' على المجال المكمّل وحده
+function comboCalc(a,b){const pa=+F[a].p,pb=+F[b].p,r=+CONFIG.comboRate||0,sub=pa+pb;
+ const disc=CONFIG.comboOn==='comp'?Math.round(pb*r):sub-Math.round(sub*(1-r));return{pa,pb,sub,disc,tot:sub-disc,pct:Math.round(r*100)}}
+function applyCatalog(c){if(!c||typeof c!=='object'||!c.fields)return false;
+ const en=(a,b)=>{if(a&&b&&typeof EN!=='undefined')EN[String(a).trim()]=String(b).trim()};
+ Object.assign(CONFIG,JSON.parse(JSON.stringify(c.settings||{})));
+ Object.keys(c.fields).forEach(k=>{const v=c.fields[k]||{};
+  F[k]=Object.assign({t:k,tf:k,p:0,l:1,h:1,c:'#475569',i:'layers',lv:'مبتدئ',beg:1,mob:0,cap:0,s:'',d:'',u:[],syn:[]},v);
+  if(!Array.isArray(F[k].u)||!F[k].u.length)F[k].u=['الوحدة الأولى'];
+  F[k].p=Math.max(0,+F[k].p||0);F[k].l=Math.max(F[k].u.length,+F[k].l||1);F[k].h=+F[k].h||1;
+  COMP[k]=v.comp||'';SYN[k]=v.syn||[];delete COURSE[k];
+  en(v.t,v.en_t);en(v.tf,v.en_tf);en(v.s,v.en_s);en(v.d,v.en_d);en(v.lv,v.en_lv);(v.u||[]).forEach((u,i)=>en(u,(v.en_u||[])[i]))});
+ KEYS.length=0;[...(c.order||[]),...Object.keys(F)].forEach(k=>{if(F[k]&&!F[k].hidden&&!KEYS.includes(k))KEYS.push(k)});
+ KEYS.forEach(k=>{if(!KEYS.includes(COMP[k])||COMP[k]===k)COMP[k]=KEYS.find(x=>x!==k)});
+ TUTORS.length=0;(c.tutors||[]).forEach(t=>{if(t.hidden)return;TUTORS.push(Object.assign({courses:[]},t));en(t.name,t.en_name);en(t.role,t.en_role);en(t.spec,t.en_spec);en(t.bio,t.en_bio)});
+ FAQ.length=0;(c.faq||[]).forEach(x=>{if(!x.q)return;FAQ.push([x.q,x.a]);en(x.q,x.en_q);en(x.a,x.en_a)});
+ Object.keys(LEGAL).forEach(k=>delete LEGAL[k]);Object.assign(LEGAL,c.legal||{});
+ if(c.quiz&&Array.isArray(c.quiz.q)&&c.quiz.q.length){Q.length=0;c.quiz.q.forEach(x=>{Q.push({q:x.q,o:x.o.map(o=>[o.t,o.w||{}])});en(x.q,x.en_q);x.o.forEach(o=>en(o.t,o.en_t))});CONFIG.quizV=c.quiz.v||1}
+ const bs=c.badges||{};BADGES.forEach(b=>{const o=bs[b.id];if(!o)return;['t','d','i'].forEach(x=>{if(o[x])b[x]=o[x]});if(b.n&&+o.n>0)b.n=+o.n;b.off=!!o.off;en(o.t,o.en_t);en(o.d,o.en_d)});
+ ['home','banner','maintenance'].forEach(x=>{const o=CONFIG[x]||{};en(o.ar,o.en)});
+ recalc();return true}
+const MD=t=>String(t||'').split('\n').map(l=>l.trim()).filter(Boolean).map(l=>l.startsWith('## ')?`<h4>${esc(l.slice(3))}</h4>`:`<p>${esc(l)}</p>`).join('');
 
 /* course structure (temporary content until the real courses are uploaded) */
 const COURSE={};
@@ -3324,14 +3333,15 @@ const maxInCourse=()=>Math.max(0,...Object.values(S.owned).map(o=>o.done.length)
 const BADGES=[
  {id:'path',i:'compass',t:'عرفت طريقي',d:'أكمل اختبار المجالات',p:()=>[S.quizDone?1:0,1],go:'quiz'},
  {id:'step',i:'steps',t:'أول خطوة',d:'أكمل أول درس',p:()=>[Math.min(totalDone(),1),1],go:'learn'},
- {id:'start',i:'bookopen',t:'بداية الرحلة',d:'أكمل 3 دروس في كورس واحد',p:()=>[Math.min(maxInCourse(),3),3],go:'learn'},
- {id:'d3',i:'cal',t:'ثلاثة أيام من التطور',d:'تعلّم 3 أيام متتالية',p:()=>[Math.min(Math.max(streak(),bestStreak()),3),3],go:'learn'},
- {id:'d7',i:'flame',t:'متعلّم مثابر',d:'تعلّم 7 أيام متتالية',p:()=>[Math.min(Math.max(streak(),bestStreak()),7),7],go:'learn'},
- {id:'l10',i:'layers',t:'عشرة دروس',d:'أكمل 10 دروس',p:()=>[Math.min(totalDone(),10),10],go:'learn'},
+ {id:'start',i:'bookopen',t:'بداية الرحلة',d:'أكمل 3 دروس في كورس واحد',n:3,p(){return[Math.min(maxInCourse(),this.n),this.n]},go:'learn'},
+ {id:'d3',i:'cal',t:'ثلاثة أيام من التطور',d:'تعلّم 3 أيام متتالية',n:3,p(){return[Math.min(Math.max(streak(),bestStreak()),this.n),this.n]},go:'learn'},
+ {id:'d7',i:'flame',t:'متعلّم مثابر',d:'تعلّم 7 أيام متتالية',n:7,p(){return[Math.min(Math.max(streak(),bestStreak()),this.n),this.n]},go:'learn'},
+ {id:'l10',i:'layers',t:'عشرة دروس',d:'أكمل 10 دروس',n:10,p(){return[Math.min(totalDone(),this.n),this.n]},go:'learn'},
  {id:'unit',i:'boxes',t:'أول وحدة',d:'أكمل وحدة تعليمية كاملة',p:()=>[unitDone()?1:0,1],go:'learn'},
  {id:'prac',i:'pen',t:'تعلمت وطبّقت',d:'أكمل أول درس تطبيق عملي',p:()=>[pracDone()?1:0,1],go:'learn'},
  {id:'cert',i:'award',t:'أول شهادة',d:'احصل على أول شهادة إتمام',p:()=>[Math.min(certs().length,1),1],go:'learn'}];
 const earned=b=>!!S.badges[b.id];
+applyCatalog(CAT0);
 // يسجّل الأوسمة الجديدة مرة واحدة فقط. الوسام المحقق لا يُسحب حتى لو تغيّر شرطه لاحقاً
 function checkBadges(silent){const n=[];BADGES.forEach(b=>{const [c,t]=b.p();if(c>=t&&!S.badges[b.id]){S.badges[b.id]=Date.now();n.push(b)}});if(!silent&&n.length)setTimeout(()=>A.celebrate(n[0],n.length),350);return n}
 
@@ -3367,13 +3377,14 @@ function fcard(k){const f=F[k],fav=S.fav.includes(k);
  <h4>${f.t}</h4><p class="fd">${f.s}</p>
  <div class="ftg">${isOwned(k)?'<span class="own">مشترك</span>':''}${f.mob?`<span class="tg">${ic('phone',12)}بالهاتف</span>`:''}</div>
  <div class="ft"><span class="meta"><b>${f.l}</b> درساً</span><span class="price">${usd(f.p)}</span></div></div>`}
+const bSave=()=>Math.max(0,SUM-BUNDLE),bPct=()=>SUM?(Math.round(bSave()/SUM*1000)/10).toFixed(1).replace(/\.0$/,''):'0';
 function bundleCard(){const all=KEYS.every(isOwned);
  return `<div class="bundle" role="button" tabindex="0" onclick="A.go('bundle')"><div class="bstack" aria-hidden="true">${KEYS.slice(0,9).map(k=>`<i style="background:${F[k].c}"></i>`).join('')}</div>
- <span class="save gold">وفّر ${usd(SUM-BUNDLE)}</span><h3>باقة طوّرني الشاملة</h3><p>تعلّم جميع المجالات الـ13 ضمن باقة واحدة.</p><small class="once">${ic('check',14)} دفعة واحدة، دون اشتراك شهري</small>
- <div class="bf"><div class="pr"><s>${usd(SUM)}</s><b>${usd(BUNDLE)}</b></div><span class="btn sm">${all?'تملك جميع المجالات':'تعرّف على الباقة'}</span></div></div>`}
+ <span class="save gold">وفّر <span class="raw">${bPct()}%</span></span><h3>باقة طوّرني الشاملة</h3><p>تعلّم جميع المجالات الـ${nAll()} ضمن باقة واحدة.</p><small class="once">${ic('check',14)} دفعة واحدة، دون اشتراك شهري</small>
+ <div class="bf"><div class="pr"><b>${usd(BUNDLE)}</b><small class="sep">بدل ${usd(SUM)} عند شراء المجالات منفردة</small></div><span class="btn sm">${all?'تملك جميع المجالات':'استكشف الباقة الشاملة'}</span></div></div>`}
 function gridHTML(){const ks=results();
  if(!ks.length)return `<div class="empty" style="grid-column:1/-1">${ic('search',30)}<b>لا توجد نتائج</b><p>جرّب كلمة أخرى أو امسح البحث.</p><button class="btn sec sm" onclick="A.search('',1)">مسح البحث</button></div>`;
- const cards=ks.map(fcard);const b=`<div style="grid-column:1/-1">${bundleCard()}</div>`;
+ const cards=ks.map(fcard);if(CONFIG.show.bundle===false||!BUNDLE)return cards.join('');const b=`<div style="grid-column:1/-1">${bundleCard()}</div>`;
  if(!S.q&&S.filter==='all')cards.splice(4,0,b);else cards.push(b);return cards.join('')}
 function homeCard(){const ks=Object.keys(S.owned);
  if(ks.length){const k=sortedOwned().find(k=>prog(k)<100);
@@ -3390,28 +3401,31 @@ function homeCard(){const ks=Object.keys(S.owned);
   return `<div class="hero"><h3>أكمل اكتشاف مجالك</h3><p>تبقّى القليل لتتعرّف على المجال المناسب لك.</p><div class="bar lt"><i style="width:${n/Q.length*100}%"></i></div><p class="qn"><b>${n}</b> من <b>${Q.length}</b></p><div class="hbtns"><button class="btn" onclick="A.resumeQuiz()">متابعة الاختبار</button><button class="lnk3" onclick="A.startQuiz()">ابدأ من جديد</button></div></div>`}
  return `<div class="hero">${compass()}<h3>اكتشف المجال الأنسب لك</h3><p>10 أسئلة بسيطة تساعدك على اختيار مهارة تناسب وقتك وإمكانياتك وأهدافك.</p><button class="btn" onclick="A.go('qintro')">${ic('compass',18)} ابدأ الاختبار المجاني</button></div>`}
 const compass=()=>`<svg class="cmp" viewBox="0 0 170 170" aria-hidden="true"><circle cx="85" cy="85" r="70" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="22"/><circle cx="85" cy="85" r="44" fill="none" stroke="rgba(233,169,58,.25)" stroke-width="2" stroke-dasharray="3 7"/><path d="M85 30 L98 85 L85 140 L72 85Z" fill="rgba(255,255,255,.12)"/><path d="M85 30 L98 85 L72 85Z" fill="#E9A93A"/><circle cx="85" cy="85" r="6" fill="#fff"/></svg>`;
+function bannerHTML(){const b=CONFIG.banner||{};if(!b.on||!b.ar)return '';const k=b.k&&F[b.k]&&KEYS.includes(b.k)?b.k:'';
+ return `<div class="card bnr" ${k?`role="button" onclick="A.go('field',0,{k:'${k}'})"`:''}>${ic('flag',18)}${S.lang==='en'&&b.en?`<span class="raw">${esc(b.en)}</span>`:`<span>${esc(b.ar)}</span>`}${k?ic('fwd',16):''}</div>`}
 function tutorsHTML(){return `<div class="h-sec pad"><h3>تعرّف على مدرّبي طوّرني</h3></div><div class="tutors">${TUTORS.map(t=>`<div class="card tcard"><div class="ph-ph">${t.photo?`<img src="${esc(t.photo)}" alt="">`:ic('user',26)}</div><b>${t.name?esc(t.name):t.role}</b><span class="mut">${t.spec}</span>${t.bio?'':'<small>الصورة والنبذة تُضاف قريباً</small>'}<button class="btn sec sm" onclick="A.go('tutor',0,{id:'${t.id}'})">تعرّف على المدرّب</button></div>`).join('')}
  <div class="card tcard soon"><div class="ph-ph">${ic('users',26)}</div><b>مدرّبو بقية المجالات</b><span class="mut">نعرّف بهم قبل الإطلاق</span><small>أشخاص حقيقيون بخبرة فعلية</small></div></div>`}
 function trustHTML(){return `<div class="h-sec pad"><h3>تعلّم بثقة</h3></div><div class="trust">${[['play','شاهد درساً مجانياً','قبل أن تقرر الشراء'],['receipt','دفعة واحدة','دون اشتراك شهري'],['award','شهادة إتمام','لكل كورس تكمله'],['chat','دعم عبر واتساب','للأسئلة والاستفسارات']].map(([i,t,s])=>`<div class="card"><span class="ti">${ic(i,20)}</span><b>${t}</b><small>${s}</small></div>`).join('')}</div>
  <div class="paym"><span>طرق الدفع</span><div><i style="background:#1D1D1B">ZainCash</i><i style="background:#F7A81B;color:#152347">Qi Card</i><i style="background:#2563EB">Visa</i><i style="background:#EB001B">Mastercard</i></div></div>`}
 SC.home=()=>`<div class="hhead">${LG(40)}<button class="ibtn" aria-label="الإشعارات" onclick="A.toast('لا توجد إشعارات جديدة')">${ic('bell',20)}</button></div>
- <div class="hello"><p class="hi">${S.name?`مرحباً، ${esc(first())}`:'مرحباً بك'}</p><h2>ماذا ستتعلّم اليوم؟</h2></div>${offline()}
+ <div class="hello"><p class="hi">${S.name?`مرحباً، ${esc(first())}`:'مرحباً بك'}</p><h2>${(()=>{const h=CONFIG.home||{};return S.lang==='en'&&h.en?`<span class="raw">${esc(h.en)}</span>`:esc(h.ar||'ماذا ستتعلّم اليوم؟')})()}</h2></div>${offline()}${bannerHTML()}
  <label class="search">${ic('search',20)}<input id="srch" type="search" enterkeyhint="search" aria-label="ابحث عن مجال أو مهارة…" placeholder="ابحث عن مجال أو مهارة…" value="${esc(S.q)}" oninput="A.search(this.value)"><button id="sclr" class="sclr" aria-label="مسح البحث" style="${S.q?'':'display:none'}" onclick="event.preventDefault();A.search('',1)">${ic('x',16)}</button></label>
  ${homeCard()}
  <div class="h-sec pad"><h3>كل المجالات</h3><span class="mut cnt" id="cnt">${nFields(results().length)}</span></div>
  <div class="chips">${filters().map(([v,t])=>`<button class="${S.filter===v?'on':''}" aria-pressed="${S.filter===v}" onclick="A.filter('${v}')">${t}</button>`).join('')}</div>
  <div class="grid" id="grid">${gridHTML()}</div>
- ${tutorsHTML()}${trustHTML()}<div class="gap-nav"></div>`;
+ ${CONFIG.show.tutors===false?'':tutorsHTML()}${CONFIG.show.trust===false?'':trustHTML()}<div class="gap-nav"></div>`;
 
 SC.bundle=()=>{const own=KEYS.filter(isOwned).length,all=own===KEYS.length;
  return `${top('باقة طوّرني الشاملة')}<div class="pad">
- <div class="bhero"><span class="save gold">وفّر ${usd(SUM-BUNDLE)}</span><h1>كل المجالات في باقة واحدة</h1><p>تعلّم جميع المجالات الـ13 ضمن باقة واحدة.</p>
- <div class="pr"><s>${usd(SUM)}</s><b>${usd(BUNDLE)}</b></div><small class="once">${ic('check',14)} دفعة واحدة، دون اشتراك شهري</small></div>
+ <div class="bhero"><span class="save gold">وفّر <span class="raw">${bPct()}%</span></span><h1>باقة طوّرني الشاملة</h1><p>تعلّم جميع المجالات الـ${nAll()} ضمن باقة واحدة.</p>
+ <div class="pr"><b>${usd(BUNDLE)}</b></div><p class="bsv">وفّر ${usd(bSave())} عند شراء الباقة الشاملة</p><small class="once">${ic('check',14)} دفعة واحدة، دون اشتراك شهري</small></div>
+ <div class="card bmath"><div><span class="mut">تكلفة المجالات منفردة</span><b dir="ltr">${usd(SUM)}</b></div><div><span class="mut">سعر الباقة الشاملة</span><b dir="ltr">${usd(BUNDLE)}</b></div><div class="ok"><span>التوفير</span><b dir="ltr">${usd(bSave())} · ${bPct()}%</b></div><div><span class="mut">متوسط تكلفة المجال ضمن الباقة</span><b dir="ltr">$${KEYS.length?(BUNDLE/KEYS.length).toFixed(2):'0'}</b></div></div>
  ${own&&!all?`<div class="card note2">${ic('info',18)}<div><b>تملك <span class="raw">${own}/${KEYS.length}</span></b><p>سعر الباقة ثابت، ولا يُخصم منه ما اشتريته سابقاً.</p></div></div>`:''}
  <div class="h-sec"><h3>المجالات المشمولة</h3><span class="mut cnt">${nFields(KEYS.length)}</span></div>
  ${KEYS.map(k=>`<button class="card item" style="margin-bottom:8px;width:100%;text-align:start" onclick="A.go('field',0,{k:'${k}'})">${icoBox(k)}<div style="flex:1"><h4>${F[k].tf}</h4><span class="mut sm"><b>${F[k].l}</b> درساً</span></div>${isOwned(k)?'<span class="own">مشترك</span>':`<span class="price sm2">${usd(F[k].p)}</span>`}</button>`).join('')}
  <div style="height:110px"></div></div>
- <div class="buy">${all?`<button class="btn sec" disabled>تملك جميع المجالات</button>`:`<div class="pp"><small>السعر</small><span class="price" style="font-size:22px">${usd(BUNDLE)}</span></div><button class="btn" onclick="A.buyBundle()">اشترك بالباقة</button>`}</div>`};
+ <div class="buy">${all?`<button class="btn sec" disabled>تملك جميع المجالات</button>`:`<div class="pp"><small>السعر</small><span class="price" style="font-size:22px">${usd(BUNDLE)}</span></div><button class="btn" onclick="A.buyBundle()">اشترِ الباقة الشاملة</button>`}</div>`};
 
 SC.tutor=({id})=>{const t=TUTORS.find(x=>x.id===id);
  return `${top('المدرّب')}<div class="pad" style="text-align:center"><div class="ph-ph xl">${t.photo?`<img src="${esc(t.photo)}" alt="">`:ic('user',44)}</div>
@@ -3459,33 +3473,42 @@ SC.lead=()=>{const L=S.lead;
  <label class="chk"><input type="checkbox" ${S.mkt?'checked':''} onchange="S.mkt=this.checked"><span>أرسلوا لي العروض والتحديثات (اختياري)</span></label>
  <div class="lock">${ic('shield')}نستخدم رقمك لحسابك ونتيجتك فقط، ولن نرسل لك رسائل مزعجة.</div>
  <button class="btn" onclick="A.submitLead()">اعرض نتيجتي</button></div>`};
-SC.result=()=>{const r=S.result;if(!r)return '';const m=F[r.main],c=F[r.comp],sub=m.p+c.p,combo=Math.round(sub*(1-CONFIG.comboRate));
+SC.result=()=>{const r=S.result;if(!r||!F[r.main])return '';if(!F[r.comp]||r.comp===r.main)r.comp=COMP[r.main];r.alts=(r.alts||[]).filter(k=>F[k]);const m=F[r.main],c=F[r.comp];
  const C=2*Math.PI*36,off=C*(1-r.pct/100);const both=isOwned(r.main)&&isOwned(r.comp);
  return `<div class="topbar">${back('A.home()')}<button class="ibtn" aria-label="مشاركة" onclick="A.share('نتيجة الاختبار')">${ic('share',19)}</button></div>
  <div class="rhead"><span class="chip">${ic('star',14)} نتيجة الاختبار</span><h1>${S.name?`${esc(first())}، هذا مجالك`:'هذا مجالك'}</h1><p class="mut sm">توصية إرشادية مبنية على إجاباتك، وليست تشخيصاً للشخصية.</p></div>
  <div class="main-r" style="--c:${m.c}"><svg class="ring" viewBox="0 0 86 86" aria-hidden="true"><circle cx="43" cy="43" r="36" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="7"/><circle cx="43" cy="43" r="36" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${off}" transform="rotate(-90 43 43)"/></svg><div class="ring"><b>${r.pct}%</b><small>توافق</small></div>
  <span class="lbl">المجال الأنسب لك</span><h2>${m.tf}</h2><p>${m.d}</p>${r.why.length?`<span class="lbl" style="display:block;margin-top:12px">لماذا رشحناه لك</span><div class="why">${r.why.map(w=>`<span>${w}</span>`).join('')}</div>`:''}
  <button class="btn" onclick="A.go('field',0,{k:'${r.main}'})">تفاصيل المجال · ${usd(m.p)}</button></div>
- ${both?'':`<div class="card combo"><div class="row" style="justify-content:space-between"><h3>يكمّله بقوة</h3><span class="save">خصم 20%</span></div>
+ ${both?'':(()=>{const x=comboCalc(r.main,r.comp);return `<div class="card combo"><div class="row" style="justify-content:space-between"><h3>يكمّله بقوة</h3><span class="save">خصم <span class="raw">${x.pct}%</span></span></div>
  <div class="pair">${icoBox(r.main,22)}<span class="plus">+</span>${icoBox(r.comp,22)}<div style="margin-inline-start:8px"><b>${c.tf}</b><p class="mut sm">يكمّل ما تتعلمه في ${m.t}</p></div></div>
- <div class="csum"><div><span class="mut">السعر قبل الخصم</span><s>${usd(sub)}</s></div><div><span class="mut">بعد الخصم</span><b class="price">${usd(combo)}</b></div><div class="ok"><span>توفّر</span><b>${usd(sub-combo)}</b></div></div>
- <div class="hbtns"><button class="btn sm" onclick="A.buy(['${r.main}','${r.comp}'],true)">خذ الاثنين</button>${isOwned(r.main)?'':`<button class="btn sec sm" onclick="A.buy(['${r.main}'])">المجال وحده</button>`}</div></div>`}
+ ${comboRows(r.main,r.comp,x)}
+ <div class="hbtns"><button class="btn sm" onclick="A.buy(['${r.main}','${r.comp}'],true)">خذ الاثنين</button>${isOwned(r.main)?'':`<button class="btn sec sm" onclick="A.buy(['${r.main}'])">المجال وحده</button>`}</div></div>`})()}
  <div class="h-sec pad"><h3>بدائل تناسبك</h3></div>
  <div class="alts">${r.alts.map(k=>`<button class="card" onclick="A.go('field',0,{k:'${k}'})">${icoBox(k,19)}<div><b>${F[k].t}</b><small>${usd(F[k].p)}</small></div></button>`).join('')}</div>
  <div class="pad" style="margin-top:16px;display:grid;gap:10px"><button class="btn sec" onclick="A.tab('home')">تصفّح جميع المجالات</button><button class="btn sec" onclick="A.retake()">${ic('refresh',18)} أعد الاختبار</button></div><div style="height:40px"></div>`};
 
+function comboRows(a,b,x){const comp=CONFIG.comboOn==='comp';
+ return `<div class="csum2"><div><span><small class="mut">المجال الرئيسي</small><b>${F[a].tf}</b></span><b dir="ltr">${usd(x.pa)}</b></div>
+ <div><span><small class="mut">المجال المكمّل</small><b>${F[b].tf}</b></span>${comp?`<span class="pr2"><s dir="ltr">${usd(x.pb)}</s><b dir="ltr">${usd(x.pb-x.disc)}</b></span>`:`<b dir="ltr">${usd(x.pb)}</b>`}</div>
+ <div><span class="mut">المجموع قبل الخصم</span><b dir="ltr">${usd(x.sub)}</b></div>
+ <div class="ok"><span>${comp?'خصم المجال المكمّل':'خصم المجالين معاً'} (<span class="raw">${x.pct}%</span>)</span><b dir="ltr">-${usd(x.disc)}</b></div>
+ <div class="tot"><span>الإجمالي بعد الخصم</span><b dir="ltr">${usd(x.tot)}</b></div></div>
+ <p class="note" style="text-align:start;margin-top:8px">توفّر ${usd(x.disc)} عند شراء المجالين معاً، ويمكنك شراء المجال الرئيسي وحده.</p>`}
+const iqd=n=>Math.ceil(n*(+CONFIG.fxRate||0)/250)*250;
+const iqdS=n=>`${Math.round(n).toLocaleString('en')} د.ع`;
 /* checkout */
-const cartTotal=C=>{const sub=C.items.reduce((a,k)=>a+F[k].p,0);return{sub:C.bundle?SUM:sub,tot:C.bundle?BUNDLE:C.combo?Math.round(sub*(1-CONFIG.comboRate)):sub}};
+const cartTotal=C=>{const sub=C.items.reduce((a,k)=>a+F[k].p,0);if(C.bundle)return{sub:SUM,tot:BUNDLE};if(C.combo&&C.items.length===2){const x=comboCalc(C.items[0],C.items[1]);return{sub:x.sub,tot:x.tot,x}}return{sub,tot:sub}};
 const PM=[['zain','زين كاش','الدفع من محفظتك مباشرة','#1D1D1B','ZC'],['qi','كي كارد','بطاقة كي أو بطاقة الراتب','#F7A81B','Qi'],['visa','ماستر كارد أو فيزا','أي بطاقة دولية','#2563EB','VISA']];
-SC.checkout=()=>{const C=S.cart,{sub,tot}=cartTotal(C);
+SC.checkout=()=>{const C=S.cart,{sub,tot,x}=cartTotal(C);const fx=+CONFIG.fxRate>0,fee=fx?Math.round(iqd(tot)*(+(CONFIG.fees||{})[S.pay]||0)/100/250)*250:0;
  return `${top('إتمام الشراء')}<div class="pad"><div class="demo">${ic('info',16)} الدفع في هذه النسخة تجريبي، ولن يُسحب أي مبلغ.</div>
- ${C.bundle?`<div class="card item"><div class="ico" style="background:var(--gold);color:#152347">${ic('layers')}</div><div style="flex:1"><h4>باقة طوّرني الشاملة</h4><span class="mut sm">${nFields(KEYS.length)}</span></div><span class="price sm2">${usd(BUNDLE)}</span></div>`
+ ${C.bundle?`<div class="card item"><div class="ico" style="background:var(--gold);color:#152347">${ic('layers')}</div><div style="flex:1"><h4>باقة طوّرني الشاملة</h4><span class="mut sm">${nFields(KEYS.length)}</span></div><span class="price sm2">${usd(BUNDLE)}</span></div><div class="card sum" style="margin-top:10px"><div><span class="mut">تكلفة المجالات منفردة</span><span dir="ltr">${usd(SUM)}</span></div><div style="color:var(--ok)"><span>توفّر مع الباقة</span><span dir="ltr">${usd(bSave())} · ${bPct()}%</span></div></div>`
  :C.items.map(k=>`<div class="card item" style="margin-bottom:10px">${icoBox(k)}<div style="flex:1"><h4>${F[k].tf}</h4><span class="mut sm"><b>${F[k].l}</b> درساً · شهادة</span></div><span class="price sm2">${usd(F[k].p)}</span></div>`).join('')}
  <label class="inp" style="height:50px;margin:12px 0">${ic('tagp',19)}<input id="code" placeholder="كود الخصم (اختياري)"><button class="lnk2" onclick="A.toast('الكود غير صالح')">تطبيق</button></label>
- <div class="card sum"><div><span class="mut">المجموع</span><span dir="ltr">${usd(sub)}</span></div>${C.bundle||C.combo?`<div style="color:var(--ok)"><span>${C.bundle?'خصم الباقة':'خصم المجال المكمّل'}</span><span dir="ltr">-${usd(sub-tot)}</span></div>`:''}<div class="tot"><span>الإجمالي</span><span dir="ltr">${usd(tot)}</span></div></div>
+ ${x?comboRows(C.items[0],C.items[1],x):''}<div class="card sum" ${x?'style="display:none"':''}><div><span class="mut">المجموع</span><span dir="ltr">${usd(sub)}</span></div>${C.bundle||C.combo?`<div style="color:var(--ok)"><span>${C.bundle?'خصم الباقة':'خصم المجال المكمّل'}</span><span dir="ltr">-${usd(sub-tot)}</span></div>`:''}<div class="tot"><span>الإجمالي</span><span dir="ltr">${usd(tot)}</span></div></div>
  <div class="h-sec"><h3>طريقة الدفع</h3></div>
  ${PM.map(([v,t,s,bg,lg])=>`<button class="card pm ${S.pay===v?'on':''}" role="radio" aria-checked="${S.pay===v}" onclick="A.setPay('${v}')"><span class="lg" style="background:${bg}">${lg}</span><div><h4>${t}</h4><small>${s}</small></div><span class="rd"></span></button>`).join('')}
- <p class="note">يُحسب المبلغ بالدينار العراقي عند الدفع، ويظهر المبلغ النهائي قبل التأكيد.</p>
+ ${fx?`<div class="card sum iqd"><div><span class="mut">المبلغ بالدينار العراقي</span><span>${iqdS(iqd(tot))}</span></div>${fee?`<div><span class="mut">رسوم وسيلة الدفع</span><span>${iqdS(fee)}</span></div>`:''}<div class="tot"><span>المبلغ النهائي</span><span>${iqdS(iqd(tot)+fee)}</span></div><p class="note" style="text-align:start">سعر الصرف المعتمد: <span class="raw" dir="ltr">1 USD = ${(+CONFIG.fxRate).toLocaleString('en')} IQD</span></p></div>`:`<p class="note">يُحسب المبلغ بالدينار العراقي عند الدفع، ويظهر المبلغ النهائي قبل التأكيد.</p>`}
  <div style="height:110px"></div></div>
  <div class="buy"><button class="btn" onclick="A.go('pay')">ادفع ${usd(tot)}</button></div>`};
 SC.pay=()=>{const z=S.pay==='zain';const {tot}=cartTotal(S.cart);
@@ -3608,29 +3631,14 @@ SC.purchases=()=>`${top('المشتريات والفواتير')}<div class="pad
  :`<div class="emp">${ic('receipt',36)}<h3>لا توجد مشتريات بعد</h3><p class="mut">تظهر هنا مشترياتك وفواتيرك بعد أول عملية شراء.</p></div>`}</div>`;
 SC.security=()=>`${top('الأمان ورقم الهاتف')}<div class="pad"><div class="card menu" style="margin:0"><div><span class="mi">${ic('phone')}</span><span class="mt">رقم الهاتف</span><span class="v raw" dir="ltr">${S.phone?'+964 '+esc(S.phone.replace(/^0/,'')):'—'}</span></div><div><span class="mi">${ic('chat')}</span><span class="mt">طريقة الدخول</span><span class="v">رمز تحقق عبر واتساب</span></div></div>
  <p class="note" style="text-align:start;margin-top:14px">لا نطلب كلمة مرور. كل دخول يتم برمز جديد يصلك على واتساب.</p></div>`;
-const FAQ=[['كيف أختار المجال المناسب؟','أجب عن اختبار المجالات (10 أسئلة)، وسنرشح لك مجالاً رئيسياً ومجالاً مكمّلاً وبدائل. القرار النهائي لك، ويمكنك تصفّح جميع المجالات.'],
- ['هل أحتاج إلى حاسوب؟','بعض المجالات يكفي فيها الهاتف. استخدم فلتر «بالهاتف فقط» في الرئيسية لعرضها. وصفحة كل مجال توضح الأجهزة المطلوبة.'],
- ['هل أحتاج إلى رأس مال للعمل؟','بعض المهارات يمكن ممارستها دون رأس مال، مثل المبيعات والتصميم والمونتاج. استخدم فلتر «دون رأس مال للعمل». هذا منفصل عن سعر الكورس.'],
- ['كيف يمكنني الدفع؟','عبر زين كاش أو كي كارد أو ماستر كارد وفيزا. السعر بالدولار، ويُحسب بالدينار العراقي عند الدفع.'],
- ['هل أدفع مرة واحدة أم شهرياً؟','تدفع مرة واحدة لكل كورس أو للباقة الشاملة، دون اشتراك شهري.'],
- ['ما مدة الوصول إلى الكورس؟','تُوضَّح مدة الوصول في شروط الاستخدام عند الإطلاق.'],
- ['كيف أشاهد الدروس؟','من صفحة «كورساتي» في التطبيق. ويُحفظ تقدّمك تلقائياً، وتكمل من حيث توقفت.'],
- ['كيف أحصل على شهادتي؟','عند إكمال جميع دروس الكورس تصدر شهادة إتمام باسمك، برقم تحقق ورمز QR.'],
- ['هل توجد سياسة لاسترداد المبلغ؟','سياسة الاسترداد قيد الإعداد، وتُنشر قبل تفعيل الدفع.'],
- ['كيف أتواصل مع الدعم؟','من «حسابي» ثم «تواصل معنا عبر واتساب».']];
 SC.faq=()=>`${top('الأسئلة الشائعة')}<div class="pad">${FAQ.map(([q,a],i)=>`<details class="card faq"><summary>${q}<span class="ch">${ic('fwd',16)}</span></summary><p>${a}</p></details>`).join('')}</div><div style="height:30px"></div>`;
 SC.about=()=>`${top('عن طوّرني')}<div class="pad" style="text-align:center"><div style="height:64px;display:flex;justify-content:center;margin:10px 0 14px">${LG(64)}</div><p class="tg2">طوّر نفسك من بيتك</p>
  <div class="card" style="padding:18px;text-align:start;margin-top:18px"><p>طوّرني منصة تعليمية تساعدك على تعلّم مهارات رقمية عملية من بيتك، بطريقة واضحة وواقعية.</p><p style="margin-top:10px">لا نعدك بثراء سريع ولا بأرباح مضمونة. نعدك بتعليم واضح، خطوة بخطوة، يناسب وقتك وإمكانياتك.</p></div>
  <div class="card" style="padding:18px;text-align:start;margin-top:12px"><b class="rx">الفريق</b><p class="mut" style="margin-top:6px">نعرّف بمؤسسي طوّرني ومدرّبيها قبل الإطلاق.</p></div>
+ ${(()=>{const L=CONFIG.links||{},n={instagram:'Instagram',tiktok:'TikTok',facebook:'Facebook',youtube:'YouTube',website:'Website'};const a=Object.keys(n).filter(k=>/^https:\/\//.test(L[k]||''));return a.length?`<div class="links">${a.map(k=>`<a href="${esc(L[k])}" target="_blank" rel="noopener" class="raw">${n[k]}</a>`).join('')}</div>`:''})()}
  <p class="note" style="margin-top:18px">الإصدار <span class="raw">${CONFIG.version}</span></p></div>`;
-SC.legal=({t})=>t==='privacy'?`${top('سياسة الخصوصية')}<div class="pad legal"><p class="mut sm">مسودة، تُراجع قانونياً قبل النشر.</p>
- <h4>البيانات التي نجمعها</h4><p>الاسم، ورقم الهاتف (واتساب)، وإجابات اختبار المجالات، وتقدّمك في الدروس.</p>
- <h4>لماذا نجمعها</h4><p>لإنشاء حسابك، وإرسال نتيجة الاختبار وخطة البداية، وحفظ تقدّمك وإصدار شهاداتك، والتواصل معك بخصوص الدعم.</p>
- <h4>الدفع</h4><p>تتم عمليات الدفع عبر مزودي دفع معتمدين. لا نخزّن بيانات بطاقتك.</p>
- <h4>مشاركة البيانات</h4><p>لا نبيع بياناتك لأي جهة. نشاركها فقط مع مزودي الخدمة الضروريين لتشغيل المنصة.</p>
- <h4>حذف الحساب</h4><p>يمكنك حذف حسابك وبياناتك في أي وقت من داخل التطبيق.</p>
- <h4>الأطفال</h4><p>التطبيق غير موجّه لمن هم دون 13 عاماً.</p></div>`
- :`${top(t==='refund'?'سياسة الاسترداد':'شروط الاستخدام')}<div class="pad"><div class="emp">${ic('doc',36)}<h3>${t==='refund'?'سياسة الاسترداد':'شروط الاستخدام'}</h3><p class="mut">تُنشر قبل الإطلاق، بعد مراجعتها قانونياً.</p></div></div>`;
+SC.legal=({t})=>{const L=LEGAL[t]||{},txt=S.lang==='en'&&L.en?L.en:L.ar,ttl=t==='privacy'?'سياسة الخصوصية':t==='refund'?'سياسة الاسترداد':'شروط الاستخدام';
+ return `${top(ttl)}<div class="pad">${txt?`<div class="legal ${S.lang==='en'&&L.en?'raw':''}">${MD(txt)}</div>`:`<div class="emp">${ic('doc',36)}<h3>${ttl}</h3><p class="mut">تُنشر قبل الإطلاق، بعد مراجعتها قانونياً.</p></div>`}</div>`};
 SC.delete=()=>`${top('حذف الحساب')}<div class="pad"><div class="card danger"><b>ماذا يحدث عند حذف حسابك؟</b>
  <ul><li>تُحذف بياناتك: الاسم ورقم الهاتف ونتيجة الاختبار والملاحظات.</li><li>تفقد الوصول إلى كورساتك المشتراة.</li><li>يُحذف تقدّمك وأوسمتك وشهاداتك، ولن يعمل رابط التحقق منها.</li><li>سجلات الدفع الرسمية تُعامل وفق سياسة الخصوصية.</li></ul></div>
  <label class="field" style="margin-top:18px"><span>للتأكيد، اكتب كلمة «حذف»</span><div class="inp"><input id="delc" autocomplete="off" oninput="document.getElementById('delb').disabled=!['حذف','delete'].includes(this.value.trim().toLowerCase())"></div></label>
@@ -3639,8 +3647,10 @@ SC.delete=()=>`${top('حذف الحساب')}<div class="pad"><div class="card da
 const TABS=['home','mine','ach','me'];
 function nav(){return `<nav class="nav" aria-label="التنقل الرئيسي">${[['home','home','الرئيسية'],['mine','book','كورساتي'],['ach','trophy','إنجازاتي'],['me','user','حسابي']].map(([v,i,t])=>`<button class="${S.tab===v?'on':''}" ${S.tab===v?'aria-current="page"':''} onclick="A.tab('${v}')">${ic(i)}<span>${t}</span></button>`).join('')}</nav>`}
 const sbar=lt=>`<div class="sb ${lt?'lt':''}"><span>9:41</span><span class="ic"><svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg width="26" height="12" viewBox="0 0 26 12" fill="none"><rect x=".5" y=".5" width="22" height="11" rx="3.5" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="17" height="8" rx="2" fill="currentColor"/></svg></span></div>`;
+SC.maint=()=>{const m=CONFIG.maintenance||{};return `<div class="maint"><div class="lg">${LOGO.D}</div><h1>نعود قريباً</h1>${S.lang==='en'&&m.en?`<p class="raw">${esc(m.en)}</p>`:`<p>${esc(m.ar||'نجري تحسينات على المنصة، ونعود خلال وقت قصير.')}</p>`}<button class="btn sec sm" style="width:auto" onclick="refreshCatalog()">${ic('refresh',16)} إعادة المحاولة</button></div>`};
 function screenHTML(st,theme){
- const s=st.s,full=s==='splash'||s==='welcome';const tabbed=TABS.includes(s);const isPl=s==='player';
+ if(APP&&CONFIG.maintenance&&CONFIG.maintenance.on&&!S.preview)st={s:'maint'};
+ const s=st.s,full=s==='splash'||s==='welcome'||s==='maint';const tabbed=TABS.includes(s);const isPl=s==='player';
  const body=SC[s](st.p||{});
  return `<div class="ph ${theme==='dark'?'dark':''}" dir="${S.lang==='en'?'ltr':'rtl'}" lang="${S.lang}">${full?`<div style="position:absolute;inset:0">${body}</div>${sbar(1)}`:isPl?`<div style="background:#0A1022">${sbar(1)}</div>${body}`:(()=>{const k=body.lastIndexOf('<div class="buy">');const m=k<0?body:body.slice(0,k),b=k<0?'':body.slice(k);return `${sbar(0)}<div class="scr" id="scr">${m}</div>${b}`})()}${tabbed?nav():''}<div class="toast" id="toast" role="status" aria-live="polite"></div></div>`}
 
@@ -3666,8 +3676,8 @@ const A={
  loginNext(){const v=S.login.ph.replace(/\s/g,'');if(!/^0?7\d{9}$/.test(v)){A.toast('أدخل رقماً عراقياً صحيحاً يبدأ بـ07');return}S.login.step=1;S.login.code='';A.render();setTimeout(()=>{const o=$('#otp');o&&o.focus()},50)},
  otp(v){S.login.code=v.replace(/\D/g,'').slice(0,6);A.render();const o=$('#otp');if(o){o.focus();o.setSelectionRange(9,9)}},
  verify(){const ph=S.login.ph.replace(/\s/g,'').replace(/^7/,'07');if(S.phone&&S.phone!==ph)stashAccount();if(S.phone!==ph)restoreAccount(ph);S.phone=ph;S.login={ph:'',step:0,code:''};A.toast('تم تسجيل الدخول');setTimeout(()=>A.go('home',1),400)},
- startQuiz(){S.quiz={i:0,ans:[]};S.stack=S.stack.filter(x=>!['qintro','quiz','lead','result'].includes(x.s));S.stack.push({s:'quiz'});A.render()},
- resumeQuiz(){const n=S.quiz.ans.length;S.stack=S.stack.filter(x=>!['qintro','quiz','lead','result'].includes(x.s));if(n>=Q.length){S.quiz.i=Q.length-1;S.stack.push({s:S.name&&S.phone?'result':'lead'});if(S.name&&S.phone){A.calc();checkBadges()}}else{S.quiz.i=n;S.stack.push({s:'quiz'})}A.render()},
+ startQuiz(){S.quiz={i:0,ans:[],qv:CONFIG.quizV};S.stack=S.stack.filter(x=>!['qintro','quiz','lead','result'].includes(x.s));S.stack.push({s:'quiz'});A.render()},
+ resumeQuiz(){if(S.quiz.qv&&S.quiz.qv!==CONFIG.quizV){A.startQuiz();return}const n=S.quiz.ans.length;S.stack=S.stack.filter(x=>!['qintro','quiz','lead','result'].includes(x.s));if(n>=Q.length){S.quiz.i=Q.length-1;S.stack.push({s:S.name&&S.phone?'result':'lead'});if(S.name&&S.phone){A.calc();checkBadges()}}else{S.quiz.i=n;S.stack.push({s:'quiz'})}A.render()},
  qClose(){S.stack=S.stack.filter(x=>!['qintro','quiz','lead'].includes(x.s));if(!S.stack.length)S.stack=[{s:S.tab}];A.render()},
  pick(j){S.quiz.ans[S.quiz.i]=j;A.render(1);setTimeout(()=>{if(S.quiz.i<Q.length-1){S.quiz.i++;A.render()}else{const known=S.name&&S.phone;cur().s=known?'result':'lead';if(known){A.calc();checkBadges()}A.render()}},260)},
  qBack(){if(cur().s==='lead'){cur().s='quiz';A.render();return}if(S.quiz.i===0){A.back();return}S.quiz.i--;A.render()},
@@ -3677,12 +3687,12 @@ const A={
   if(L.e.n||L.e.w){A.render();return}
   S.name=L.n.trim();if(!S.phone)S.phone=w.replace(/^\+?964/,'0').replace(/^7/,'07');A.calc();cur().s='result';A.render();checkBadges()},
  calc(){const sc={};KEYS.forEach(k=>sc[k]=0);const contrib={};
-  S.quiz.ans.forEach((j,qi)=>{const o=Q[qi].o[j];if(!o)return;Object.entries(o[1]).forEach(([k,v])=>{sc[k]+=v;(contrib[k]=contrib[k]||[]).push([v,o[0]])})});
-  const pct=k=>Math.round(sc[k]/MAXS[k]*100);
+  S.quiz.ans.forEach((j,qi)=>{const o=Q[qi]&&Q[qi].o[j];if(!o)return;Object.entries(o[1]).forEach(([k,v])=>{if(!(k in sc))return;v=+v||0;sc[k]+=v;(contrib[k]=contrib[k]||[]).push([v,o[0]])})});
+  const pct=k=>MAXS[k]?Math.min(100,Math.round(sc[k]/MAXS[k]*100)):0;
   const r=KEYS.slice().sort((a,b)=>sc[b]-sc[a]||pct(b)-pct(a));const main=r[0];
   const comp=COMP[main];const alts=r.filter(k=>k!==main&&k!==comp).slice(0,2);
   const why=(contrib[main]||[]).sort((a,b)=>b[0]-a[0]).slice(0,3).map(x=>x[1]);
-  S.result={main,comp,alts,why,pct:pct(main),v:2};S.quizDone=true},
+  S.result={main,comp,alts,why,pct:pct(main),v:2,qv:CONFIG.quizV};S.quizDone=true},
  retake(){A.sheet(`<h3>إعادة الاختبار؟</h3><p class="mut">قد تتغير توصيتك السابقة، ولن يؤثر ذلك على كورساتك.</p><div class="hbtns"><button class="btn" onclick="A.closeSheet();A.startQuiz()">نعم، أعد الاختبار</button><button class="btn sec" onclick="A.closeSheet()">إلغاء</button></div>`)},
  buy(items,combo){S.cart={items,combo:!!combo&&items.length===2,bundle:false};S.pstep=0;A.go('checkout')},
  buyBundle(){S.cart={items:KEYS.filter(k=>!isOwned(k)),combo:false,bundle:true};S.pstep=0;A.go('checkout')},
@@ -3760,7 +3770,7 @@ function board(){const snap=JSON.stringify(S);sample();
  const keepTheme=S.theme;Object.assign(S,JSON.parse(snap));S.theme=keepTheme;
  const _b=`<div class="board"><h2>كل شاشات التطبيق</h2><p>${BOARD.length} شاشة في رحلة المستخدم، من أول فتح للتطبيق حتى الشهادة.</p><div class="bgrid">${html}</div></div>`;$('#stage').innerHTML=_b;loc($('#stage'))}
 
-window.__dbg={SC,screenHTML,loc,sample,FRESH,KEYS,course,BADGES};
+window.__dbg={SC,screenHTML,loc,sample,FRESH,KEYS,course,BADGES,F,COMP,SYN,TUTORS,Q,FAQ,CONFIG,EN,tr};
 /* ===== panel ===== */
 let mode='app';
 function syncTheme(){document.body.classList.toggle('dk',S.theme==='dark');document.querySelectorAll('#themeSeg button').forEach(b=>b.classList.toggle('on',b.dataset.t===S.theme))}
@@ -3775,7 +3785,17 @@ function setMode(m){mode=m;document.querySelectorAll('#modeSeg button').forEach(
 $('#modeSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setMode(b.dataset.m)});
 $('#themeSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.theme=b.dataset.t;S.tpref=b.dataset.t;syncTheme();mode==='app'?A.render(1):board()});
 S.offline=!navigator.onLine;
+/* catalog: آخر نسخة منشورة من لوحة التحكم. تُحفظ على الجهاز وتُحدَّث عند كل فتح، بدون تحديث للتطبيق */
+const CATK='tawrni.cat';
+function refreshCatalog(){if(!APP||S.preview||location.protocol==='file:')return;
+ const nat=!!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform());
+ fetch((nat?CONFIG.webUrl:'')+'catalog.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(c=>{
+  if(!c||!c.fields)return;const j=JSON.stringify(c);if(j===localStorage.getItem(CATK)&&!(CONFIG.maintenance&&CONFIG.maintenance.on))return;
+  try{localStorage.setItem(CATK,j)}catch(e){}if(applyCatalog(c))A.render(1)}).catch(()=>{})}
+window.refreshCatalog=refreshCatalog;
 if(APP){
+ if(/[?&]preview=1/.test(location.search)){try{const d=JSON.parse(localStorage.getItem('tawrni.admin.draft')||'null');if(d&&applyCatalog(d)){S.preview=true;document.body.insertAdjacentHTML('beforeend','<div class="prv">معاينة غير منشورة</div>')}}catch(e){}}
+ if(!S.preview)try{const c=JSON.parse(localStorage.getItem(CATK)||'null');if(c&&c.fields&&String(c.updated||'')>=String(CAT0.updated||''))applyCatalog(c)}catch(e){}
  document.body.classList.add('app');
  let d={};try{d=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
  const base=FRESH();PERSIST.forEach(k=>{if(d[k]!==undefined&&d[k]!==null)S[k]=d[k];else S[k]=base[k]});
@@ -3794,7 +3814,8 @@ if(APP){
   if(AND)try{Pl.StatusBar.setBackgroundColor({color:s==='player'?'#0A1022':dk2?'#0F1A33':(s==='field'?'#F3EFE7':'#FAF7F2')})}catch(e){}}
  try{Pl.StatusBar&&Pl.StatusBar.setOverlaysWebView({overlay:!AND})}catch(e){}
  try{Pl.App&&Pl.App.addListener('backButton',()=>{if($('.sheet-bg')){A.closeSheet();return}const s=cur().s;if(S.stack.length>1)A.back();else if(s!=='home'&&TABS.includes(s))A.home();else Pl.App.exitApp()})}catch(e){}
- document.addEventListener('visibilitychange',()=>{if(document.hidden){save();stashAccount()}});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden){save();stashAccount()}else refreshCatalog()});
+ refreshCatalog();
  A.render();
  try{Pl.SplashScreen&&setTimeout(()=>Pl.SplashScreen.hide(),150)}catch(e){}
 }else if(location.hash==='#board')setMode('board');else A.render();
