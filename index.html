@@ -492,6 +492,9 @@ body.dk .bcell .bs{color:#8E9AB8}
 .card.combo .csum2+.note{margin-bottom:4px}
 .bnr{display:flex;align-items:center;gap:10px;margin:0 20px 14px;padding:12px 14px;border:1px solid color-mix(in srgb,#E9A93A 45%,transparent);background:color-mix(in srgb,#E9A93A 12%,var(--card));font-size:14px;color:var(--head);cursor:pointer}.bnr span{flex:1}.bnr svg{color:#C8891F;flex-shrink:0}
 .iqd{margin-top:12px}
+/* وضع المتاجر: إخفاء كل ما يخص الشراء والأسعار */
+.store .price,.store .pp,.store .save,.store .csnote,.store .csum2,.store .hbtns,.store .info2,.store .alts small,.store .bnr .lnk2{display:none!important}
+.store .buy .btn{flex:1}
 .unmet{display:flex;gap:8px;align-items:flex-start;background:rgba(0,0,0,.18);border-radius:12px;padding:10px 12px;margin:10px 0;font-size:13px}
 .reqok{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.reqok span{display:inline-flex;align-items:center;gap:4px;background:rgba(255,255,255,.18);border-radius:8px;padding:3px 9px;font:500 12px 'Readex Pro'}
 .fnote{display:flex;gap:8px;align-items:flex-start;text-align:start;background:color-mix(in srgb,#E9A93A 16%,var(--card));border:1px solid color-mix(in srgb,#E9A93A 40%,transparent);color:var(--head);border-radius:14px;padding:11px 13px;margin:12px 0 0;font-size:13px;line-height:1.7}.fnote svg{color:#C8891F;flex-shrink:0;margin-top:3px}
@@ -877,6 +880,7 @@ ENR.unshift([/^محاكاة عملية الشراء · (.+)$/,m=>`Simulate purch
 [/^فتحنا (.+) على هذا الجهاز للتجربة\. لم يُسحب أي مبلغ، ولا تصدر فاتورة حقيقية\.$/,m=>`We unlocked ${m[1].split(' و').map(x=>tr(x)).join(' and ')} on this device for testing. No money was taken and no real invoice is issued.`],
 [/^لا يوجد مجال يطابق كل شروطك\. هذا أقرب مجال، لكنه (.+)\.$/,m=>`No field meets all your requirements. This is the closest, but it ${m[1].split('، و').map(x=>tr(x).toLowerCase()).join(' and ')}.`]);
 Object.assign(EN,{'محاكاة الدفع':'Payment simulation','المبلغ':'Amount','هذه محاكاة فقط. وسائل الدفع غير مربوطة بعد، ولا نطلب منك أي رقم بطاقة أو محفظة. عند تفعيل الدفع الحقيقي ستنتقل إلى صفحة مزود الدفع الآمنة، ولن يُفتح الكورس إلا بعد تأكيد الدفع من الخادم.':'This is a simulation only. Payment methods are not connected yet, and we never ask for a card or wallet number. When real payment is enabled you will go to the provider’s secure page, and the course opens only after the server confirms payment.'});
+Object.assign(EN,{'هذا الكورس غير مفعّل على حسابك':'This course is not active on your account','يمكنك مشاهدة الدرس المجاني من كل كورس. إذا كنت مشتركاً، تأكد أنك دخلت بنفس رقم الهاتف المسجّل.':'You can watch the free lesson of every course. If you are enrolled, make sure you signed in with the same phone number.','شاهد الدرس المجاني':'Watch the free lesson','من كل كورس':'from every course','تفاصيل المجال':'Field details','حسناً':'OK'});
 
 //---------------------------------------------------------------------
 //
@@ -3177,6 +3181,10 @@ var qrcode = function() {
 }));
 
 const APP=true;
+// وضع المتاجر (آيفون وأندرويد): التطبيق للدخول ومشاهدة الكورسات المشتراة فقط.
+// لا أسعار ولا أزرار شراء ولا روابط لشراء خارجي، التزاماً بسياسات Apple وGoogle. الشراء من الموقع.
+const STORE=(()=>{try{return !!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform())||/[?&]store=1/.test(location.search)}catch(e){return false}})();
+if(STORE)document.documentElement.classList.add('store');
 {
 const P={
 heart:'M12 20s-7-4.4-9-9.2C1.7 7.6 3.8 4 7.3 4c2 0 3.5 1.1 4.7 2.7C13.2 5.1 14.7 4 16.7 4c3.5 0 5.6 3.6 4.3 6.8C19 15.6 12 20 12 20z',
@@ -3405,7 +3413,7 @@ function bundleCard(){const all=KEYS.every(isOwned);
  <div class="bf"><div class="pr"><b>${usd(BUNDLE)}</b><small class="sep">بدل ${usd(SUM)} عند شراء المجالات منفردة</small></div><span class="btn sm">${all?'تملك جميع المجالات':'استكشف الباقة الشاملة'}</span></div></div>`}
 function gridHTML(){const ks=results();
  if(!ks.length)return `<div class="empty" style="grid-column:1/-1">${ic('search',30)}<b>لا توجد نتائج</b><p>جرّب كلمة أخرى أو امسح البحث.</p><button class="btn sec sm" onclick="A.search('',1)">مسح البحث</button></div>`;
- const cards=ks.map(fcard);if(CONFIG.show.bundle===false||!BUNDLE)return cards.join('');const b=`<div style="grid-column:1/-1">${bundleCard()}</div>`;
+ const cards=ks.map(fcard);if(STORE||CONFIG.show.bundle===false||!BUNDLE)return cards.join('');const b=`<div style="grid-column:1/-1">${bundleCard()}</div>`;
  if(!S.q&&S.filter==='all')cards.splice(4,0,b);else cards.push(b);return cards.join('')}
 function homeCard(){const ks=Object.keys(S.owned);
  if(ks.length){const k=sortedOwned().find(k=>prog(k)<100);
@@ -3426,7 +3434,7 @@ function bannerHTML(){const b=CONFIG.banner||{};if(!b.on||!b.ar)return '';const 
  return `<div class="card bnr" ${k?`role="button" onclick="A.go('field',0,{k:'${k}'})"`:''}>${ic('flag',18)}${S.lang==='en'&&b.en?`<span class="raw">${esc(b.en)}</span>`:`<span>${esc(b.ar)}</span>`}${k?ic('fwd',16):''}</div>`}
 function tutorsHTML(){return `<div class="h-sec pad"><h3>تعرّف على مدرّبي طوّرني</h3></div><div class="tutors">${TUTORS.map(t=>`<div class="card tcard"><div class="ph-ph">${t.photo?`<img src="${esc(t.photo)}" alt="">`:ic('user',26)}</div><b>${t.name?esc(t.name):t.role}</b><span class="mut">${t.spec}</span>${t.bio?'':'<small>الصورة والنبذة تُضاف قريباً</small>'}<button class="btn sec sm" onclick="A.go('tutor',0,{id:'${t.id}'})">تعرّف على المدرّب</button></div>`).join('')}
  <div class="card tcard soon"><div class="ph-ph">${ic('users',26)}</div><b>مدرّبو بقية المجالات</b><span class="mut">نعرّف بهم قبل الإطلاق</span><small>أشخاص حقيقيون بخبرة فعلية</small></div></div>`}
-function trustHTML(){return `<div class="h-sec pad"><h3>تعلّم بثقة</h3></div><div class="trust">${[['play','شاهد درساً مجانياً','قبل أن تقرر الشراء'],['receipt','دفعة واحدة','دون اشتراك شهري'],['award','شهادة إتمام','لكل كورس تكمله'],CONFIG.supportPhone?['chat','دعم عبر واتساب','للأسئلة والاستفسارات']:['shield','بدون وعود ربح','تعليم واضح وواقعي']].map(([i,t,s])=>`<div class="card"><span class="ti">${ic(i,20)}</span><b>${t}</b><small>${s}</small></div>`).join('')}</div>
+function trustHTML(){return `<div class="h-sec pad"><h3>تعلّم بثقة</h3></div><div class="trust">${[STORE?['play','شاهد درساً مجانياً','من كل كورس']:['play','شاهد درساً مجانياً','قبل أن تقرر الشراء'],...(STORE?[]:[['receipt','دفعة واحدة','دون اشتراك شهري']]),['award','شهادة إتمام','لكل كورس تكمله'],CONFIG.supportPhone?['chat','دعم عبر واتساب','للأسئلة والاستفسارات']:['shield','بدون وعود ربح','تعليم واضح وواقعي']].map(([i,t,s])=>`<div class="card"><span class="ti">${ic(i,20)}</span><b>${t}</b><small>${s}</small></div>`).join('')}</div>
  <div class="paym"><span>طرق الدفع</span><div><i style="background:#1D1D1B">ZainCash</i><i style="background:#F7A81B;color:#152347">Qi Card</i><i style="background:#2563EB">Visa</i><i style="background:#EB001B">Mastercard</i></div></div>`}
 SC.home=()=>`<div class="hhead">${LG(40)}<button class="ibtn" aria-label="الإشعارات" onclick="A.toast('لا توجد إشعارات جديدة')">${ic('bell',20)}</button></div>
  <div class="hello"><p class="hi">${S.name?`مرحباً، ${esc(first())}`:'مرحباً بك'}</p><h2>${(()=>{const h=CONFIG.home||{};return S.lang==='en'&&h.en?`<span class="raw">${esc(h.en)}</span>`:esc(h.ar||'ماذا ستتعلّم اليوم؟')})()}</h2></div>${offline()}${bannerHTML()}
@@ -3472,7 +3480,7 @@ SC.field=({k})=>{const f=F[k],c=course(k),own=isOwned(k),fav=S.fav.includes(k),t
  <div class="card info2">${[['receipt','تدفع مرة واحدة، دون اشتراك شهري.'],['wallet','زين كاش، كي كارد، ماستر كارد وفيزا.'],['refresh','السعر بالدولار، ويُحسب بالدينار العراقي عند الدفع.'],...(CONFIG.supportPhone?[['chat','فريق الدعم معك عبر واتساب.']]:[])].map(([i,s])=>`<div>${ic(i,18)}<span>${s}</span></div>`).join('')}</div>
  <div style="height:120px"></div></div>
  <div class="buy">${own?`<button class="btn" onclick="A.play('${k}')">${playIc()} ${prog(k)?'متابعة التعلم':'ابدأ التعلم'}</button>`
- :`<div class="pp"><small>السعر</small><span class="price" style="font-size:22px">${usd(f.p)}</span></div><button class="btn" onclick="A.buy(['${k}'])">اشترك الآن</button>`}</div>`};
+ :STORE?`<button class="btn sec" onclick="A.preview('${k}')">شاهد الدرس المجاني</button>`:`<div class="pp"><small>السعر</small><span class="price" style="font-size:22px">${usd(f.p)}</span></div><button class="btn" onclick="A.buy(['${k}'])">اشترك الآن</button>`}</div>`};
 
 /* quiz */
 SC.qintro=()=>{
@@ -3500,7 +3508,7 @@ SC.result=()=>{const r=S.result;if(!r||!F[r.main])return '';if(r.comp&&(!F[r.com
  <div class="rhead"><span class="chip">${ic('star',14)} نتيجة الاختبار</span><h1>${S.name?`${esc(first())}، هذا مجالك`:'هذا مجالك'}</h1><p class="mut sm">توصية إرشادية مبنية على إجاباتك، وليست تشخيصاً للشخصية.</p></div>
  <div class="main-r" style="--c:${m.c}"><svg class="ring" viewBox="0 0 86 86" aria-hidden="true"><circle cx="43" cy="43" r="36" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="7"/><circle cx="43" cy="43" r="36" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${off}" transform="rotate(-90 43 43)"/></svg><div class="ring"><b>${r.pct}%</b><small>توافق</small></div>
  <span class="lbl">المجال الأنسب لك</span><h2>${m.tf}</h2><p>${m.d}</p>${reqHTML(r)}${r.why.length?`<span class="lbl" style="display:block;margin-top:12px">لماذا رشحناه لك</span><div class="why">${r.why.map(w=>`<span>${w}</span>`).join('')}</div>`:''}
- <button class="btn" onclick="A.go('field',0,{k:'${r.main}'})">تفاصيل المجال · ${usd(m.p)}</button></div>
+ <button class="btn" onclick="A.go('field',0,{k:'${r.main}'})">${STORE?'تفاصيل المجال':`تفاصيل المجال · ${usd(m.p)}`}</button></div>
  ${both?'':(()=>{const x=comboCalc(r.main,r.comp);return `<div class="card combo"><div class="row" style="justify-content:space-between"><h3>يكمّله بقوة</h3><span class="save">خصم <span class="raw">${x.pct}%</span></span></div>
  <div class="pair">${icoBox(r.main,22)}<span class="plus">+</span>${icoBox(r.comp,22)}<div style="margin-inline-start:8px"><b>${c.tf}</b><p class="mut sm">${compWhy(r.main,r.comp)}</p></div></div>
  ${comboRows(r.main,r.comp,x)}
@@ -3521,7 +3529,7 @@ function comboRows(a,b,x){const comp=CONFIG.comboOn==='comp';
  <div><span class="mut">المجموع قبل الخصم</span><b dir="ltr">${usd(x.sub)}</b></div>
  <div class="ok"><span>${comp?'خصم المجال المكمّل':'خصم المجالين معاً'} (<span class="raw">${x.pct}%</span>)</span><b dir="ltr">-${usd(x.disc)}</b></div>
  <div class="tot"><span>الإجمالي بعد الخصم</span><b dir="ltr">${usd(x.tot)}</b></div></div>
- <p class="note" style="text-align:start;margin-top:8px">توفّر ${usd(x.disc)} عند شراء المجالين معاً، ويمكنك شراء المجال الرئيسي وحده.</p>`}
+ <p class="note csnote" style="text-align:start;margin-top:8px">توفّر ${usd(x.disc)} عند شراء المجالين معاً، ويمكنك شراء المجال الرئيسي وحده.</p>`}
 const iqdRaw=n=>Math.round(cents(n)*(+CONFIG.fxRate||0)/100);
 const iqd=n=>{const v=iqdRaw(n),r=+CONFIG.fxRound||0;return r>0?Math.round(v/r)*r:v};
 const iqdS=n=>`${Math.round(n).toLocaleString('en')} د.ع`;
@@ -3585,7 +3593,7 @@ SC.player=()=>{const {k,i,pv}=S.cur,f=F[k],c=course(k),l=c.all[i],o=S.owned[k]||
  :S.ptab==='fl'?(l.files.length?`<div class="files">${l.files.map(fl=>`<div class="card"><span class="fi">${ic('doc',20)}</span><span style="flex:1">${esc(fl.n)}</span><a class="ibtn" aria-label="تحميل" href="${esc(fl.u)}" download>${ic('download',18)}</a></div>`).join('')}</div>`:`<div class="empty">${ic('doc',28)}<p>تُضاف ملفات الدرس عند رفع المحتوى.</p></div>`)
  :`<textarea class="notes" id="notes" aria-label="ملاحظاتي" placeholder="اكتب ملاحظاتك عن هذا الدرس…" oninput="S.notes['${k}-${i}']=this.value;A.saveSoon()">${esc(S.notes[k+'-'+i]||'')}</textarea><p class="note">تُحفظ ملاحظاتك تلقائياً على جهازك</p>`}
  <div style="height:${pv?120:30}px"></div></div>
- ${pv?`<div class="buy"><div class="pp"><small>للوصول إلى جميع الدروس</small><span class="price" style="font-size:20px">${usd(f.p)}</span></div><button class="btn" onclick="A.buy(['${k}'])">اشترك الآن</button></div>`:''}`};
+ ${pv&&!STORE?`<div class="buy"><div class="pp"><small>للوصول إلى جميع الدروس</small><span class="price" style="font-size:20px">${usd(f.p)}</span></div><button class="btn" onclick="A.buy(['${k}'])">اشترك الآن</button></div>`:''}`};
 
 /* achievements */
 function startLearning(){const ks=sortedOwned();if(ks.length){const k=ks.find(k=>prog(k)<100)||ks[0];A.play(k);return}
@@ -3631,7 +3639,7 @@ SC.me=()=>{const nm=S.name||'ضيف';const notifOn=Object.values(S.notif).filter
  ${row('bell','الإشعارات',"A.go('notif')",notifOn?`<span class="raw">${notifOn}/4</span> `:'')}</div>
  <div class="h-sec pad"><h3 class="h15">حسابي ومشترياتي</h3></div>
  <div class="card menu">${row('heart','المفضلة',"A.go('favs')",S.fav.length?`<span class="raw">${S.fav.length}</span> `:'')}
- ${row('receipt','المشتريات والفواتير',"A.go('purchases')",S.purchases.length?`<span class="raw">${S.purchases.length}</span> `:'')}
+ ${STORE?'':row('receipt','المشتريات والفواتير',"A.go('purchases')",S.purchases.length?`<span class="raw">${S.purchases.length}</span> `:'')}
  ${row('target','نتيجة اختبار المجالات',S.result?"A.go('result')":"A.go('qintro')",S.result?F[S.result.main].t+' ':'لم يُجرَ ')}
  ${row('shield','الأمان ورقم الهاتف',"A.go('security')")}</div>
  <div class="h-sec pad"><h3 class="h15">المساعدة والدعم</h3></div>
@@ -3687,7 +3695,7 @@ const A={
   if(st.s==='splash'){clearTimeout(splashT);splashT=setTimeout(()=>{if(cur().s==='splash'){S.stack=[{s:S.started?'home':'welcome'}];S.tab='home';A.render()}},1900)}
   if(st.s==='player')A.bindVideo();
   document.querySelectorAll('#jump button').forEach(b=>b.style.outline=b.dataset.s===st.s?'1.5px solid #E9A93A':'')},
- go(s,reset,p){if(s==='home')S.started=true;if(reset){S.stack=[{s,p}];if(TABS.includes(s))S.tab=s}else S.stack.push({s,p});if(s==='field')S.open=0;A.render()},
+ go(s,reset,p){if(STORE&&['checkout','pay','bundle','success'].includes(s)){A.notActive();return}if(s==='home')S.started=true;if(reset){S.stack=[{s,p}];if(TABS.includes(s))S.tab=s}else S.stack.push({s,p});if(s==='field')S.open=0;A.render()},
  back(){if(S.stack.length>1)S.stack.pop();else S.stack=[{s:S.tab}];A.render(cur().s==='home')},
  home(){S.tab='home';S.stack=[{s:'home'}];A.render()},
  tab(t){S.tab=t;S.stack=[{s:t}];A.render()},
@@ -3722,8 +3730,9 @@ const A={
   const why=(contrib[main]||[]).sort((a,b)=>b[0]-a[0]).slice(0,3).map(x=>x[1]);
   S.result={main,comp,alts,why,pct:pct(main),v:3,qv:CONFIG.quizV,req,unmet};S.quizDone=true},
  retake(){A.sheet(`<h3>إعادة الاختبار؟</h3><p class="mut">قد تتغير توصيتك السابقة، ولن يؤثر ذلك على كورساتك.</p><div class="hbtns"><button class="btn" onclick="A.closeSheet();A.startQuiz()">نعم، أعد الاختبار</button><button class="btn sec" onclick="A.closeSheet()">إلغاء</button></div>`)},
- buy(items,combo){S.cart={items,combo:!!combo&&items.length===2,bundle:false};S.pstep=0;A.go('checkout')},
- buyBundle(){S.cart={items:KEYS.filter(k=>!isOwned(k)),combo:false,bundle:true};S.pstep=0;A.go('checkout')},
+ notActive(){A.sheet(`<h3>هذا الكورس غير مفعّل على حسابك</h3><p class="mut">يمكنك مشاهدة الدرس المجاني من كل كورس. إذا كنت مشتركاً، تأكد أنك دخلت بنفس رقم الهاتف المسجّل.</p><div class="hbtns"><button class="btn" onclick="A.closeSheet()">حسناً</button></div>`)},
+ buy(items,combo){if(STORE){A.notActive();return}S.cart={items,combo:!!combo&&items.length===2,bundle:false};S.pstep=0;A.go('checkout')},
+ buyBundle(){if(STORE){A.notActive();return}S.cart={items:KEYS.filter(k=>!isOwned(k)),combo:false,bundle:true};S.pstep=0;A.go('checkout')},
  setPay(v){S.pay=v;A.render(1)},
  paid(){if(busy)return;busy=true;const b=$('#paybtn');if(b)b.disabled=true;const C=S.cart,{tot}=cartTotal(C),now=Date.now();
   S.purchases.push({id:'TWR-'+now.toString(36).toUpperCase(),date:now,items:C.bundle?KEYS.slice():C.items.slice(),bundle:!!C.bundle,amount:tot,amountCents:cents(tot),method:S.pay,status:'demo',test:true});
