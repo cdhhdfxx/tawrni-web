@@ -440,7 +440,8 @@ body.app.dk{--appbg:#0F1A33}
 body.app .shell{display:block;min-height:0}
 body.app .panel{display:none}
 body.app .stage{display:block;padding:0;min-height:0}
-body.app .frame{width:100vw;height:100vh;height:100dvh;border-radius:0;padding:0;box-shadow:none;background:none}
+html:has(body.app),body.app{height:100%;overflow:hidden}
+body.app .frame{position:fixed;inset:0;width:auto;height:auto;border-radius:0;padding:0;box-shadow:none;background:none}
 body.app .frame::after{display:none}
 body.app .ph{border-radius:0}
 body.app .sb{height:env(safe-area-inset-top,24px);min-height:24px;padding:0}
