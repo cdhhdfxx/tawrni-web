@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>طوّرني</title>
+<meta name="theme-color" content="#0F1A33">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="طوّرني">
+<style>
+@font-face{font-family:"Readex Pro";src:url("fonts/ReadexPro[HEXP,wght].ttf") format("truetype");font-weight:160 700;font-display:block}
+@font-face{font-family:"IBM Plex Sans Arabic";src:url("fonts/IBMPlexSansArabic-Regular.ttf");font-weight:400;font-display:block}
+@font-face{font-family:"IBM Plex Sans Arabic";src:url("fonts/IBMPlexSansArabic-Medium.ttf");font-weight:500;font-display:block}
+@font-face{font-family:"IBM Plex Sans Arabic";src:url("fonts/IBMPlexSansArabic-SemiBold.ttf");font-weight:600;font-display:block}
+</style>
+<style>
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{font:15px/1.6 "IBM Plex Sans Arabic",system-ui,sans-serif;background:#E9E4DA;color:#1B2233;overflow-x:clip}
+body.dk{background:#070C18}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+input{font:inherit}
+.rx,h1,h2,h3,h4{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif}
+h1,h2,h3,h4{margin:0;line-height:1.25}
+p{margin:0}
+svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* ===== shell ===== */
+.shell{display:grid;grid-template-columns:320px 1fr;min-height:100vh}
+.panel{background:#152347;color:#DCE3F2;padding:32px 26px;display:flex;flex-direction:column;gap:22px;position:sticky;top:0;height:100vh;overflow:auto}
+.panel .plogo svg{height:54px;width:auto}
+.panel h1{font-size:20px;color:#fff}
+.panel p{color:#9FB0D6;font-size:13.5px}
+.seg{display:flex;background:rgba(255,255,255,.07);border-radius:12px;padding:4px;gap:4px}
+.seg button{flex:1;padding:9px 6px;border-radius:9px;font-size:13.5px;color:#9FB0D6;font-family:"Readex Pro"}
+.seg button.on{background:#E9A93A;color:#152347;font-weight:600}
+.plabel{font-size:12px;color:#8E9AB8;margin-bottom:8px;font-family:"Readex Pro"}
+.jump{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.jump button{text-align:start;padding:8px 10px;border-radius:9px;background:rgba(255,255,255,.05);font-size:12.5px;color:#DCE3F2}
+.jump button:hover{background:rgba(255,255,255,.12)}
+.pnote{margin-top:auto;font-size:12px;color:#8E9AB8;border-top:1px solid rgba(255,255,255,.1);padding-top:14px}
+.stage{display:grid;place-items:center;padding:32px;min-height:100vh}
+
+/* ===== phone ===== */
+.frame{width:390px;height:844px;border-radius:58px;background:#0A0E18;padding:11px;box-shadow:0 40px 80px -30px rgba(10,20,45,.55),0 0 0 2px #2A3045 inset;position:relative;flex:none}
+.frame::after{content:"";position:absolute;top:22px;left:50%;transform:translateX(-50%);width:118px;height:34px;border-radius:20px;background:#000;z-index:50}
+.ph{--navy:#152347;--gold:#E9A93A;--bg:#FAF7F2;--card:#FFFFFF;--ink:#1B2233;--head:#152347;--mut:#5B6478;--line:#ECE6DC;--soft:#F3EFE7;--hero:#152347;--nav:rgba(255,255,255,.92);
+ width:100%;height:100%;border-radius:47px;overflow:hidden;background:var(--bg);color:var(--ink);position:relative;display:flex;flex-direction:column}
+.ph.dark{--bg:#0F1A33;--card:#18233F;--ink:#DCE3F2;--head:#FFFFFF;--mut:#8E9AB8;--line:#24304F;--soft:#1D2947;--hero:#1B2A52;--nav:rgba(20,30,56,.94)}
+.sb{height:50px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 30px 0 34px;font:600 15px "Readex Pro";color:var(--head);direction:ltr;position:relative;z-index:5}
+.sb .ic{display:flex;gap:6px;align-items:center}
+.sb.lt{color:#fff}
+.scr{flex:1;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;position:relative}
+.scr::-webkit-scrollbar{display:none}
+.pad{padding:0 20px}
+.lg-l,.lg-d{display:inline-flex}
+.lg-l svg,.lg-d svg{height:100%;width:auto}
+.ph.dark .lg-l,.ph:not(.dark) .lg-d{display:none}
+
+/* nav */
+.nav{position:absolute;bottom:0;left:0;right:0;height:84px;background:var(--nav);backdrop-filter:blur(14px);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:10px 10px 0;z-index:20}
+.nav button{display:flex;flex-direction:column;align-items:center;gap:3px;font:500 11px "Readex Pro";color:var(--mut);width:72px}
+.nav button.on{color:var(--head)}
+.nav button.on svg{color:var(--gold)}
+.ph.dark .nav button.on{color:#fff}
+.gap-nav{height:100px}
+
+/* common */
+.row{display:flex;align-items:center;gap:10px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;height:54px;border-radius:16px;background:var(--gold);color:#152347;font:600 16px "Readex Pro";width:100%;transition:transform .12s}
+.btn:active{transform:scale(.98)}
+.btn.sec{background:var(--soft);color:var(--head)}
+.btn.nv{background:var(--navy);color:#fff}
+.ph.dark .btn.nv{background:#fff;color:#152347}
+.btn.sm{height:42px;font-size:14px;border-radius:12px;width:auto;padding:0 18px}
+.btn:disabled{opacity:.45}
+.ibtn{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:var(--card);border:1px solid var(--line);color:var(--head)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px}
+.mut{color:var(--mut)}
+.h-sec{display:flex;justify-content:space-between;align-items:baseline;margin:26px 0 12px}
+.h-sec h3{font-size:18px;color:var(--head)}
+.h-sec button{font-size:13px;color:var(--mut)}
+.tint{background:color-mix(in srgb,var(--c) 13%,transparent);color:var(--c)}
+.ph.dark .tint{background:color-mix(in srgb,var(--c) 22%,transparent);color:color-mix(in srgb,var(--c) 60%,#fff)}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:99px;background:var(--soft);font-size:12px;color:var(--mut);white-space:nowrap}
+.bar{height:6px;border-radius:9px;background:var(--soft);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--gold);border-radius:9px;transition:width .4s}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:6px 20px 10px}
+.topbar h2{font-size:17px;color:var(--head)}
+.price{font:700 17px "Readex Pro";color:var(--head);direction:ltr}
+
+/* splash */
+.splash{position:absolute;inset:0;background:#0F1A33;display:grid;place-items:center;text-align:center;color:#9FB0D6}
+.splash .lg{height:120px;animation:rise 1s cubic-bezier(.2,.8,.2,1) both}
+.splash .lg svg{height:100%;width:auto}
+.splash .en{font:600 30px "Readex Pro";color:#fff;margin-top:14px;animation:fade .8s .35s both}
+.splash .en b{color:#E9A93A}
+.splash .tg{animation:fade .8s .6s both}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+@keyframes fade{from{opacity:0}}
+
+/* welcome */
+.wel{position:absolute;inset:0;background:#0F1A33;color:#fff;display:flex;flex-direction:column}
+.orbit{position:relative;flex:1;overflow:hidden}
+.orbit .t{position:absolute;width:62px;height:62px;border-radius:20px;display:grid;place-items:center;animation:float 6s ease-in-out infinite}
+.orbit .t svg{width:28px;height:28px}
+.orbit .core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:132px;height:132px;border-radius:40px;background:#152347;box-shadow:0 0 0 14px rgba(233,169,58,.08),0 0 0 30px rgba(233,169,58,.04);overflow:hidden}
+.orbit .core svg{width:100%;height:100%}
+@keyframes float{50%{transform:translateY(-10px)}}
+.wel .txt{padding:0 26px 34px}
+.wel h1{font-size:30px;line-height:1.3}
+.wel h1 b{color:#E9A93A;font-weight:700}
+.wel p{color:#9FB0D6;margin:12px 0 26px;font-size:15.5px}
+.wel .lnk{display:block;text-align:center;margin-top:16px;color:#DCE3F2;font-size:14.5px;width:100%}
+
+/* login */
+.field{display:block;margin-bottom:16px}
+.field span{display:block;font:500 13.5px "Readex Pro";color:var(--head);margin-bottom:8px}
+.inp{display:flex;align-items:center;height:56px;border-radius:16px;background:var(--card);border:1.5px solid var(--line);padding:0 16px;gap:10px}
+.inp:focus-within{border-color:var(--gold)}
+.inp input{flex:1;border:0;background:none;outline:none;font-size:16px;color:var(--ink);height:100%}
+.inp .cc{font:500 15px "Readex Pro";color:var(--mut);direction:ltr;border-inline-start:1px solid var(--line);padding-inline-start:12px}
+.inp.err{border-color:#E11D48}
+.errt{color:#E11D48;font-size:12.5px;margin-top:6px;display:block}
+.otp{display:flex;gap:8px;direction:ltr;justify-content:center;margin:10px 0 8px}
+.otp i{width:46px;height:56px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);display:grid;place-items:center;font:600 22px "Readex Pro";font-style:normal;color:var(--head)}
+.otp i.on{border-color:var(--gold)}
+.hidden-inp{position:absolute;opacity:0;pointer-events:none}
+
+/* home */
+.hhead{display:flex;align-items:center;justify-content:space-between;padding:4px 20px 0}
+.hhead .lg-l,.hhead .lg-d{height:40px}
+.dot-b{position:relative}
+.dot-b::after{content:"";position:absolute;top:9px;right:10px;width:8px;height:8px;border-radius:50%;background:var(--gold);border:2px solid var(--card)}
+.hello{padding:16px 20px 0}
+.hello h2{font-size:23px;color:var(--head)}
+.search{margin:14px 20px 0;display:flex;align-items:center;gap:10px;height:50px;border-radius:15px;background:var(--card);border:1px solid var(--line);padding:0 14px;color:var(--mut)}
+.search input{flex:1;border:0;background:none;outline:none;font-size:15px;color:var(--ink)}
+.hero{margin:16px 20px 0;border-radius:24px;background:var(--hero);color:#fff;padding:22px 20px;position:relative;overflow:hidden}
+.hero h3{font-size:21px;line-height:1.35;max-width:220px}
+.hero p{color:#B8C4E0;font-size:13.5px;margin:8px 0 16px;max-width:215px}
+.hero .btn{width:auto;padding:0 20px;height:46px;font-size:15px;display:inline-flex}
+.hero .cmp{position:absolute;left:-26px;bottom:-30px;width:170px;height:170px;opacity:.95}
+.cont{margin:16px 20px 0;padding:14px;display:flex;gap:12px;align-items:center}
+.cont .ico{width:52px;height:52px;border-radius:16px;display:grid;place-items:center}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:0 20px;scrollbar-width:none;margin-bottom:12px}
+.chips::-webkit-scrollbar{display:none}
+.chips button{padding:8px 15px;border-radius:99px;border:1px solid var(--line);background:var(--card);font:500 13px "Readex Pro";color:var(--mut);white-space:nowrap}
+.chips button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.ph.dark .chips button.on{background:#fff;color:#152347;border-color:#fff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 20px}
+.fc{padding:14px;text-align:start;display:flex;flex-direction:column;gap:10px;position:relative;transition:transform .12s}
+.fc:active{transform:scale(.97)}
+.fc .ico{width:46px;height:46px;border-radius:14px;display:grid;place-items:center}
+.fc h4{font-size:14.5px;color:var(--head);line-height:1.35;min-height:39px}
+.fc .meta{font-size:12px;color:var(--mut)}
+.fc .ft{display:flex;justify-content:space-between;align-items:center}
+.fc .own{position:absolute;top:12px;left:12px;font-size:11px;padding:2px 8px;border-radius:99px;background:color-mix(in srgb,#16A34A 15%,transparent);color:#16A34A;font-family:"Readex Pro"}
+.bundle{margin:16px 20px 0;border-radius:22px;padding:20px;background:linear-gradient(135deg,#E9A93A,#F2C46D);color:#152347;position:relative;overflow:hidden}
+.bundle h3{font-size:19px}
+.bundle p{font-size:13.5px;margin:6px 0 14px;max-width:230px;color:#3A3220}
+.bundle .pr{display:flex;align-items:baseline;gap:10px;direction:ltr;justify-content:flex-end}
+.bundle .pr b{font:700 26px "Readex Pro"}
+.bundle .pr s{opacity:.6}
+.bundle .stack{position:absolute;left:16px;top:18px;display:grid;grid-template-columns:repeat(3,26px);gap:6px;opacity:.9}
+.bundle .stack i{width:26px;height:26px;border-radius:8px;background:rgba(21,35,71,.12)}
+.empty{text-align:center;color:var(--mut);padding:30px 0}
+
+/* detail */
+.dtop{position:relative;padding:4px 20px 24px;background:color-mix(in srgb,var(--c) 12%,var(--bg))}
+.ph.dark .dtop{background:color-mix(in srgb,var(--c) 18%,var(--bg))}
+.dtop .nv{display:flex;justify-content:space-between;margin-bottom:14px}
+.dtop .big{width:72px;height:72px;border-radius:22px;display:grid;place-items:center;background:var(--c);color:#fff;box-shadow:0 14px 30px -12px var(--c)}
+.dtop .big svg{width:34px;height:34px}
+.dtop h1{font-size:25px;color:var(--head);margin:16px 0 8px}
+.dtop p{color:var(--mut);font-size:14.5px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px}
+.stats div{background:var(--card);border-radius:14px;padding:10px;text-align:center;border:1px solid var(--line)}
+.stats b{display:block;font:600 16px "Readex Pro";color:var(--head)}
+.stats span{font-size:11.5px;color:var(--mut)}
+.unit{margin-bottom:10px;overflow:hidden}
+.unit>button{width:100%;display:flex;align-items:center;gap:12px;padding:14px;text-align:start}
+.unit .n{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font:600 14px "Readex Pro"}
+.unit h4{font-size:14.5px;color:var(--head)}
+.unit .ch{margin-inline-start:auto;color:var(--mut);transition:transform .2s}
+.unit.open .ch{transform:rotate(90deg)}
+.unit ul{list-style:none;margin:0;padding:0 14px 8px;display:none}
+.unit.open ul{display:block}
+.unit li{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:13.5px}
+.unit li svg{width:18px;height:18px;color:var(--mut)}
+.unit li .m{margin-inline-start:auto;color:var(--mut);font-size:12px}
+.free{font-size:11px;padding:2px 8px;border-radius:99px;background:color-mix(in srgb,var(--gold) 20%,transparent);color:#B07A16;font-family:"Readex Pro"}
+.ph.dark .free{color:#F2C46D}
+.inc{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.inc div{padding:14px;display:flex;flex-direction:column;gap:8px;font-size:13px}
+.inc svg{color:var(--gold)}
+.inc b{font:600 14px "Readex Pro";color:var(--head)}
+.tutor{display:flex;gap:14px;align-items:center;padding:14px}
+.ph-ph{width:60px;height:60px;border-radius:18px;background:repeating-linear-gradient(135deg,var(--soft),var(--soft) 6px,var(--line) 6px,var(--line) 12px);display:grid;place-items:center;color:var(--mut);flex:none}
+.buy{position:absolute;bottom:0;left:0;right:0;padding:14px 20px 30px;background:var(--nav);backdrop-filter:blur(14px);border-top:1px solid var(--line);display:flex;align-items:center;gap:14px;z-index:20}
+.buy .btn{flex:1}
+.buy .pp small{display:block;font-size:11.5px;color:var(--mut)}
+
+/* quiz */
+.qintro{text-align:center;padding:10px 26px 0}
+.qintro .art{width:200px;height:200px;margin:10px auto 20px}
+.qintro h1{font-size:26px;color:var(--head)}
+.qintro p{color:var(--mut);margin:10px 0 24px}
+.pts{display:grid;gap:10px;text-align:start;margin-bottom:28px}
+.pts div{display:flex;gap:12px;align-items:center;padding:14px;font-size:14px}
+.pts svg{color:var(--gold)}
+.qhead{padding:4px 20px 0}
+.qhead .row{justify-content:space-between;margin-bottom:12px}
+.qhead .cnt{font:500 14px "Readex Pro";color:var(--mut)}
+.qbody{padding:30px 20px}
+.qbody .tag{font:500 13px "Readex Pro";color:var(--gold)}
+.qbody h2{font-size:24px;color:var(--head);margin:8px 0 26px;line-height:1.4}
+.opt{width:100%;display:flex;align-items:center;gap:14px;padding:16px;margin-bottom:10px;text-align:start;font-size:15.5px;color:var(--ink);transition:all .15s}
+.opt .k{width:34px;height:34px;border-radius:11px;background:var(--soft);display:grid;place-items:center;font:600 14px "Readex Pro";color:var(--mut);flex:none}
+.opt.sel{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 10%,var(--card))}
+.opt.sel .k{background:var(--gold);color:#152347}
+.lead{padding:10px 20px}
+.lead .gift{width:76px;height:76px;border-radius:24px;background:color-mix(in srgb,var(--gold) 18%,transparent);color:var(--gold);display:grid;place-items:center;margin:20px 0 18px}
+.lead .gift svg{width:36px;height:36px}
+.lead h1{font-size:26px;color:var(--head)}
+.lead>p{color:var(--mut);margin:8px 0 24px}
+.lock{display:flex;gap:8px;align-items:center;font-size:12.5px;color:var(--mut);margin:14px 0}
+.lock svg{width:16px;height:16px}
+
+/* result */
+.rhead{padding:6px 20px 0;text-align:center}
+.rhead .chip{background:color-mix(in srgb,var(--gold) 18%,transparent);color:#B07A16;font-family:"Readex Pro"}
+.ph.dark .rhead .chip{color:#F2C46D}
+.rhead h1{font-size:24px;color:var(--head);margin:12px 0 4px}
+.main-r{margin:18px 20px 0;border-radius:26px;padding:22px;background:var(--c);color:#fff;position:relative;overflow:hidden}
+.main-r .ring{position:absolute;left:18px;top:18px;width:86px;height:86px}
+.main-r .ring b{position:absolute;inset:0;display:grid;place-items:center;font:700 22px "Readex Pro"}
+.main-r .lbl{font:500 13px "Readex Pro";opacity:.85}
+.main-r h2{font-size:24px;margin:6px 0 10px;max-width:190px}
+.main-r p{font-size:14px;opacity:.92}
+.main-r .why{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 18px}
+.main-r .why span{background:rgba(255,255,255,.18);padding:4px 10px;border-radius:99px;font-size:12px}
+.main-r .btn{background:#fff;color:#152347}
+.combo{margin:14px 20px 0;padding:18px}
+.combo .pair{display:flex;align-items:center;gap:8px;margin:12px 0}
+.combo .pair .ico{width:44px;height:44px;border-radius:14px;display:grid;place-items:center}
+.combo .plus{color:var(--mut);font:600 18px "Readex Pro"}
+.save{display:inline-block;background:#16A34A;color:#fff;font:600 12px "Readex Pro";padding:3px 9px;border-radius:99px}
+.alts{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 20px}
+.alts button{padding:14px;text-align:start;display:flex;gap:10px;align-items:center}
+.alts .ico{width:38px;height:38px;border-radius:12px;display:grid;place-items:center}
+.alts .ico svg{width:19px;height:19px}
+.alts b{font:600 13px "Readex Pro";color:var(--head);display:block;line-height:1.35}
+.alts small{color:var(--mut);font-size:12px}
+
+/* checkout */
+.item{display:flex;gap:12px;align-items:center;padding:14px}
+.item .ico{width:46px;height:46px;border-radius:14px;display:grid;place-items:center}
+.item h4{font-size:14.5px;color:var(--head)}
+.sum{padding:16px}
+.sum div{display:flex;justify-content:space-between;padding:6px 0;font-size:14px}
+.sum .tot{border-top:1px dashed var(--line);margin-top:6px;padding-top:12px;font:600 16px "Readex Pro";color:var(--head)}
+.pm{width:100%;display:flex;align-items:center;gap:14px;padding:14px;margin-bottom:10px;text-align:start}
+.pm .lg{width:48px;height:36px;border-radius:10px;display:grid;place-items:center;font:700 11px "Readex Pro";color:#fff;flex:none}
+.pm h4{font-size:15px;color:var(--head)}
+.pm small{color:var(--mut);font-size:12px}
+.pm .rd{margin-inline-start:auto;width:22px;height:22px;border-radius:50%;border:2px solid var(--line);flex:none}
+.pm.on{border-color:var(--gold)}
+.pm.on .rd{border:7px solid var(--gold)}
+.note{font-size:12px;color:var(--mut);text-align:center;margin:10px 0}
+.cardv{border-radius:20px;height:190px;padding:20px;color:#fff;background:linear-gradient(135deg,#152347,#2B4A8B);display:flex;flex-direction:column;justify-content:space-between;margin-bottom:18px;position:relative;overflow:hidden}
+.cardv .num{font:500 20px "Readex Pro";letter-spacing:2px;direction:ltr;text-align:left}
+.cardv .row{justify-content:space-between;font-size:12px;opacity:.85;direction:ltr}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+/* success */
+.succ{text-align:center;padding:40px 26px 0;position:relative}
+.succ .ok{width:110px;height:110px;border-radius:50%;background:#16A34A;color:#fff;display:grid;place-items:center;margin:30px auto 24px;box-shadow:0 0 0 14px color-mix(in srgb,#16A34A 15%,transparent);animation:pop .5s cubic-bezier(.2,1.6,.4,1) both}
+.succ .ok svg{width:52px;height:52px;stroke-width:2.6}
+.succ h1{font-size:26px;color:var(--head)}
+.succ p{color:var(--mut);margin:10px 0 28px}
+@keyframes pop{from{transform:scale(.3);opacity:0}}
+.conf{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.conf i{position:absolute;top:-10px;width:8px;height:14px;border-radius:2px;animation:fall 2.4s ease-in forwards}
+@keyframes fall{to{transform:translateY(760px) rotate(540deg);opacity:0}}
+
+/* mine */
+.tabs{display:flex;gap:6px;background:var(--soft);border-radius:14px;padding:4px;margin:0 20px 16px}
+.tabs button{flex:1;height:38px;border-radius:11px;font:500 13.5px "Readex Pro";color:var(--mut)}
+.tabs button.on{background:var(--card);color:var(--head);box-shadow:0 2px 6px rgba(0,0,0,.06)}
+.mc{padding:16px;margin:0 20px 12px}
+.mc .top{display:flex;gap:12px;align-items:center;margin-bottom:14px}
+.mc .ico{width:52px;height:52px;border-radius:16px;display:grid;place-items:center}
+.mc h4{font-size:15.5px;color:var(--head)}
+.mc .ft{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+
+/* player */
+.vid{aspect-ratio:16/10;background:#0A1022;position:relative;display:grid;place-items:center;overflow:hidden;flex:none}
+.vid::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 70% 30%,color-mix(in srgb,var(--c) 55%,transparent),transparent 60%),linear-gradient(160deg,#152347,#070C18)}
+.vid .pl{position:relative;width:70px;height:70px;border-radius:50%;background:rgba(255,255,255,.95);display:grid;place-items:center;color:#152347;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.vid .pl svg{fill:#152347;stroke:none;width:26px;height:26px;margin-right:-4px}
+.vid .bk{position:absolute;top:12px;right:14px;width:38px;height:38px;border-radius:12px;background:rgba(0,0,0,.35);color:#fff;display:grid;place-items:center}
+.vid .ctl{position:absolute;bottom:0;left:0;right:0;padding:12px 16px;display:flex;align-items:center;gap:10px;color:#fff;font-size:12px;direction:ltr;background:linear-gradient(transparent,rgba(0,0,0,.6))}
+.vid .ctl .tr{flex:1;height:4px;border-radius:4px;background:rgba(255,255,255,.25);overflow:hidden}
+.vid .ctl .tr i{display:block;height:100%;width:34%;background:var(--gold)}
+.vid .wm{position:absolute;top:14px;left:16px;height:22px;opacity:.75}
+.vid .wm svg{height:100%;width:auto}
+.lmeta{padding:16px 20px 0}
+.lmeta small{color:var(--c);font:500 12.5px "Readex Pro"}
+.ph.dark .lmeta small{color:color-mix(in srgb,var(--c) 60%,#fff)}
+.lmeta h2{font-size:19px;color:var(--head);margin:4px 0 14px}
+.lact{display:flex;gap:8px}
+.lact .btn{height:46px;font-size:14px;border-radius:14px}
+.lact .ibtn{width:46px;height:46px;flex:none}
+.lact .btn.done{background:color-mix(in srgb,#16A34A 15%,transparent);color:#16A34A}
+.ll{list-style:none;margin:0;padding:0 20px}
+.ll .uh{font:600 13px "Readex Pro";color:var(--mut);padding:16px 0 6px}
+.ll li{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:14px;cursor:pointer}
+.ll li.cur{background:color-mix(in srgb,var(--gold) 12%,var(--card));}
+.ll .st{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--line);color:var(--mut);flex:none;font:500 12px "Readex Pro"}
+.ll .st svg{width:15px;height:15px}
+.ll li.dn .st{background:#16A34A;border-color:#16A34A;color:#fff}
+.ll li.cur .st{background:var(--gold);border-color:var(--gold);color:#152347}
+.ll li.cur .st svg{fill:#152347;stroke:none}
+.ll .t{font-size:14px;color:var(--ink);flex:1}
+.ll .m{font-size:12px;color:var(--mut)}
+.files div{display:flex;align-items:center;gap:12px;padding:14px;margin:0 20px 10px}
+.files .fi{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--soft);color:var(--head)}
+textarea.notes{display:block;width:calc(100% - 40px);margin:0 20px;min-height:160px;border-radius:16px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:15px;padding:14px;resize:none;outline:none}
+textarea.notes:focus{border-color:var(--gold)}
+
+/* achievements */
+.stat3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:0 20px}
+.stat3 div{padding:14px 10px;text-align:center}
+.stat3 b{display:block;font:700 24px "Readex Pro";color:var(--head)}
+.stat3 span{font-size:12px;color:var(--mut)}
+.streak{margin:14px 20px 0;padding:18px;border-radius:22px;background:var(--hero);color:#fff;display:flex;gap:14px;align-items:center}
+.streak .fl{width:52px;height:52px;border-radius:16px;background:rgba(233,169,58,.18);color:#E9A93A;display:grid;place-items:center}
+.streak .days{display:flex;gap:6px;margin-top:10px}
+.streak .days i{width:26px;height:26px;border-radius:8px;background:rgba(255,255,255,.1);font:500 11px "Readex Pro";font-style:normal;display:grid;place-items:center;color:#9FB0D6}
+.streak .days i.on{background:#E9A93A;color:#152347}
+.badges{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:0 20px}
+.bd{padding:14px 8px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px}
+.bd .md{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#F2C46D,#E9A93A);color:#152347;box-shadow:0 6px 16px -6px #E9A93A}
+.bd.off .md{background:var(--soft);color:var(--mut);box-shadow:none}
+.bd b{font:600 12.5px "Readex Pro";color:var(--head);line-height:1.35}
+.bd small{font-size:11px;color:var(--mut);line-height:1.4}
+.bd.off b{color:var(--mut)}
+.certrow{display:flex;gap:12px;align-items:center;padding:14px;margin:0 20px 10px}
+.certrow .ico{width:46px;height:46px;border-radius:14px;display:grid;place-items:center}
+
+/* certificate */
+.cert{margin:8px 20px 0;border-radius:18px;background:#FFFDF8;color:#152347;padding:26px 22px;text-align:center;position:relative;box-shadow:0 20px 40px -20px rgba(0,0,0,.35);border:1px solid #EADFC8}
+.cert::before{content:"";position:absolute;inset:8px;border:1.5px solid #E9A93A;border-radius:12px;pointer-events:none}
+.cert .lg{height:56px;display:flex;justify-content:center}
+.cert .lg svg{height:100%;width:auto}
+.cert .ttl{font:600 13px "Readex Pro";color:#B07A16;margin:14px 0 4px}
+.cert h2{font-size:22px;color:#152347}
+.cert .by{font-size:13px;color:#5B6478;margin:14px 0 4px}
+.cert .nm{font:700 26px "Readex Pro";color:#152347;border-bottom:1px solid #EADFC8;padding-bottom:10px;margin:0 20px}
+.cert .crs{font:600 17px "Readex Pro";color:var(--c);margin-top:4px}
+.cert .ft{display:flex;justify-content:space-between;align-items:flex-end;margin-top:22px;font-size:11px;color:#5B6478;text-align:start}
+.cert .ft b{display:block;color:#152347;font:600 12px "Readex Pro";direction:ltr;text-align:start}
+.cert .seal{width:62px;height:62px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 4px #F6E6C4}
+.cert .seal svg{width:100%;height:100%}
+.sample{position:absolute;top:18px;left:18px;font-size:10px;padding:2px 8px;border-radius:99px;background:#FDF1DB;color:#B07A16}
+
+/* profile */
+.prof{display:flex;gap:14px;align-items:center;padding:8px 20px 0}
+.av{width:64px;height:64px;border-radius:22px;background:var(--navy);color:#E9A93A;display:grid;place-items:center;font:700 26px "Readex Pro"}
+.ph.dark .av{background:#E9A93A;color:#152347}
+.prof h2{font-size:20px;color:var(--head)}
+.menu{margin:0 20px;overflow:hidden}
+.menu>*{display:flex;align-items:center;gap:12px;padding:15px 16px;border-bottom:1px solid var(--line);width:100%;text-align:start;font-size:14.5px;color:var(--ink)}
+.menu>*:last-child{border-bottom:0}
+.menu .mi{width:36px;height:36px;border-radius:11px;background:var(--soft);display:grid;place-items:center;color:var(--head)}
+.menu .mi svg{width:19px;height:19px}
+.menu .v{margin-inline-start:auto;color:var(--mut);font-size:13px;display:flex;align-items:center;gap:4px}
+.tseg{display:flex;gap:4px;background:var(--soft);border-radius:12px;padding:3px;margin-inline-start:auto}
+.tseg button{padding:6px 10px;border-radius:9px;font:500 12px "Readex Pro";color:var(--mut)}
+.tseg button.on{background:var(--card);color:var(--head);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.red{color:#E11D48!important}
+
+/* toast */
+.toast{position:absolute;bottom:110px;left:50%;transform:translate(-50%,20px);background:#152347;color:#fff;padding:10px 18px;border-radius:14px;font-size:13.5px;opacity:0;transition:all .25s;z-index:60;white-space:nowrap;pointer-events:none}
+.ph.dark .toast{background:#fff;color:#152347}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* board */
+.board{padding:36px 30px 60px;width:100%;align-self:start}
+.board h2{font-size:26px;color:#152347;margin-bottom:6px}
+body.dk .board h2{color:#fff}
+.board>p{color:#5B6478;margin-bottom:26px}
+body.dk .board>p{color:#8E9AB8}
+.bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:34px 22px}
+.bcell{display:flex;flex-direction:column;align-items:center;gap:12px}
+.bcell .fz{width:248px;height:537px}
+.bcell .fz .frame{zoom:.636;pointer-events:none}
+.bcell .conf{display:none}
+.bcell .bt{font:600 14px "Readex Pro";color:#152347}
+body.dk .bcell .bt{color:#DCE3F2}
+.bcell .bs{font-size:12px;color:#5B6478;margin-top:-10px;text-align:center}
+body.dk .bcell .bs{color:#8E9AB8}
+
+@media(max-width:900px){
+ .shell{grid-template-columns:1fr}
+ .panel{position:static;height:auto;padding:18px 18px;gap:14px}
+ .panel .plogo,.panel p,.jump,.jl,.pnote{display:none}
+ .panel h1{font-size:16px}
+ .stage{padding:16px 0 30px}
+}
+@media(max-width:430px){
+ .stage{padding:0}
+ .frame.live{width:100vw;height:100dvh;border-radius:0;padding:0;box-shadow:none}
+ .frame.live::after{display:none}
+ .frame.live .ph{border-radius:0}
+}
+/* ===== native app mode ===== */
+body.app{background:var(--appbg,#FAF7F2);overscroll-behavior:none;user-select:none;-webkit-user-select:none}
+body.app.dk{--appbg:#0F1A33}
+body.app .shell{display:block;min-height:0}
+body.app .panel{display:none}
+body.app .stage{display:block;padding:0;min-height:0}
+body.app .frame{width:100vw;height:100vh;height:100dvh;border-radius:0;padding:0;box-shadow:none;background:none}
+body.app .frame::after{display:none}
+body.app .ph{border-radius:0}
+body.app .sb{height:env(safe-area-inset-top,24px);min-height:24px;padding:0}
+body.app .sb>*{display:none}
+body.app .nav{height:calc(62px + env(safe-area-inset-bottom,0px));padding-bottom:env(safe-area-inset-bottom,0px)}
+body.app .buy{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px))}
+body.app .gap-nav{height:calc(80px + env(safe-area-inset-bottom,0px))}
+body.app.android .sb{height:0;min-height:0}
+body.app.android .nav{height:62px;padding-bottom:0}
+body.app.android .buy{padding-bottom:14px}
+body.app input,body.app textarea{user-select:text;-webkit-user-select:text}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="shell">
+ <aside class="panel">
+  <div class="plogo" id="plogo"></div>
+  <div><h1>نموذج تطبيق طوّرني</h1><p style="margin-top:6px">نموذج تفاعلي، اضغط وتنقّل كأنه تطبيق حقيقي.</p></div>
+  <div><div class="plabel">طريقة العرض</div><div class="seg" id="modeSeg"><button data-m="app" class="on">التطبيق</button><button data-m="board">لوحة الشاشات</button></div></div>
+  <div><div class="plabel">المظهر</div><div class="seg" id="themeSeg"><button data-t="light" class="on">فاتح</button><button data-t="dark">غامق</button></div></div>
+  <div class="jl"><div class="plabel">انتقل لشاشة</div><div class="jump" id="jump"></div></div>
+  <div class="pnote">أسماء الدروس والمدربين والأرقام بالنموذج أمثلة للتجربة. الدفع وهمي، لا تدخل بيانات حقيقية.</div>
+ </aside>
+ <main class="stage" id="stage"></main>
+</div>
+
+<script>
+const LOGO={"L": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-45 -1041 2116 1270\"><g fill=\"#152347\"><path d=\"M384.0 148.0 441.0 35.0Q446.0 27.0 441.0 21.5Q436.0 16.0 429.0 18.0Q384.0 27.0 338.5 35.5Q293.0 44.0 246.0 52.0Q244.0 53.0 241.0 54.5Q238.0 56.0 237.0 58.0L181.0 172.0Q177.0 179.0 181.5 184.5Q186.0 190.0 193.0 189.0Q239.0 181.0 284.5 172.0Q330.0 163.0 376.0 155.0Q382.0 152.0 384.0 148.0Z\"/><path d=\"M71.0 -258.0Q71.0 -288.0 81.0 -318.0Q85.0 -329.0 88.5 -338.5Q92.0 -348.0 96.0 -358.0Q108.0 -387.0 123.5 -414.0Q139.0 -441.0 151.0 -468.0H150.0Q154.0 -478.0 153.0 -484.0Q149.0 -495.0 138.5 -492.0Q128.0 -489.0 123.0 -484.0Q108.0 -463.0 92.5 -438.5Q77.0 -414.0 63.0 -388.0Q55.0 -373.0 47.0 -357.5Q39.0 -342.0 32.0 -325.0Q18.0 -290.0 6.5 -252.5Q-5.0 -215.0 -5.0 -167.0Q-5.0 -162.0 -5.0 -156.0Q-5.0 -150.0 -5.0 -145.0Q-2.0 -81.0 46.0 -40.5Q94.0 0.0 169.0 0.0Q252.0 0.0 326.0 -30.5Q400.0 -61.0 454.0 -98.0Q491.0 -124.0 515.0 -150.5Q539.0 -177.0 558.5 -207.5Q578.0 -238.0 598.0 -276.0V-275.0L604.0 -287.0Q610.0 -298.0 615.0 -313.5Q620.0 -329.0 619.5 -344.0Q619.0 -359.0 606.0 -370.0Q588.0 -384.0 563.0 -392.5Q538.0 -401.0 512.0 -407.0L412.0 -431.0Q408.0 -432.0 404.0 -429.5Q400.0 -427.0 398.0 -425.0Q384.0 -400.0 370.0 -371.0Q356.0 -342.0 345.0 -315.0Q333.0 -287.0 354.0 -281.0L389.0 -273.0Q421.0 -267.0 450.5 -260.0Q480.0 -253.0 508.0 -243.0L510.0 -242.0Q462.0 -216.0 410.0 -193.5Q358.0 -171.0 296.0 -160.0Q277.0 -157.0 259.0 -155.0Q241.0 -153.0 222.0 -153.0Q180.0 -153.0 146.0 -163.0Q112.0 -173.0 91.5 -196.0Q71.0 -219.0 71.0 -258.0Z\"/><path d=\"M597.0 -893.0 531.0 -956.0Q527.0 -960.0 521.5 -959.0Q516.0 -958.0 513.0 -954.0Q494.0 -929.0 474.5 -905.0Q455.0 -881.0 435.0 -856.0Q429.0 -848.0 436.0 -841.0L503.0 -778.0Q507.0 -774.0 512.0 -774.5Q517.0 -775.0 520.0 -779.0Q530.0 -791.0 534.5 -797.5Q539.0 -804.0 544.0 -810.0Q549.0 -816.0 559.0 -828.0Q569.0 -840.0 579.0 -852.0Q589.0 -864.0 599.0 -877.0Q604.0 -886.0 597.0 -893.0Z\"/><path d=\"M427.0 -454.0Q426.0 -454.0 423.5 -451.5Q421.0 -449.0 420.0 -448.0L413.0 -432.0Q410.0 -426.0 413.5 -421.5Q417.0 -417.0 421.0 -415.0L515.0 -391.0Q519.0 -390.0 522.5 -392.0Q526.0 -394.0 527.0 -396.0Q541.0 -416.0 557.0 -443.0Q573.0 -470.0 581.0 -495.0Q598.0 -540.0 598.0 -591.0Q600.0 -684.0 541.0 -741.0Q537.0 -746.0 531.5 -744.5Q526.0 -743.0 523.0 -738.0L461.0 -630.0Q457.0 -624.0 461.0 -618.0Q490.0 -576.0 500.0 -545.0Q504.0 -535.0 506.5 -527.0Q509.0 -519.0 510.0 -511.0L514.0 -494.0Q497.0 -480.0 473.5 -471.0Q450.0 -462.0 427.0 -454.0Z\"/><path d=\"M1032.0 -292.0Q1016.0 -292.0 1012.0 -279.0Q990.0 -231.0 950.0 -204.0Q904.0 -174.0 848.5 -153.0Q793.0 -132.0 736.0 -114.0Q714.0 -107.0 695.5 -100.5Q677.0 -94.0 663.0 -89.0Q649.0 -84.0 632.5 -77.0Q616.0 -70.0 604.0 -60.5Q592.0 -51.0 592.0 -38.0Q592.0 -28.0 597.0 -23.0Q611.0 -10.0 656.0 -6.0Q698.0 -2.0 755.0 0.0H764.0Q837.0 0.0 886.5 -23.0Q936.0 -46.0 970.0 -85.0Q987.0 -106.0 1001.5 -137.0Q1016.0 -168.0 1028.0 -204.0Q1040.0 -240.0 1047.0 -272.0V-276.0Q1045.0 -291.0 1032.0 -292.0Z\"/><path d=\"M1454.0 -600.0Q1461.0 -593.0 1472.0 -586.0Q1483.0 -579.0 1496.0 -579.0Q1504.0 -579.0 1511.0 -582.0Q1531.0 -591.0 1541.0 -612.5Q1551.0 -634.0 1555.0 -661.5Q1559.0 -689.0 1561.0 -716.0Q1561.0 -718.0 1561.5 -720.0Q1562.0 -722.0 1562.0 -724.0Q1562.0 -731.0 1556.0 -734.0Q1550.0 -737.0 1545.0 -732.0L1527.0 -716.0Q1524.0 -713.0 1524.0 -708.0V-704.0Q1524.0 -697.0 1521.0 -686.0L1522.0 -687.0Q1520.0 -679.0 1515.5 -671.5Q1511.0 -664.0 1503.0 -662.0H1502.0Q1497.0 -662.0 1487.0 -672.0Q1483.0 -676.0 1481.5 -682.5Q1480.0 -689.0 1480.0 -697.0Q1480.0 -699.0 1480.0 -700.0Q1480.0 -701.0 1480.0 -703.0Q1480.0 -705.0 1480.5 -706.0Q1481.0 -707.0 1481.0 -708.0V-711.0Q1481.0 -712.0 1481.0 -712.5Q1481.0 -713.0 1481.0 -714.0Q1481.0 -721.0 1475.0 -723.5Q1469.0 -726.0 1464.0 -721.0L1446.0 -705.0Q1444.0 -675.0 1431.0 -657.0Q1427.0 -651.0 1418.5 -648.0Q1410.0 -645.0 1402.0 -645.0Q1401.0 -645.0 1400.5 -644.5Q1400.0 -644.0 1400.0 -644.0Q1388.0 -648.0 1385.0 -661.0V-667.0Q1385.0 -683.0 1388.0 -696.0Q1388.0 -697.0 1388.5 -698.5Q1389.0 -700.0 1389.0 -701.0Q1390.0 -703.0 1389.5 -703.5Q1389.0 -704.0 1389.0 -705.0Q1389.0 -714.0 1381.0 -716.0Q1369.0 -717.0 1363.5 -708.0Q1358.0 -699.0 1355.0 -691.0L1356.0 -693.0Q1355.0 -691.0 1354.5 -689.5Q1354.0 -688.0 1354.0 -686.0Q1354.0 -685.0 1353.5 -685.0Q1353.0 -685.0 1353.0 -684.0Q1349.0 -671.0 1345.0 -656.5Q1341.0 -642.0 1341.0 -625.0Q1341.0 -624.0 1341.0 -623.0Q1341.0 -622.0 1341.0 -620.0Q1341.0 -566.0 1395.0 -563.0H1397.0Q1414.0 -565.0 1430.0 -576.0Q1446.0 -587.0 1454.0 -600.0Z\"/><path d=\"M1373.0 -266.0V-267.0Q1391.0 -245.0 1435.0 -245.0Q1451.0 -245.0 1464.0 -248.0Q1466.0 -244.0 1467.0 -241.0Q1467.0 -240.0 1467.0 -238.5Q1467.0 -237.0 1467.0 -235.0Q1467.0 -234.0 1467.5 -233.5Q1468.0 -233.0 1468.0 -233.0V-232.0Q1441.0 -202.0 1400.0 -185.0Q1317.0 -151.0 1231.0 -118.0Q1145.0 -85.0 1069.0 -43.0Q1060.0 -37.0 1060.0 -25.0Q1060.0 -10.0 1076.0 -8.0Q1105.0 -6.0 1135.0 -3.0Q1165.0 0.0 1195.0 0.0Q1199.0 0.0 1200.0 0.0Q1201.0 0.0 1205.0 0.0Q1230.0 0.0 1252.0 -2.0Q1274.0 -4.0 1296.0 -8.0Q1346.0 -18.0 1388.0 -46.5Q1430.0 -75.0 1463.5 -113.5Q1497.0 -152.0 1519.0 -193.0Q1534.0 -222.0 1545.0 -257.5Q1556.0 -293.0 1557.0 -333.0V-339.0Q1557.0 -408.0 1509.0 -457.0Q1502.0 -464.0 1490.5 -471.0Q1479.0 -478.0 1465.0 -478.0Q1452.0 -478.0 1439.0 -465.0Q1421.0 -445.0 1409.0 -420.5Q1397.0 -396.0 1385.0 -370.0Q1378.0 -356.0 1368.5 -337.5Q1359.0 -319.0 1359.0 -301.0Q1359.0 -289.0 1363.0 -281.0Q1367.0 -273.0 1373.0 -266.0Z\"/><path fill-rule=\"evenodd\" d=\"M1508.0 -397.0 1487.0 -273.0Q1486.0 -268.0 1489.5 -263.5Q1493.0 -259.0 1498.0 -259.0Q1504.0 -259.0 1506.0 -260.0Q1574.0 -266.0 1637.0 -279.5Q1700.0 -293.0 1761.0 -311.0Q1832.0 -332.0 1885.0 -366.0Q1931.0 -396.0 1963.0 -437.0Q1995.0 -478.0 2021.0 -527.0V-526.0Q2031.0 -543.0 2031.0 -564.0Q2031.0 -592.0 2011.0 -616.0Q1989.0 -643.0 1952.0 -643.0Q1922.0 -643.0 1896.0 -631.5Q1870.0 -620.0 1856.0 -608.0Q1810.0 -564.0 1767.0 -519.5Q1724.0 -475.0 1682.0 -426.0Q1645.0 -419.0 1606.0 -415.0Q1567.0 -411.0 1518.0 -407.0Q1510.0 -405.0 1508.0 -397.0Z M1758.0,-418.5 Q1806.0,-471.5 1854.0,-506.5 C1884.0,-528.5 1928.0,-526.5 1924.0,-492.5 C1920.0,-464.5 1876.0,-440.5 1758.0,-418.5 Z\"/></g><path d=\"M1677.0 -761.0 1698.0 -447.0Q1699.0 -438.0 1707.0 -436.5Q1715.0 -435.0 1720.0 -442.0L1792.0 -559.0L1772.0 -872.0Q1771.0 -881.0 1763.0 -883.5Q1755.0 -886.0 1750.0 -878.0L1677.0 -761.0Z\" fill=\"#E9A93A\"/><path d=\"M1761.0,-981.1 L1869.7,-851.8 L1652.3,-851.8 Z\" fill=\"#E9A93A\" stroke=\"#E9A93A\" stroke-width=\"18\" stroke-linejoin=\"round\"/></svg>", "D": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-45 -1041 2116 1270\"><g fill=\"#FFFFFF\"><path d=\"M384.0 148.0 441.0 35.0Q446.0 27.0 441.0 21.5Q436.0 16.0 429.0 18.0Q384.0 27.0 338.5 35.5Q293.0 44.0 246.0 52.0Q244.0 53.0 241.0 54.5Q238.0 56.0 237.0 58.0L181.0 172.0Q177.0 179.0 181.5 184.5Q186.0 190.0 193.0 189.0Q239.0 181.0 284.5 172.0Q330.0 163.0 376.0 155.0Q382.0 152.0 384.0 148.0Z\"/><path d=\"M71.0 -258.0Q71.0 -288.0 81.0 -318.0Q85.0 -329.0 88.5 -338.5Q92.0 -348.0 96.0 -358.0Q108.0 -387.0 123.5 -414.0Q139.0 -441.0 151.0 -468.0H150.0Q154.0 -478.0 153.0 -484.0Q149.0 -495.0 138.5 -492.0Q128.0 -489.0 123.0 -484.0Q108.0 -463.0 92.5 -438.5Q77.0 -414.0 63.0 -388.0Q55.0 -373.0 47.0 -357.5Q39.0 -342.0 32.0 -325.0Q18.0 -290.0 6.5 -252.5Q-5.0 -215.0 -5.0 -167.0Q-5.0 -162.0 -5.0 -156.0Q-5.0 -150.0 -5.0 -145.0Q-2.0 -81.0 46.0 -40.5Q94.0 0.0 169.0 0.0Q252.0 0.0 326.0 -30.5Q400.0 -61.0 454.0 -98.0Q491.0 -124.0 515.0 -150.5Q539.0 -177.0 558.5 -207.5Q578.0 -238.0 598.0 -276.0V-275.0L604.0 -287.0Q610.0 -298.0 615.0 -313.5Q620.0 -329.0 619.5 -344.0Q619.0 -359.0 606.0 -370.0Q588.0 -384.0 563.0 -392.5Q538.0 -401.0 512.0 -407.0L412.0 -431.0Q408.0 -432.0 404.0 -429.5Q400.0 -427.0 398.0 -425.0Q384.0 -400.0 370.0 -371.0Q356.0 -342.0 345.0 -315.0Q333.0 -287.0 354.0 -281.0L389.0 -273.0Q421.0 -267.0 450.5 -260.0Q480.0 -253.0 508.0 -243.0L510.0 -242.0Q462.0 -216.0 410.0 -193.5Q358.0 -171.0 296.0 -160.0Q277.0 -157.0 259.0 -155.0Q241.0 -153.0 222.0 -153.0Q180.0 -153.0 146.0 -163.0Q112.0 -173.0 91.5 -196.0Q71.0 -219.0 71.0 -258.0Z\"/><path d=\"M597.0 -893.0 531.0 -956.0Q527.0 -960.0 521.5 -959.0Q516.0 -958.0 513.0 -954.0Q494.0 -929.0 474.5 -905.0Q455.0 -881.0 435.0 -856.0Q429.0 -848.0 436.0 -841.0L503.0 -778.0Q507.0 -774.0 512.0 -774.5Q517.0 -775.0 520.0 -779.0Q530.0 -791.0 534.5 -797.5Q539.0 -804.0 544.0 -810.0Q549.0 -816.0 559.0 -828.0Q569.0 -840.0 579.0 -852.0Q589.0 -864.0 599.0 -877.0Q604.0 -886.0 597.0 -893.0Z\"/><path d=\"M427.0 -454.0Q426.0 -454.0 423.5 -451.5Q421.0 -449.0 420.0 -448.0L413.0 -432.0Q410.0 -426.0 413.5 -421.5Q417.0 -417.0 421.0 -415.0L515.0 -391.0Q519.0 -390.0 522.5 -392.0Q526.0 -394.0 527.0 -396.0Q541.0 -416.0 557.0 -443.0Q573.0 -470.0 581.0 -495.0Q598.0 -540.0 598.0 -591.0Q600.0 -684.0 541.0 -741.0Q537.0 -746.0 531.5 -744.5Q526.0 -743.0 523.0 -738.0L461.0 -630.0Q457.0 -624.0 461.0 -618.0Q490.0 -576.0 500.0 -545.0Q504.0 -535.0 506.5 -527.0Q509.0 -519.0 510.0 -511.0L514.0 -494.0Q497.0 -480.0 473.5 -471.0Q450.0 -462.0 427.0 -454.0Z\"/><path d=\"M1032.0 -292.0Q1016.0 -292.0 1012.0 -279.0Q990.0 -231.0 950.0 -204.0Q904.0 -174.0 848.5 -153.0Q793.0 -132.0 736.0 -114.0Q714.0 -107.0 695.5 -100.5Q677.0 -94.0 663.0 -89.0Q649.0 -84.0 632.5 -77.0Q616.0 -70.0 604.0 -60.5Q592.0 -51.0 592.0 -38.0Q592.0 -28.0 597.0 -23.0Q611.0 -10.0 656.0 -6.0Q698.0 -2.0 755.0 0.0H764.0Q837.0 0.0 886.5 -23.0Q936.0 -46.0 970.0 -85.0Q987.0 -106.0 1001.5 -137.0Q1016.0 -168.0 1028.0 -204.0Q1040.0 -240.0 1047.0 -272.0V-276.0Q1045.0 -291.0 1032.0 -292.0Z\"/><path d=\"M1454.0 -600.0Q1461.0 -593.0 1472.0 -586.0Q1483.0 -579.0 1496.0 -579.0Q1504.0 -579.0 1511.0 -582.0Q1531.0 -591.0 1541.0 -612.5Q1551.0 -634.0 1555.0 -661.5Q1559.0 -689.0 1561.0 -716.0Q1561.0 -718.0 1561.5 -720.0Q1562.0 -722.0 1562.0 -724.0Q1562.0 -731.0 1556.0 -734.0Q1550.0 -737.0 1545.0 -732.0L1527.0 -716.0Q1524.0 -713.0 1524.0 -708.0V-704.0Q1524.0 -697.0 1521.0 -686.0L1522.0 -687.0Q1520.0 -679.0 1515.5 -671.5Q1511.0 -664.0 1503.0 -662.0H1502.0Q1497.0 -662.0 1487.0 -672.0Q1483.0 -676.0 1481.5 -682.5Q1480.0 -689.0 1480.0 -697.0Q1480.0 -699.0 1480.0 -700.0Q1480.0 -701.0 1480.0 -703.0Q1480.0 -705.0 1480.5 -706.0Q1481.0 -707.0 1481.0 -708.0V-711.0Q1481.0 -712.0 1481.0 -712.5Q1481.0 -713.0 1481.0 -714.0Q1481.0 -721.0 1475.0 -723.5Q1469.0 -726.0 1464.0 -721.0L1446.0 -705.0Q1444.0 -675.0 1431.0 -657.0Q1427.0 -651.0 1418.5 -648.0Q1410.0 -645.0 1402.0 -645.0Q1401.0 -645.0 1400.5 -644.5Q1400.0 -644.0 1400.0 -644.0Q1388.0 -648.0 1385.0 -661.0V-667.0Q1385.0 -683.0 1388.0 -696.0Q1388.0 -697.0 1388.5 -698.5Q1389.0 -700.0 1389.0 -701.0Q1390.0 -703.0 1389.5 -703.5Q1389.0 -704.0 1389.0 -705.0Q1389.0 -714.0 1381.0 -716.0Q1369.0 -717.0 1363.5 -708.0Q1358.0 -699.0 1355.0 -691.0L1356.0 -693.0Q1355.0 -691.0 1354.5 -689.5Q1354.0 -688.0 1354.0 -686.0Q1354.0 -685.0 1353.5 -685.0Q1353.0 -685.0 1353.0 -684.0Q1349.0 -671.0 1345.0 -656.5Q1341.0 -642.0 1341.0 -625.0Q1341.0 -624.0 1341.0 -623.0Q1341.0 -622.0 1341.0 -620.0Q1341.0 -566.0 1395.0 -563.0H1397.0Q1414.0 -565.0 1430.0 -576.0Q1446.0 -587.0 1454.0 -600.0Z\"/><path d=\"M1373.0 -266.0V-267.0Q1391.0 -245.0 1435.0 -245.0Q1451.0 -245.0 1464.0 -248.0Q1466.0 -244.0 1467.0 -241.0Q1467.0 -240.0 1467.0 -238.5Q1467.0 -237.0 1467.0 -235.0Q1467.0 -234.0 1467.5 -233.5Q1468.0 -233.0 1468.0 -233.0V-232.0Q1441.0 -202.0 1400.0 -185.0Q1317.0 -151.0 1231.0 -118.0Q1145.0 -85.0 1069.0 -43.0Q1060.0 -37.0 1060.0 -25.0Q1060.0 -10.0 1076.0 -8.0Q1105.0 -6.0 1135.0 -3.0Q1165.0 0.0 1195.0 0.0Q1199.0 0.0 1200.0 0.0Q1201.0 0.0 1205.0 0.0Q1230.0 0.0 1252.0 -2.0Q1274.0 -4.0 1296.0 -8.0Q1346.0 -18.0 1388.0 -46.5Q1430.0 -75.0 1463.5 -113.5Q1497.0 -152.0 1519.0 -193.0Q1534.0 -222.0 1545.0 -257.5Q1556.0 -293.0 1557.0 -333.0V-339.0Q1557.0 -408.0 1509.0 -457.0Q1502.0 -464.0 1490.5 -471.0Q1479.0 -478.0 1465.0 -478.0Q1452.0 -478.0 1439.0 -465.0Q1421.0 -445.0 1409.0 -420.5Q1397.0 -396.0 1385.0 -370.0Q1378.0 -356.0 1368.5 -337.5Q1359.0 -319.0 1359.0 -301.0Q1359.0 -289.0 1363.0 -281.0Q1367.0 -273.0 1373.0 -266.0Z\"/><path fill-rule=\"evenodd\" d=\"M1508.0 -397.0 1487.0 -273.0Q1486.0 -268.0 1489.5 -263.5Q1493.0 -259.0 1498.0 -259.0Q1504.0 -259.0 1506.0 -260.0Q1574.0 -266.0 1637.0 -279.5Q1700.0 -293.0 1761.0 -311.0Q1832.0 -332.0 1885.0 -366.0Q1931.0 -396.0 1963.0 -437.0Q1995.0 -478.0 2021.0 -527.0V-526.0Q2031.0 -543.0 2031.0 -564.0Q2031.0 -592.0 2011.0 -616.0Q1989.0 -643.0 1952.0 -643.0Q1922.0 -643.0 1896.0 -631.5Q1870.0 -620.0 1856.0 -608.0Q1810.0 -564.0 1767.0 -519.5Q1724.0 -475.0 1682.0 -426.0Q1645.0 -419.0 1606.0 -415.0Q1567.0 -411.0 1518.0 -407.0Q1510.0 -405.0 1508.0 -397.0Z M1758.0,-418.5 Q1806.0,-471.5 1854.0,-506.5 C1884.0,-528.5 1928.0,-526.5 1924.0,-492.5 C1920.0,-464.5 1876.0,-440.5 1758.0,-418.5 Z\"/></g><path d=\"M1677.0 -761.0 1698.0 -447.0Q1699.0 -438.0 1707.0 -436.5Q1715.0 -435.0 1720.0 -442.0L1792.0 -559.0L1772.0 -872.0Q1771.0 -881.0 1763.0 -883.5Q1755.0 -886.0 1750.0 -878.0L1677.0 -761.0Z\" fill=\"#E9A93A\"/><path d=\"M1761.0,-981.1 L1869.7,-851.8 L1652.3,-851.8 Z\" fill=\"#E9A93A\" stroke=\"#E9A93A\" stroke-width=\"18\" stroke-linejoin=\"round\"/></svg>", "I": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1024 1024\"><rect width=\"1024\" height=\"1024\" rx=\"230.4\" fill=\"#152347\"/><g transform=\"translate(233.8,194.6) scale(0.88390) translate(4.5,718.3)\"><g fill=\"#FFFFFF\"><path fill-rule=\"evenodd\" d=\"M13.0 -122.0Q9.0 -122.0 6.5 -121.0Q4.0 -120.0 2.0 -118.0Q-4.0 -114.0 -4.5 -103.0Q-5.0 -92.0 2.0 -88.0Q37.0 -57.0 81.0 -34.5Q125.0 -12.0 179.0 -1.0Q183.0 0.0 187.0 0.0Q191.0 0.0 195.0 0.0Q234.0 0.0 282.0 -13.0Q329.0 -26.0 371.5 -41.5Q414.0 -57.0 451.0 -78.0Q490.0 -100.0 523.0 -130.5Q556.0 -161.0 584.0 -197.0Q598.0 -216.0 611.5 -240.5Q625.0 -265.0 625.0 -292.0Q625.0 -313.0 614.0 -330.0Q592.0 -358.0 550.0 -361.0Q510.0 -364.0 459.0 -325.0Q413.0 -282.0 369.0 -235.5Q325.0 -189.0 284.0 -141.0Q232.0 -133.0 175.5 -127.0Q119.0 -121.0 60.0 -121.0Q48.0 -121.0 36.5 -121.0Q25.0 -121.0 13.0 -122.0Z M360.0,-135.0 Q408.0,-188.0 456.0,-223.0 C486.0,-245.0 530.0,-243.0 526.0,-209.0 C522.0,-181.0 478.0,-157.0 360.0,-135.0 Z\"/></g><path d=\"M278.0 -478.0 299.0 -164.0Q300.0 -155.0 308.5 -153.5Q317.0 -152.0 321.0 -159.0L394.0 -275.0L374.0 -589.0Q373.0 -598.0 365.0 -600.0Q357.0 -602.0 352.0 -594.0L278.0 -478.0Z\" fill=\"#E9A93A\"/><path d=\"M363.0,-698.3 L472.6,-567.8 L253.4,-567.8 Z\" fill=\"#E9A93A\" stroke=\"#E9A93A\" stroke-width=\"18\" stroke-linejoin=\"round\"/></g></svg>"};
+const APP=true;
+{
+const P={
+trading:'M3 17l6-6 4 4 8-8M14 7h7v7',
+marketing:'M3 11v2a1 1 0 0 0 1 1h3l5 4V6L7 10H4a1 1 0 0 0-1 1zM16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12',
+sales:'M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8zM7.5 7.5h.01',
+ai:'M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z',
+ads:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0zM16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0zM12 12h.01',
+ecom:'M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6M10.5 20.5a1 1 0 1 1-2 0 1 1 0 0 1 2 0zM18.5 20.5a1 1 0 1 1-2 0 1 1 0 0 1 2 0z',
+content:'M15 10l5-3v10l-5-3M5 6h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z',
+video:'M4 9h16v10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1zM4 9l-.6-3.4a1 1 0 0 1 .8-1.2l13.8-2.4a1 1 0 0 1 1.2.8L19.6 6 4 9M8.5 4.8L10 8.2M14 3.8l1.5 3.4',
+design:'M12 19l7-7 3 3-7 7zM18 13l-1.5-7.5L2 2l3.5 14.5L13 18zM2 2l7.6 7.6M13 11a2 2 0 1 1-4 0 2 2 0 0 1 4 0z',
+smm:'M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM12 15s-3-1.8-3-3.8a1.6 1.6 0 0 1 3-.8 1.6 1.6 0 0 1 3 .8c0 2-3 3.8-3 3.8z',
+nocode:'M4 4h16a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zM3 9h18M10 13l-2 2 2 2M14 13l2 2-2 2',
+automation:'M8 8h8a3 3 0 0 1 3 3v5a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3v-5a3 3 0 0 1 3-3zM12 8V4M10.5 3.5h3M9.5 13h.01M14.5 13h.01M2 12v3M22 12v3',
+freelance:'M4 7h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1zM9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18',
+home:'M3 10l9-7 9 7v10a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z',
+book:'M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5zM4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5',
+trophy:'M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3',
+user:'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0',
+bell:'M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0',
+search:'M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM21 21l-4.3-4.3',
+back:'M9 18l6-6-6-6',
+fwd:'M15 18l-6-6 6-6',
+play:'M7 4l13 8-13 8z',
+lock:'M6 11h12v10H6zM8 11V7a4 4 0 0 1 8 0v4',
+check:'M20 6L9 17l-5-5',
+clock:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2',
+layers:'M12 3l9 5-9 5-9-5zM3 13l9 5 9-5',
+award:'M12 15a6 6 0 1 0 0-12 6 6 0 0 0 0 12zM8.5 14L7 22l5-3 5 3-1.5-8',
+share:'M18 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 22a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM8.6 13.5l6.8 4M15.4 6.5l-6.8 4',
+download:'M12 3v12M7 10l5 5 5-5M5 21h14',
+chat:'M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.5A9 9 0 1 1 21 12z',
+card:'M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM3 10h18M7 15h3',
+wallet:'M4 7h15a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h12v3M16 14h.01',
+moon:'M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z',
+globe:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18z',
+logout:'M15 21h4a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2h-4M8 17l-5-5 5-5M3 12h12',
+gift:'M3 8h18v4H3zM5 12v9h14v-9M12 8v13M12 8S10 3 7.5 3a2.5 2.5 0 0 0 0 5M12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5',
+flame:'M12 22c4 0 7-3 7-7 0-5-5-7-5-12-3 2-5 5-5 8-1-1-2-2-2-4-2 2-2 5-2 8 0 4 3 7 7 7z',
+doc:'M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8zM14 3v5h5M9 13h6M9 17h6',
+note:'M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z',
+shield:'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z',
+star:'M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z',
+refresh:'M3 12a9 9 0 0 1 15.5-6.3L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.3L3 16M3 21v-5h5',
+receipt:'M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2zM9 8h6M9 12h6',
+infinity:'M8 8c-3 0-5 2-5 4s2 4 5 4c4 0 4-8 8-8 3 0 5 2 5 4s-2 4-5 4c-4 0-4-8-8-8z',
+target:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0zM17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0zM13 12a1 1 0 1 1-2 0 1 1 0 0 1 2 0z',
+tagp:'M9 14l6-6M9.5 8.5h.01M14.5 13.5h.01M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z',
+img:'M4 4h16v16H4zM4 16l5-5 4 4 3-3 4 4M15 9h.01'
+};
+const ic=(n,s)=>`<svg class="i" viewBox="0 0 24 24"${s?` style="width:${s}px;height:${s}px"`:''}><path d="${P[n]}"/></svg>`;
+
+const F={
+trading:{t:'التداول',tf:'التداول',p:200,l:24,h:9,c:'#16A34A',lv:'مبتدئ إلى متوسط',d:'أساسيات الأسواق والتحليل وإدارة المخاطر، بطريقة واضحة ومسؤولة.',u:['أساسيات الأسواق','التحليل الفني والأساسي','إدارة رأس المال والمخاطر','نفسية المتداول وخطة التداول']},
+marketing:{t:'التسويق الرقمي',tf:'التسويق الرقمي',p:100,l:20,h:7,c:'#F97316',lv:'مبتدئ',d:'كيف توصل أي منتج أو خدمة إلى الناس المناسبين وتقنعهم بالشراء.',u:['فهم العميل والسوق','صياغة العرض والعلامة','التسويق عبر السوشيال ميديا','قياس النتائج وتحسينها']},
+sales:{t:'المبيعات',tf:'المبيعات',p:50,l:15,h:5,c:'#E11D48',lv:'مبتدئ',d:'كيف تبيع بثقة، وترد على الاعتراضات، وتُغلق الصفقة.',u:['نفسية الشراء','الرد على الاعتراضات','إغلاق الصفقة','البيع عبر واتساب والرسائل']},
+ai:{t:'الذكاء الاصطناعي',tf:'الذكاء الاصطناعي في العمل',p:99,l:22,h:8,c:'#7C3AED',lv:'مبتدئ',d:'اجعل الذكاء الاصطناعي يعمل معك: يوفر وقتك ويضاعف إنتاجك.',u:['كتابة الأوامر الصحيحة','الذكاء الاصطناعي في الكتابة','الصور والفيديو بالذكاء الاصطناعي','أتمتة المهام اليومية']},
+ads:{t:'الإعلانات الممولة',tf:'الإعلانات الممولة',p:100,l:18,h:7,c:'#2563EB',lv:'مبتدئ',d:'إدارة إعلانات ميتا وتيك توك للمتاجر والشركات بأقل تكلفة.',u:['إعلانات ميتا','إعلانات تيك توك','استهداف الجمهور المناسب','قراءة الأرقام وخفض التكلفة']},
+ecom:{t:'التجارة الإلكترونية',tf:'التجارة الإلكترونية',p:100,l:20,h:7,c:'#DB2777',lv:'مبتدئ',d:'افتح متجرك الإلكتروني: من اختيار المنتج حتى التوصيل.',u:['اختيار المنتج الرابح','الاستيراد والتوريد','بناء المتجر','الشحن والدفع عند الاستلام']},
+content:{t:'صناعة المحتوى',tf:'صناعة المحتوى والعلامة الشخصية',p:75,l:16,h:6,c:'#0891B2',lv:'مبتدئ',d:'ابنِ جمهوراً وحوّله إلى مصدر دخل.',u:['اختيار المجال المناسب','كتابة النص','التصوير بالهاتف','تحويل المتابعين إلى دخل']},
+video:{t:'المونتاج',tf:'المونتاج بالذكاء الاصطناعي',p:75,l:16,h:6,c:'#C026D3',lv:'مبتدئ',d:'مهارة عليها طلب كبير، وتبدأ بها من هاتفك.',u:['أساسيات المونتاج','CapCut وأدوات الذكاء الاصطناعي','مونتاج الريلز والإعلانات','بيع الخدمة للعملاء']},
+design:{t:'التصميم',tf:'التصميم بالذكاء الاصطناعي',p:75,l:16,h:6,c:'#65A30D',lv:'مبتدئ',d:'صمّم منشورات وهويات احترافية حتى لو بدأت من الصفر.',u:['أساسيات التصميم','Canva وأدوات الذكاء الاصطناعي','المنشورات والهويات','بناء معرض أعمال']},
+smm:{t:'إدارة السوشيال',tf:'إدارة السوشيال ميديا',p:75,l:14,h:5,c:'#4F46E5',lv:'مبتدئ',d:'كل متجر يحتاج من يدير حساباته، ويمكن أن تكون أنت.',u:['خطة المحتوى الشهرية','إدارة الحسابات باحتراف','التعامل مع العملاء','تسعير الخدمة']},
+nocode:{t:'بناء المواقع',tf:'بناء المواقع بالذكاء الاصطناعي',p:99,l:18,h:7,c:'#0D9488',lv:'مبتدئ',d:'ابنِ مواقع وتطبيقات بدون كتابة كود.',u:['بناء موقع في دقائق','صفحات الهبوط','تطبيقات بسيطة بدون برمجة','بيع الخدمة للشركات']},
+automation:{t:'الأتمتة',tf:'الأتمتة وروبوتات المحادثة',p:99,l:18,h:7,c:'#475569',lv:'مبتدئ',d:'خدمة مطلوبة وسعرها مرتفع: اجعل أعمال الشركات تسير تلقائياً.',u:['روبوت محادثة لواتساب وإنستغرام','أدوات n8n وMake','أتمتة أعمال الشركات','تسعير المشاريع']},
+freelance:{t:'العمل الحر',tf:'العمل الحر',p:50,l:12,h:4,c:'#B45309',lv:'مبتدئ',d:'كيف تجد العملاء، وتسعّر عملك، وتستلم أموالك في العراق.',u:['بناء ملف احترافي','منصات العمل الحر','الوصول إلى العملاء','استلام الأموال في العراق']}
+};
+const KEYS=Object.keys(F);
+const SUM=KEYS.reduce((a,k)=>a+F[k].p,0), BUNDLE=499;
+const COMP={trading:'ai',marketing:'ads',sales:'marketing',ai:'automation',ads:'marketing',ecom:'ads',content:'video',video:'sales',design:'freelance',smm:'sales',nocode:'sales',automation:'sales',freelance:'sales'};
+const TAGS={pop:['trading','marketing','ai','ads','ecom'],free:['sales','design','video','smm','freelance','ai','content'],mob:['video','smm','content','sales','ecom']};
+
+const Q=[
+{q:'كم ساعة يمكنك أن تخصص يومياً؟',o:[['أقل من ساعتين',{sales:2,freelance:1,design:1,ai:2}],['من ساعتين إلى أربع',{marketing:2,video:2,smm:2,ads:1,design:1}],['أكثر من أربع ساعات',{ecom:2,trading:1,content:2,automation:1,nocode:1}]]},
+{q:'هل لديك مبلغ تبدأ به؟',o:[['لا، أريد البدء بدون رأس مال',{sales:3,design:2,video:2,smm:2,freelance:2,ai:2}],['مبلغ بسيط (100 إلى 500$)',{ads:2,content:1,nocode:2,automation:2,marketing:2}],['أكثر من 500$',{ecom:3,trading:3,ads:1}]]},
+{q:'ما الذي يصفك أكثر؟',o:[['أحب التحدث مع الناس',{sales:3,smm:2,content:1,marketing:1}],['أحب العمل وحدي بهدوء',{design:2,video:2,nocode:2,automation:2,trading:2}],['بين الاثنين',{marketing:2,ads:2,ecom:2,freelance:2}]]},
+{q:'هل تشعر بالراحة أمام الكاميرا؟',o:[['نعم، تماماً',{content:4,sales:1}],['أحياناً',{video:2,smm:2,marketing:1}],['لا، أفضّل البقاء خلفها',{design:2,trading:2,automation:2,nocode:2,ads:1}]]},
+{q:'ما الذي يجذبك أكثر؟',o:[['الأرقام والتحليل',{trading:3,ads:3,marketing:1}],['الإبداع والتصميم',{design:3,video:3,content:1}],['الإقناع والتفاوض',{sales:3,ecom:2,freelance:1}],['التقنية والأدوات الجديدة',{ai:3,nocode:3,automation:3}]]},
+{q:'كيف تتعامل مع المخاطرة؟',o:[['أتقبلها إذا كان الربح يستحق',{trading:3,ecom:2,ads:1}],['مخاطرة محسوبة فقط',{marketing:2,content:2,ads:1,nocode:1}],['أفضّل دخلاً ثابتاً ومضموناً',{freelance:2,design:2,video:2,smm:2,sales:1,ai:1}]]},
+{q:'ما الأجهزة التي لديك؟',o:[['هاتف فقط',{video:2,smm:2,content:2,sales:2,ecom:1}],['لابتوب أو حاسوب',{design:2,nocode:2,automation:2,ads:1,trading:1,ai:1}]]},
+{q:'ما هدفك الأساسي؟',o:[['دخل سريع بأقرب وقت',{sales:2,smm:2,freelance:3,ecom:1}],['بناء مشروعي الخاص',{ecom:2,marketing:2,automation:1,nocode:1}],['تطوير عملي الحالي',{ai:3,marketing:2,sales:1,ads:1}],['استثمار أموالي وتنميتها',{trading:4}]]},
+{q:'كم تستخدم أدوات الذكاء الاصطناعي مثل ChatGPT؟',o:[['لم أستخدمها أبداً',{ai:2,sales:1}],['أستخدمها قليلاً',{ai:1,content:1,design:1}],['أستخدمها كثيراً',{automation:2,nocode:2}]]},
+{q:'لو عندك ساعة فراغ، ماذا تفعل؟',o:[['أتابع الأسواق والتحليلات',{trading:2}],['أصمم أو أعدّل فيديو',{design:1,video:2}],['أتصفح تيك توك وإنستغرام',{content:2,smm:2,marketing:1}],['أجرّب تطبيقات وأدوات جديدة',{ai:1,nocode:2,automation:1}],['أبيع وأشتري أشياء',{ecom:2,sales:2}]]}
+];
+
+/* course structure */
+const COURSE={};
+function course(k){
+ if(COURSE[k])return COURSE[k];
+ const f=F[k],n=f.u.length,base=Math.floor(f.l/n),extra=f.l%n;let id=0;
+ const units=f.u.map((t,ui)=>{const c=base+(ui<extra?1:0);const ls=[];
+  for(let j=0;j<c;j++){const tt=j===0?`مقدمة: ${t}`:j===c-1?`تطبيق عملي: ${t}`:`${t} · الجزء ${j}`;
+   ls.push({id:id,t:tt,m:6+((id*7+ui*3)%9)});id++}
+  return{t,ls}});
+ return COURSE[k]={units,all:units.flatMap(u=>u.ls)};
+}
+
+/* state */
+const S={theme:'light',stack:[{s:'splash'}],tab:'home',name:'',phone:'',owned:{},quiz:{i:0,ans:[]},result:null,cart:null,pay:'zain',pstep:0,filter:'all',q:'',cur:null,ptab:'ls',mtab:'on',quizDone:false,notes:{},lead:{n:'',w:'',e:{}},login:{ph:'',step:0,code:''},open:0};
+const cur=()=>S.stack[S.stack.length-1];
+const isOwned=k=>!!S.owned[k];
+const prog=k=>{const o=S.owned[k];if(!o)return 0;return Math.round(o.done.length/course(k).all.length*100)};
+const totalDone=()=>Object.values(S.owned).reduce((a,o)=>a+o.done.length,0);
+const certs=()=>Object.keys(S.owned).filter(k=>prog(k)===100);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=s=>document.querySelector(s);
+const usd=n=>`$${Math.round(n).toLocaleString('en')}`;
+const LG=h=>`<span class="lg-l" style="height:${h}px">${LOGO.L}</span><span class="lg-d" style="height:${h}px">${LOGO.D}</span>`;
+const icoBox=(k,sz=22,cls='ico')=>`<div class="${cls} tint" style="--c:${F[k].c}">${ic(k,sz)}</div>`;
+
+/* ===== screens ===== */
+const SC={};
+SC.splash=()=>`<div class="splash"><div><div class="lg">${LOGO.D}</div><div class="en">Tawrn<b>i</b></div><div class="tg">طوّر نفسك من بيتك</div></div></div>`;
+SC.welcome=()=>{
+ const pos=[[8,16,'trading'],[68,14,'ai'],[78,44,'marketing'],[4,50,'design'],[64,76,'ecom'],[14,80,'video'],[38,10,'sales']];
+ return `<div class="wel"><div class="orbit">${pos.map(([x,y,k],i)=>`<div class="t" style="left:${x}%;top:${y}%;background:${F[k].c};animation-delay:${-i*.8}s;opacity:.92">${ic(k)}</div>`).join('')}<div class="core">${LOGO.I}</div></div>
+ <div class="txt"><h1>تعلّم مهارة <b>تفتح لك باب الدخل</b>، من بيتك</h1><p>13 مجالاً عملياً، واختبار قصير يحدد لك من أين تبدأ.</p>
+ <button class="btn" onclick="A.go('home',1)">ابدأ الآن</button><button class="lnk" onclick="A.go('login')">لديّ حساب؟ <b style="color:#E9A93A">تسجيل الدخول</b></button></div></div>`};
+SC.login=()=>{const L=S.login;
+ return `<div class="topbar"><button class="ibtn" onclick="A.back()">${ic('back')}</button><span></span></div>
+ <div class="pad" style="padding-top:10px">
+ ${L.step===0?`<h1 style="font-size:26px;color:var(--head)">أهلاً بك من جديد</h1><p class="mut" style="margin:8px 0 26px">أدخل رقم هاتفك وسنرسل لك رمز تحقق عبر واتساب.</p>
+ <label class="field"><span>رقم الهاتف</span><div class="inp"><input id="lph" inputmode="numeric" dir="ltr" placeholder="07XX XXX XXXX" value="${esc(L.ph)}" oninput="S.login.ph=this.value"><span class="cc">+964</span></div></label>
+ <button class="btn" onclick="A.loginNext()">إرسال الرمز</button>`
+ :`<h1 style="font-size:26px;color:var(--head)">أدخل الرمز</h1><p class="mut" style="margin:8px 0 22px">أرسلنا رمزاً من 6 أرقام إلى <b dir="ltr" style="color:var(--head)">${esc(L.ph)}</b></p>
+ <label style="display:block;position:relative" onclick="document.getElementById('otp').focus()"><input id="otp" class="hidden-inp" inputmode="numeric" maxlength="6" value="${esc(L.code)}" oninput="A.otp(this.value)"><div class="otp">${[0,1,2,3,4,5].map(i=>`<i class="${i===L.code.length?'on':''}">${esc(L.code[i]||'')}</i>`).join('')}</div></label>
+ <p class="note">للتجربة: اكتب أي 6 أرقام</p><button class="btn" style="margin-top:14px" onclick="A.verify()" ${L.code.length<6?'disabled':''}>تحقق</button>
+ <p class="note" style="margin-top:16px">لم يصلك الرمز؟ <b style="color:var(--head)">إعادة الإرسال</b></p>`}
+ </div>`};
+
+function fcard(k){const f=F[k];
+ return `<button class="card fc" onclick="A.go('field',0,{k:'${k}'})">${isOwned(k)?'<span class="own">مشترك</span>':''}<div class="ico tint" style="--c:${f.c}">${ic(k)}</div><h4>${f.t}</h4><div class="ft"><span class="meta">${f.l} درساً</span><span class="price" style="font-size:15px">${usd(f.p)}</span></div></button>`}
+function gridHTML(){
+ const q=S.q.trim();let ks=S.filter==='all'?KEYS:TAGS[S.filter];
+ if(q)ks=ks.filter(k=>F[k].tf.includes(q)||F[k].d.includes(q));
+ return ks.length?ks.map(fcard).join(''):`<div class="empty" style="grid-column:1/-1">لا توجد نتائج لـ "${esc(q)}"</div>`}
+SC.home=()=>{
+ const ok=Object.keys(S.owned);const k0=ok[0];
+ return `<div class="hhead">${LG(40)}<button class="ibtn dot-b" onclick="A.toast('لا توجد إشعارات جديدة')">${ic('bell',20)}</button></div>
+ <div class="hello"><p class="mut" style="font-size:14px">مرحباً ${S.name?esc(S.name.split(' ')[0]):'بك'}</p><h2>ماذا ستتعلم اليوم؟</h2></div>
+ <label class="search">${ic('search',20)}<input id="srch" placeholder="ابحث عن مجال…" value="${esc(S.q)}" oninput="A.search(this.value)"></label>
+ ${k0?`<div class="card cont" onclick="A.play('${k0}')" style="cursor:pointer">${icoBox(k0,24)}<div style="flex:1"><p class="mut" style="font-size:12px">تابع التعلم</p><h4 style="font-size:15px;color:var(--head)">${F[k0].tf}</h4><div class="bar" style="margin-top:8px"><i style="width:${prog(k0)}%"></i></div></div><div class="ibtn" style="background:var(--gold);border:0;color:#152347">${ic('play',18).replace('class="i"','class="i" style="fill:#152347;stroke:none;width:18px;height:18px"')}</div></div>`:''}
+ <div class="hero"><svg class="cmp" viewBox="0 0 170 170"><circle cx="85" cy="85" r="70" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="22"/><circle cx="85" cy="85" r="44" fill="none" stroke="rgba(233,169,58,.25)" stroke-width="2" stroke-dasharray="3 7"/><path d="M85 30 L98 85 L85 140 L72 85Z" fill="rgba(255,255,255,.12)"/><path d="M85 30 L98 85 L72 85Z" fill="#E9A93A"/><circle cx="85" cy="85" r="6" fill="#fff"/></svg>
+ <h3>لا تعرف من أين تبدأ؟</h3><p>أجب عن 10 أسئلة في دقيقتين، ونرشح لك المجال الأنسب.</p><button class="btn" onclick="A.go('qintro')">${ic('ai',18)} ${S.quizDone?'نتيجتي':'اختر مجالي'}</button></div>
+ <div class="h-sec pad" style="padding:0 20px"><h3>كل المجالات</h3><span class="mut" style="font-size:13px">13 مجالاً</span></div>
+ <div class="chips">${[['all','الكل'],['pop','الأكثر طلباً'],['free','بدون رأس مال'],['mob','بالهاتف فقط']].map(([v,t])=>`<button class="${S.filter===v?'on':''}" onclick="A.filter('${v}')">${t}</button>`).join('')}</div>
+ <div class="grid" id="grid">${gridHTML()}</div>
+ <div class="bundle"><div class="stack">${'<i></i>'.repeat(9)}</div><span class="save" style="background:#152347">وفّر ${Math.round((1-BUNDLE/SUM)*100)}%</span><h3 style="margin-top:10px">كل المجالات في باقة واحدة</h3><p>13 كورساً، وكل التحديثات القادمة، وشهادة لكل مجال.</p><div class="row" style="justify-content:space-between"><button class="btn nv sm" style="background:#152347;color:#fff" onclick="A.buyBundle()">اشترك بالباقة</button><div class="pr"><s>${usd(SUM)}</s><b>${usd(BUNDLE)}</b></div></div></div>
+ <div class="gap-nav"></div>`};
+
+SC.field=({k})=>{const f=F[k],c=course(k),own=isOwned(k);
+ return `<div class="dtop" style="--c:${f.c}"><div class="nv"><button class="ibtn" onclick="A.back()">${ic('back')}</button><button class="ibtn" onclick="A.toast('تم نسخ رابط المجال')">${ic('share',19)}</button></div>
+ <div class="big">${ic(k)}</div><h1>${f.tf}</h1><p>${f.d}</p>
+ <div class="stats"><div><b>${f.l}</b><span>درساً</span></div><div><b>${f.h} ساعات</b><span>محتوى</span></div><div><b style="font-size:13.5px;line-height:1.75">${f.lv}</b><span>المستوى</span></div></div></div>
+ <div class="pad"><div class="h-sec"><h3>ماذا ستتعلم</h3><span class="mut" style="font-size:13px">${c.units.length} وحدات</span></div>
+ ${c.units.map((u,i)=>`<div class="card unit ${S.open===i?'open':''}"><button onclick="A.unit(${i})"><span class="n tint" style="--c:${f.c}">${i+1}</span><div><h4>${u.t}</h4><span class="mut" style="font-size:12px">${u.ls.length} دروس · ${u.ls.reduce((a,l)=>a+l.m,0)} دقيقة</span></div><span class="ch">${ic('fwd',18)}</span></button>
+ <ul>${u.ls.map(l=>`<li>${l.id===0||own?ic('play'):ic('lock')}<span>${l.t}</span>${l.id===0&&!own?'<span class="free">مجاني</span>':''}<span class="m">${l.m} د</span></li>`).join('')}</ul></div>`).join('')}
+ <div class="h-sec"><h3>ماذا تحصل</h3></div>
+ <div class="inc">${[['award','شهادة إتمام','باسمك، قابلة للتحقق'],['infinity','وصول دائم','شاهد متى ما تريد'],['doc','ملفات وتمارين','لكل وحدة'],['chat','دعم عبر واتساب','للأسئلة والاستفسارات']].map(([i,t,s])=>`<div class="card">${ic(i)}<b>${t}</b><span class="mut">${s}</span></div>`).join('')}</div>
+ <div class="h-sec"><h3>المدرّب</h3></div>
+ <div class="card tutor"><div class="ph-ph">${ic('user')}</div><div><h4 style="color:var(--head);font-size:15px">اسم المدرّب</h4><p class="mut" style="font-size:13px">صورة حقيقية ونبذة قصيرة عن خبرته</p></div></div>
+ <div style="height:120px"></div></div>
+ <div class="buy">${own?`<button class="btn" onclick="A.play('${k}')">${ic('play',18).replace('class="i"','class="i" style="fill:#152347;stroke:none;width:18px;height:18px"')} ${prog(k)?'تابع التعلم':'ابدأ التعلم'}</button>`
+ :`<div class="pp"><small>السعر</small><span class="price" style="font-size:22px">${usd(f.p)}</span></div><button class="btn" onclick="A.buy(['${k}'])">اشترك الآن</button>`}</div>`};
+
+SC.qintro=()=>{
+ if(S.quizDone&&S.result)return SC.result();
+ return `<div class="topbar"><button class="ibtn" onclick="A.back()">${ic('back')}</button><span></span></div>
+ <div class="qintro"><svg class="art" viewBox="0 0 200 200"><circle cx="100" cy="100" r="92" fill="color-mix(in srgb,#E9A93A 10%,transparent)"/><circle cx="100" cy="100" r="70" fill="var(--card)" stroke="var(--line)" stroke-width="2"/>${[0,45,90,135,180,225,270,315].map(a=>`<line x1="100" y1="38" x2="100" y2="${a%90?44:48}" stroke="var(--mut)" stroke-width="2" transform="rotate(${a} 100 100)"/>`).join('')}<path d="M100 46 L113 100 L100 154 L87 100Z" fill="var(--soft)"/><path d="M100 46 L113 100 L87 100Z" fill="#E9A93A"/><circle cx="100" cy="100" r="8" fill="var(--head)"/>${['trading','ai','design','sales'].map((k,i)=>{const a=i*Math.PI/2+.6,x=100+92*Math.cos(a),y=100+92*Math.sin(a);return `<circle cx="${x}" cy="${y}" r="15" fill="${F[k].c}"/>`}).join('')}</svg>
+ <h1>اكتشف مجالك في دقيقتين</h1><p>لا توجد إجابات صحيحة أو خاطئة، أجب بما يشبهك.</p>
+ <div class="pts">${[['layers','10 أسئلة قصيرة'],['target','نتيجة مخصصة لوقتك وأهدافك'],['gift','عرض خاص على المجال المكمّل']].map(([i,t])=>`<div class="card">${ic(i)}${t}</div>`).join('')}</div>
+ <button class="btn" onclick="A.startQuiz()">لنبدأ</button></div>`};
+SC.quiz=()=>{const i=S.quiz.i,q=Q[i],sel=S.quiz.ans[i];
+ return `<div class="qhead"><div class="row"><button class="ibtn" onclick="A.qBack()">${ic('back')}</button><span class="cnt">${i+1} من ${Q.length}</span><button class="ibtn" onclick="A.back()">${ic('logout',18).replace(P.logout,'M18 6L6 18M6 6l12 12')}</button></div><div class="bar"><i style="width:${(i)/Q.length*100}%"></i></div></div>
+ <div class="qbody"><span class="tag">السؤال ${i+1}</span><h2>${q.q}</h2>${q.o.map((o,j)=>`<button class="card opt ${sel===j?'sel':''}" onclick="A.pick(${j})"><span class="k">${'أبجدهـ'[j]}</span>${o[0]}</button>`).join('')}</div>`};
+SC.lead=()=>{const L=S.lead;
+ return `<div class="topbar"><button class="ibtn" onclick="A.qBack()">${ic('back')}</button><span></span></div>
+ <div class="lead"><div class="gift">${ic('gift')}</div><h1>نتيجتك جاهزة!</h1><p>أخبرنا باسمك ورقم واتساب، لنرسل لك النتيجة وخطة البداية.</p>
+ <label class="field"><span>الاسم</span><div class="inp ${L.e.n?'err':''}"><input id="ln" placeholder="اسمك الكريم" value="${esc(L.n)}" oninput="S.lead.n=this.value"></div>${L.e.n?`<span class="errt">${L.e.n}</span>`:''}</label>
+ <label class="field"><span>رقم واتساب</span><div class="inp ${L.e.w?'err':''}"><input id="lw" inputmode="numeric" dir="ltr" placeholder="07XX XXX XXXX" value="${esc(L.w)}" oninput="S.lead.w=this.value"><span class="cc">+964</span></div>${L.e.w?`<span class="errt">${L.e.w}</span>`:''}</label>
+ <div class="lock">${ic('shield')}بياناتك محفوظة، ولن نرسل لك رسائل مزعجة.</div>
+ <button class="btn" onclick="A.submitLead()">اعرض نتيجتي</button></div>`};
+SC.result=()=>{const r=S.result;if(!r)return '';const m=F[r.main],c=F[r.comp],combo=Math.round((m.p+c.p)*.8);
+ const C=2*Math.PI*36,off=C*(1-r.pct/100);
+ return `<div class="topbar"><button class="ibtn" onclick="A.home()">${ic('back')}</button><button class="ibtn" onclick="A.toast('تم نسخ رابط النتيجة')">${ic('share',19)}</button></div>
+ <div class="rhead"><span class="chip">${ic('star',14)} نتيجة الاختبار</span><h1>${esc(S.name.split(' ')[0]||'')}، هذا مجالك</h1><p class="mut" style="font-size:14px">بناءً على وقتك وأسلوبك وأهدافك</p></div>
+ <div class="main-r" style="--c:${m.c}"><svg class="ring" viewBox="0 0 86 86"><circle cx="43" cy="43" r="36" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="7"/><circle cx="43" cy="43" r="36" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${off}" transform="rotate(-90 43 43)"/></svg><div class="ring"><b>${r.pct}%</b></div>
+ <span class="lbl">المجال الأنسب لك</span><h2>${m.tf}</h2><p>${m.d}</p><div class="why">${r.why.map(w=>`<span>${w}</span>`).join('')}</div>
+ <button class="btn" onclick="A.go('field',0,{k:'${r.main}'})">تفاصيل المجال · ${usd(m.p)}</button></div>
+ <div class="card combo"><div class="row" style="justify-content:space-between"><h3 style="font-size:16px;color:var(--head)">يكمّله بقوة</h3><span class="save">خصم 20%</span></div>
+ <div class="pair">${icoBox(r.main,22)}<span class="plus">+</span>${icoBox(r.comp,22)}<div style="margin-inline-start:8px"><b style="font:600 14px 'Readex Pro';color:var(--head)">${c.tf}</b><p class="mut" style="font-size:12px">يضاعف نتائجك في ${m.t}</p></div></div>
+ <div class="row" style="justify-content:space-between"><div style="direction:ltr"><s class="mut" style="font-size:13px">${usd(m.p+c.p)}</s> <span class="price" style="font-size:21px">${usd(combo)}</span></div><button class="btn sm" onclick="A.buy(['${r.main}','${r.comp}'],true)">خذ الاثنين</button></div></div>
+ <div class="h-sec pad" style="padding:0 20px"><h3>بدائل تناسبك</h3></div>
+ <div class="alts">${r.alts.map(k=>`<button class="card" onclick="A.go('field',0,{k:'${k}'})">${icoBox(k,19)}<div><b>${F[k].t}</b><small>${usd(F[k].p)}</small></div></button>`).join('')}</div>
+ <div class="pad" style="margin-top:16px"><button class="btn sec" onclick="A.startQuiz()">${ic('refresh',18)} أعد الاختبار</button></div><div style="height:40px"></div>`};
+
+SC.checkout=()=>{const C=S.cart,sub=C.items.reduce((a,k)=>a+F[k].p,0);const tot=C.bundle?BUNDLE:C.combo?Math.round(sub*.8):sub;
+ const M=[['zain','زين كاش','الدفع من محفظتك مباشرة','#1D1D1B','ZC'],['qi','كي كارد','بطاقة كي أو بطاقة الراتب','#F7A81B','Qi'],['visa','ماستر كارد أو فيزا','أي بطاقة دولية','#2563EB','VISA']];
+ return `<div class="topbar"><button class="ibtn" onclick="A.back()">${ic('back')}</button><h2>إتمام الشراء</h2><span style="width:42px"></span></div>
+ <div class="pad">${C.bundle?`<div class="card item"><div class="ico" style="background:var(--gold);color:#152347">${ic('layers')}</div><div style="flex:1"><h4>باقة كل المجالات</h4><span class="mut" style="font-size:12px">13 كورساً</span></div><span class="price" style="font-size:15px">${usd(BUNDLE)}</span></div>`
+ :C.items.map(k=>`<div class="card item" style="margin-bottom:10px">${icoBox(k)}<div style="flex:1"><h4>${F[k].tf}</h4><span class="mut" style="font-size:12px">${F[k].l} درساً · شهادة</span></div><span class="price" style="font-size:15px">${usd(F[k].p)}</span></div>`).join('')}
+ <label class="inp" style="height:50px;margin:12px 0">${ic('tagp',19)}<input placeholder="كود الخصم (اختياري)"><button style="font:600 13px 'Readex Pro';color:var(--gold)" onclick="A.toast('الكود غير صالح')">تطبيق</button></label>
+ <div class="card sum"><div><span class="mut">المجموع</span><span dir="ltr">${usd(C.bundle?SUM:sub)}</span></div>${C.bundle||C.combo?`<div style="color:#16A34A"><span>${C.bundle?'خصم الباقة':'خصم المجال المكمّل'}</span><span dir="ltr">-${usd((C.bundle?SUM:sub)-tot)}</span></div>`:''}<div class="tot"><span>الإجمالي</span><span dir="ltr">${usd(tot)}</span></div></div>
+ <div class="h-sec"><h3>طريقة الدفع</h3></div>
+ ${M.map(([v,t,s,bg,lg])=>`<button class="card pm ${S.pay===v?'on':''}" onclick="A.setPay('${v}')"><span class="lg" style="background:${bg}">${lg}</span><div><h4>${t}</h4><small>${s}</small></div><span class="rd"></span></button>`).join('')}
+ <p class="note">${ic('shield').replace('class="i"','class="i" style="width:14px;height:14px;vertical-align:-2px"')} يُحسب المبلغ بالدينار العراقي عند الدفع</p>
+ <div style="height:110px"></div></div>
+ <div class="buy"><button class="btn" onclick="A.go('pay')">ادفع ${usd(tot)}</button></div>`};
+SC.pay=()=>{const z=S.pay==='zain';const C=S.cart,sub=C.items.reduce((a,k)=>a+F[k].p,0);const tot=C.bundle?BUNDLE:C.combo?Math.round(sub*.8):sub;
+ return `<div class="topbar"><button class="ibtn" onclick="A.back()">${ic('back')}</button><h2>${z?'زين كاش':S.pay==='qi'?'كي كارد':'بطاقة بنكية'}</h2><span style="width:42px"></span></div>
+ <div class="pad" style="padding-top:10px">
+ ${z?(S.pstep===0?`<div class="card" style="padding:18px;text-align:center;margin-bottom:20px"><p class="mut" style="font-size:13px">المبلغ المطلوب</p><span class="price" style="font-size:30px">${usd(tot)}</span></div>
+ <label class="field"><span>رقم محفظة زين كاش</span><div class="inp"><input inputmode="numeric" dir="ltr" placeholder="07XX XXX XXXX"><span class="cc">+964</span></div></label>
+ <p class="note" style="text-align:start">سيصلك رمز تأكيد برسالة نصية لإتمام الدفع.</p><button class="btn" style="margin-top:16px" onclick="S.pstep=1;A.render()">متابعة</button>`
+ :`<h1 style="font-size:24px;color:var(--head)">أكّد الدفع</h1><p class="mut" style="margin:8px 0 20px">أدخل الرمز الذي وصلك من زين كاش.</p><div class="otp">${[1,2,3,4,5,6].map(()=>`<i></i>`).join('')}</div><p class="note">نموذج تجريبي، اضغط تأكيد</p><button class="btn" style="margin-top:18px" onclick="A.paid()">تأكيد ودفع ${usd(tot)}</button>`)
+ :`<div class="cardv" style="${S.pay==='qi'?'background:linear-gradient(135deg,#F7A81B,#E9731B)':''}"><div class="row" style="justify-content:space-between;opacity:1"><b style="font:700 18px 'Readex Pro'">${S.pay==='qi'?'Qi':'VISA'}</b>${ic('wallet')}</div><div class="num">•••• •••• •••• ••••</div><div class="row"><span>CARD HOLDER</span><span>MM/YY</span></div></div>
+ <label class="field"><span>رقم البطاقة</span><div class="inp"><input inputmode="numeric" dir="ltr" placeholder="0000 0000 0000 0000" autocomplete="off"></div></label>
+ <div class="two"><label class="field"><span>تاريخ الانتهاء</span><div class="inp"><input dir="ltr" placeholder="MM/YY" autocomplete="off"></div></label><label class="field"><span>CVV</span><div class="inp"><input dir="ltr" placeholder="•••" autocomplete="off"></div></label></div>
+ <p class="note">نموذج تجريبي، لا تكتب بيانات بطاقة حقيقية</p><button class="btn" style="margin-top:8px" onclick="A.paid()">ادفع ${usd(tot)}</button>`}
+ </div>`};
+SC.success=()=>{const C=S.cart;const k=C.bundle?'trading':C.items[0];
+ const cols=['#E9A93A','#16A34A','#7C3AED','#F97316','#2563EB','#DB2777'];
+ return `<div class="conf">${Array.from({length:36},(_,i)=>`<i style="left:${(i*37)%100}%;background:${cols[i%6]};animation-delay:${(i%9)*.12}s"></i>`).join('')}</div>
+ <div class="succ"><div class="ok">${ic('check')}</div><h1>مبروك! تم الاشتراك</h1><p>${C.bundle?'صارت كل المجالات متاحة لك.':`صار ${C.items.map(k=>F[k].tf).join(' و')} متاحاً لك.`} أرسلنا الفاتورة على واتساب.</p>
+ <button class="btn" onclick="A.play('${k}',true)">ابدأ أول درس</button><button class="btn sec" style="margin-top:10px" onclick="A.home()">العودة للرئيسية</button></div>`};
+
+SC.mine=()=>{const ks=Object.keys(S.owned);const on=ks.filter(k=>prog(k)<100),dn=ks.filter(k=>prog(k)===100);const list=S.mtab==='on'?on:dn;
+ return `<div class="topbar" style="padding-top:10px"><h2 style="font-size:22px">كورساتي</h2></div>
+ ${ks.length?`<div class="tabs"><button class="${S.mtab==='on'?'on':''}" onclick="S.mtab='on';A.render()">قيد التعلم (${on.length})</button><button class="${S.mtab==='dn'?'on':''}" onclick="S.mtab='dn';A.render()">مكتملة (${dn.length})</button></div>
+ ${list.length?list.map(k=>{const p=prog(k),c=course(k),d=S.owned[k].done.length;return `<div class="card mc"><div class="top">${icoBox(k,24)}<div style="flex:1"><h4>${F[k].tf}</h4><span class="mut" style="font-size:12.5px">${d} من ${c.all.length} درساً</span></div></div><div class="bar"><i style="width:${p}%"></i></div><div class="ft"><span class="mut" style="font-size:12.5px">${p}% مكتمل</span><button class="btn sm" onclick="A.play('${k}')">${p===100?'مراجعة':p?'تابع':'ابدأ'}</button></div></div>`}).join(''):`<div class="empty">${S.mtab==='on'?'أكملت كل كورساتك':'لم تكمل أي كورس بعد'}</div>`}`
+ :`<div class="pad" style="text-align:center;padding-top:60px"><div class="ibtn" style="width:90px;height:90px;border-radius:28px;margin:0 auto 20px;color:var(--gold)">${ic('book',40)}</div><h3 style="color:var(--head);font-size:20px">لم تشترك في أي كورس بعد</h3><p class="mut" style="margin:8px 0 24px">ابدأ بالاختبار، ونرشح لك المجال الأنسب.</p><button class="btn" onclick="A.go('qintro')">اختر مجالي</button></div>`}
+ <div class="gap-nav"></div>`};
+
+SC.player=()=>{const {k,i}=S.cur,f=F[k],c=course(k),l=c.all[i],o=S.owned[k],done=o.done.includes(i);
+ return `<div class="vid" style="--c:${f.c}"><button class="bk" onclick="A.back()">${ic('back')}</button><span class="wm">${LOGO.D}</span><button class="pl" onclick="A.toast('هنا يشتغل الفيديو')">${ic('play')}</button><div class="ctl"><span>02:14</span><div class="tr"><i></i></div><span>${String(l.m).padStart(2,'0')}:00</span></div></div>
+ <div class="scr" style="--c:${f.c}"><div class="lmeta"><small>${f.tf} · الدرس ${i+1} من ${c.all.length}</small><h2>${l.t}</h2>
+ <div class="lact"><button class="ibtn" onclick="A.lesson(${i-1})" ${i===0?'disabled style="opacity:.4"':''}>${ic('back')}</button><button class="btn ${done?'done':'nv'}" onclick="A.complete()">${ic('check',18)} ${done?'مكتمل':'أكملت الدرس'}</button><button class="ibtn" onclick="A.lesson(${i+1})" ${i===c.all.length-1?'disabled style="opacity:.4"':''}>${ic('fwd')}</button></div>
+ <div class="bar" style="margin:16px 0 4px"><i style="width:${prog(k)}%"></i></div><span class="mut" style="font-size:12px">${prog(k)}% من الكورس</span></div>
+ <div class="tabs" style="margin-top:16px">${[['ls','الدروس'],['fl','الملفات'],['nt','ملاحظاتي']].map(([v,t])=>`<button class="${S.ptab===v?'on':''}" onclick="S.ptab='${v}';A.render()">${t}</button>`).join('')}</div>
+ ${S.ptab==='ls'?`<ul class="ll">${c.units.map((u,ui)=>`<div class="uh">الوحدة ${ui+1}: ${u.t}</div>${u.ls.map(x=>{const dn=o.done.includes(x.id),cu=x.id===i;return `<li class="${cu?'cur':dn?'dn':''}" onclick="A.lesson(${x.id})"><span class="st">${cu?ic('play'):dn?ic('check'):x.id+1}</span><span class="t">${x.t}</span><span class="m">${x.m} د</span></li>`}).join('')}`).join('')}</ul>`
+ :S.ptab==='fl'?`<div class="files">${['ملخص الدرس.pdf','تمرين تطبيقي.pdf','قالب جاهز للاستخدام'].map((t,j)=>`<div class="card"><span class="fi">${ic(j===2?'layers':'doc',20)}</span><span style="flex:1;font-size:14px">${t}</span><button class="ibtn" style="width:36px;height:36px;border:0;background:var(--soft)" onclick="A.toast('بدأ التحميل')">${ic('download',18)}</button></div>`).join('')}</div>`
+ :`<textarea class="notes" id="notes" placeholder="اكتب ملاحظاتك عن هذا الدرس…" oninput="S.notes['${k}-${i}']=this.value">${esc(S.notes[k+'-'+i]||'')}</textarea><p class="note">تُحفظ ملاحظاتك تلقائياً</p>`}
+ <div style="height:30px"></div></div>`};
+
+const BADGES=[['flame','أول خطوة','أكمل أول درس',()=>totalDone()>=1],['target','عرفت طريقي','أكمل اختبار المجالات',()=>S.quizDone],['book','أول كورس','اشترك في كورس',()=>Object.keys(S.owned).length>0],['layers','10 دروس','أكمل 10 دروس',()=>totalDone()>=10],['award','أول شهادة','أكمل كورساً كاملاً',()=>certs().length>0],['star','متعلّم مستمر','تعلّم 7 أيام متتالية',()=>false]];
+SC.ach=()=>{const ks=Object.keys(S.owned);const days=['س','ح','ن','ث','ر','خ','ج'];const st=Math.min(totalDone(),7);
+ return `<div class="topbar" style="padding-top:10px"><h2 style="font-size:22px">إنجازاتي</h2></div>
+ <div class="stat3">${[[totalDone(),'درس مكتمل'],[ks.length,'كورس'],[certs().length,'شهادة']].map(([n,t])=>`<div class="card"><b>${n}</b><span>${t}</span></div>`).join('')}</div>
+ <div class="streak"><div class="fl">${ic('flame',26)}</div><div><b class="rx" style="font-size:16px">${st} ${st===1?'يوم':'أيام'} متتالية</b><p style="font-size:12.5px;color:#9FB0D6">تعلّم كل يوم ولو درساً واحداً</p><div class="days">${days.map((d,i)=>`<i class="${i<st?'on':''}">${d}</i>`).join('')}</div></div></div>
+ <div class="h-sec pad" style="padding:0 20px"><h3>الأوسمة</h3><span class="mut" style="font-size:13px">${BADGES.filter(b=>b[3]()).length} من ${BADGES.length}</span></div>
+ <div class="badges">${BADGES.map(([i,t,s,f])=>`<div class="card bd ${f()?'':'off'}"><div class="md">${f()?ic(i,24):ic('lock',20)}</div><b>${t}</b><small>${s}</small></div>`).join('')}</div>
+ <div class="h-sec pad" style="padding:0 20px"><h3>شهاداتي</h3></div>
+ ${ks.length?ks.map(k=>{const p=prog(k);return `<div class="card certrow">${icoBox(k)}<div style="flex:1"><h4 style="font-size:14.5px;color:var(--head)">${F[k].tf}</h4><span class="mut" style="font-size:12px">${p===100?'جاهزة للتحميل':`أكمل الكورس للحصول عليها · ${p}%`}</span></div><button class="btn sm ${p===100?'':'sec'}" onclick="A.go('cert',0,{k:'${k}'})">${p===100?'عرض':'معاينة'}</button></div>`}).join('')
+ :`<div class="card certrow" style="opacity:.8"><div class="ico tint" style="--c:#E9A93A">${ic('award')}</div><div style="flex:1"><h4 style="font-size:14.5px;color:var(--head)">شهادة لكل كورس تكمله</h4><span class="mut" style="font-size:12px">باسمك، وبرقم تحقق فريد</span></div><button class="btn sm sec" onclick="A.go('cert',0,{k:'marketing'})">معاينة</button></div>`}
+ <div class="gap-nav"></div>`};
+SC.cert=({k})=>{const done=prog(k)===100;const d=new Date();const ds=`${d.getDate()}/${d.getMonth()+1}/${d.getFullYear()}`;
+ return `<div class="topbar"><button class="ibtn" onclick="A.back()">${ic('back')}</button><h2>الشهادة</h2><span style="width:42px"></span></div>
+ <div class="cert" style="--c:${F[k].c}">${done?'':'<span class="sample">معاينة</span>'}<div class="lg">${LOGO.L}</div><div class="ttl">شهادة إتمام</div><p class="by">تشهد منصة طوّرني بأنّ</p><div class="nm">${esc(S.name||'اسمك هنا')}</div><p class="by">أتمّ بنجاح جميع دروس</p><div class="crs">${F[k].tf}</div><p class="mut" style="font-size:12px;color:#5B6478">${F[k].l} درساً · ${F[k].h} ساعات تعليمية</p>
+ <div class="ft"><div>تاريخ الإصدار<b>${ds}</b><span style="display:block;margin-top:6px">رقم التحقق</span><b>TWR-${k.slice(0,3).toUpperCase()}-${(d.getFullYear()%100)}${String(KEYS.indexOf(k)+1).padStart(2,'0')}-4821</b></div><div class="seal">${LOGO.I}</div></div></div>
+ <div class="pad" style="margin-top:18px;display:flex;gap:10px">${done?`<button class="btn" onclick="A.toast('بدأ تحميل الشهادة PDF')">${ic('download',18)} تحميل</button><button class="btn sec" onclick="A.toast('تم نسخ رابط التحقق')">${ic('share',18)} مشاركة</button>`:`<button class="btn sec" onclick="A.back()">أكمل الكورس للحصول عليها</button>`}</div>
+ <p class="note" style="margin-top:12px">يمكن لأي جهة التحقق من الشهادة عبر رقمها على موقع طوّرني</p>`};
+SC.me=()=>{const nm=S.name||'ضيف';
+ return `<div class="topbar" style="padding-top:10px"><h2 style="font-size:22px">حسابي</h2></div>
+ <div class="prof"><div class="av">${esc(nm.trim()[0]||'ط')}</div><div><h2>${esc(nm)}</h2><p class="mut" dir="ltr" style="text-align:right;font-size:13.5px">${S.phone?'+964 '+esc(S.phone.replace(/^0/,'')):'لم تسجّل بعد'}</p></div></div>
+ <div class="h-sec pad" style="padding:0 20px"><h3 style="font-size:15px">التفضيلات</h3></div>
+ <div class="card menu"><div><span class="mi">${ic('moon')}</span>المظهر<div class="tseg">${[['light','فاتح'],['dark','غامق'],['auto','تلقائي']].map(([v,t])=>`<button class="${(S.tpref||S.theme)===v?'on':''}" onclick="A.theme('${v}')">${t}</button>`).join('')}</div></div>
+ <button onclick="A.toast('الإنجليزية قريباً')"><span class="mi">${ic('globe')}</span>اللغة<span class="v">العربية ${ic('fwd',16)}</span></button>
+ <button onclick="A.toast('الإشعارات مفعّلة')"><span class="mi">${ic('bell')}</span>الإشعارات<span class="v">مفعّلة ${ic('fwd',16)}</span></button></div>
+ <div class="h-sec pad" style="padding:0 20px"><h3 style="font-size:15px">الحساب</h3></div>
+ <div class="card menu"><button onclick="A.tab('mine')"><span class="mi">${ic('book')}</span>كورساتي<span class="v">${Object.keys(S.owned).length} ${ic('fwd',16)}</span></button>
+ <button onclick="A.toast('لا توجد فواتير بعد')"><span class="mi">${ic('receipt')}</span>المشتريات والفواتير<span class="v">${ic('fwd',16)}</span></button>
+ <button onclick="A.go('qintro')"><span class="mi">${ic('target')}</span>نتيجة اختبار المجالات<span class="v">${S.result?F[S.result.main].t:'لم يُجرَ'} ${ic('fwd',16)}</span></button>
+ <button onclick="A.toast('يفتح محادثة واتساب مع الدعم')"><span class="mi">${ic('chat')}</span>الدعم عبر واتساب<span class="v">${ic('fwd',16)}</span></button>
+ <button onclick="A.toast('الشروط وسياسة الخصوصية')"><span class="mi">${ic('shield')}</span>الشروط والخصوصية<span class="v">${ic('fwd',16)}</span></button>
+ <button onclick="A.delAcc()"><span class="mi">${ic('user')}</span>حذف الحساب<span class="v">${ic('fwd',16)}</span></button>
+ <button class="red" onclick="A.logout()"><span class="mi" style="color:#E11D48">${ic('logout')}</span>تسجيل الخروج</button></div>
+ <p class="note" style="margin:18px 0">طوّرني · الإصدار 1.0</p><div class="gap-nav"></div>`};
+
+const TABS=['home','mine','ach','me'];
+const NOSB_LIGHT=['splash','welcome'];
+function nav(){return `<nav class="nav">${[['home','home','الرئيسية'],['mine','book','كورساتي'],['ach','trophy','إنجازاتي'],['me','user','حسابي']].map(([v,i,t])=>`<button class="${S.tab===v?'on':''}" onclick="A.tab('${v}')">${ic(i)}<span>${t}</span></button>`).join('')}</nav>`}
+const sbar=lt=>`<div class="sb ${lt?'lt':''}"><span>9:41</span><span class="ic"><svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg width="16" height="12" viewBox="0 0 16 12" fill="currentColor"><path d="M8 2.5c2.3 0 4.4.9 6 2.4l1.2-1.3A10.4 10.4 0 0 0 8 .7 10.4 10.4 0 0 0 .8 3.6L2 4.9a8.6 8.6 0 0 1 6-2.4zm0 3.6c1.4 0 2.6.5 3.6 1.4l1.2-1.3A7 7 0 0 0 8 4.3a7 7 0 0 0-4.8 1.9l1.2 1.3c1-.9 2.2-1.4 3.6-1.4zM8 9.6a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4z"/></svg><svg width="26" height="12" viewBox="0 0 26 12" fill="none"><rect x=".5" y=".5" width="22" height="11" rx="3.5" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="17" height="8" rx="2" fill="currentColor"/><rect x="24" y="4" width="1.5" height="4" rx=".75" fill="currentColor" opacity=".4"/></svg></span></div>`;
+function screenHTML(st,theme){
+ const s=st.s,full=s==='splash'||s==='welcome';const tabbed=TABS.includes(s);const isPl=s==='player';
+ const body=SC[s](st.p||{});
+ return `<div class="ph ${theme==='dark'?'dark':''}">${full?`<div style="position:absolute;inset:0">${body}</div>${sbar(1)}`:isPl?`<div style="background:#0A1022">${sbar(1)}</div>${body}`:`${sbar(0)}<div class="scr" id="scr">${body}</div>`}${tabbed?nav():''}<div class="toast" id="toast"></div></div>`}
+
+/* ===== actions ===== */
+let splashT;
+const A={
+ render(keep){const st=cur();const old=$('#scr');const y=keep&&old?old.scrollTop:0;
+  $('#stage').innerHTML=`<div class="frame live">${screenHTML(st,S.theme)}</div>`;
+  const n=$('#scr');if(n)n.scrollTop=y;
+  if(st.s==='splash'){clearTimeout(splashT);splashT=setTimeout(()=>{if(cur().s==='splash'){S.stack=[{s:S.started?'home':'welcome'}];S.tab='home';A.render()}},1900)}
+  document.querySelectorAll('#jump button').forEach(b=>b.style.outline=b.dataset.s===st.s?'1.5px solid #E9A93A':'')},
+ go(s,reset,p){if(s==='home')S.started=true;if(reset){S.stack=[{s,p}];if(TABS.includes(s))S.tab=s}else S.stack.push({s,p});if(s==='field')S.open=0;A.render()},
+ back(){if(S.stack.length>1)S.stack.pop();else S.stack=[{s:S.tab}];A.render()},
+ home(){S.tab='home';S.stack=[{s:'home'}];A.render()},
+ tab(t){S.tab=t;S.stack=[{s:t}];A.render()},
+ toast(m){const t=$('#toast');if(!t)return;t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2000)},
+ search(v){S.q=v;$('#grid').innerHTML=gridHTML()},
+ filter(v){S.filter=v;A.render(1)},
+ unit(i){S.open=S.open===i?-1:i;A.render(1)},
+ loginNext(){const v=S.login.ph.replace(/\s/g,'');if(!/^0?7\d{9}$/.test(v)){A.toast('أدخل رقماً عراقياً صحيحاً يبدأ بـ07');return}S.login.step=1;S.login.code='';A.render();setTimeout(()=>{const o=$('#otp');o&&o.focus()},50)},
+ otp(v){S.login.code=v.replace(/\D/g,'').slice(0,6);A.render();const o=$('#otp');if(o){o.focus();o.setSelectionRange(9,9)}},
+ verify(){S.phone=S.login.ph.replace(/\s/g,'');if(!S.name)S.name='';A.toast('تم تسجيل الدخول');setTimeout(()=>A.go('home',1),400)},
+ startQuiz(){S.quiz={i:0,ans:[]};S.stack=S.stack.filter(x=>!['qintro','quiz','lead','result'].includes(x.s));S.stack.push({s:'quiz'});A.render()},
+ pick(j){S.quiz.ans[S.quiz.i]=j;A.render(1);setTimeout(()=>{if(S.quiz.i<Q.length-1){S.quiz.i++;A.render()}else{cur().s=S.name&&S.lead.w?'result':'lead';if(cur().s==='result')A.calc();A.render()}},260)},
+ qBack(){if(cur().s==='lead'){cur().s='quiz';A.render();return}if(S.quiz.i===0){A.back();return}S.quiz.i--;A.render()},
+ submitLead(){const L=S.lead;L.e={};const w=L.w.replace(/\s/g,'');
+  if(L.n.trim().length<2)L.e.n='اكتب اسمك';
+  if(!/^0?7\d{9}$/.test(w)&&!/^\+?9647\d{9}$/.test(w))L.e.w='أدخل رقماً عراقياً صحيحاً، مثل 07701234567';
+  if(L.e.n||L.e.w){A.render();return}
+  S.name=L.n.trim();if(!S.phone)S.phone=w.replace(/^\+?964/,'0');A.calc();cur().s='result';A.render()},
+ calc(){const sc={};KEYS.forEach(k=>sc[k]=0);const contrib={};
+  S.quiz.ans.forEach((j,qi)=>{const o=Q[qi].o[j];Object.entries(o[1]).forEach(([k,v])=>{sc[k]+=v;(contrib[k]=contrib[k]||[]).push([v,o[0]])})});
+  const r=KEYS.slice().sort((a,b)=>sc[b]-sc[a]);const main=r[0];const max=Math.max(...Object.values(sc))||1;
+  let comp=COMP[main];const alts=r.filter(k=>k!==main&&k!==comp).slice(0,2);
+  const why=(contrib[main]||[]).sort((a,b)=>b[0]-a[0]).slice(0,3).map(x=>x[1]);
+  S.result={main,comp,alts,why,pct:Math.min(97,Math.round(62+35*sc[main]/(max+4)))};S.quizDone=true},
+ buy(items,combo){S.cart={items,combo:!!combo&&items.length===2,bundle:false};S.pstep=0;A.go('checkout')},
+ buyBundle(){S.cart={items:KEYS.slice(),combo:false,bundle:true};S.pstep=0;A.go('checkout')},
+ setPay(v){S.pay=v;A.render(1)},
+ paid(){S.cart.items.forEach(k=>{if(!S.owned[k])S.owned[k]={done:[]}});S.pstep=0;S.stack=[{s:'success'}];A.render()},
+ play(k,reset){const o=S.owned[k];const all=course(k).all;let i=0;if(o){i=all.findIndex(l=>!o.done.includes(l.id));if(i<0)i=0}S.cur={k,i};S.ptab='ls';if(reset){S.tab='mine';S.stack=[{s:'mine'},{s:'player'}]}else S.stack.push({s:'player'});A.render()},
+ lesson(i){const n=course(S.cur.k).all.length;if(i<0||i>=n)return;S.cur.i=i;A.render(1)},
+ complete(){const {k,i}=S.cur,o=S.owned[k];if(!o.done.includes(i)){o.done.push(i);const n=course(k).all.length;
+  if(o.done.length===n){A.render(1);A.toast('أكملت الكورس! شهادتك جاهزة');return}
+  if(totalDone()===1)A.toast('حصلت على وسام «أول خطوة»');
+  if(i<n-1)S.cur.i=i+1}A.render(1)},
+ theme(v){S.tpref=v;S.theme=v==='auto'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):v;syncTheme();A.render(1)},
+ support(){const u='https://wa.me/';if(APP&&window.Capacitor){window.open(u,'_system')}else A.toast('يفتح محادثة واتساب مع الدعم')},
+ delAcc(){const ok=$('#scr').querySelector('.del');if(ok){A.logout();return}
+  const m=document.createElement('div');m.className='card del';m.style.cssText='margin:14px 20px;padding:16px;border-color:#E11D48';
+  m.innerHTML='<b class="rx" style="color:var(--head)">متأكد من حذف حسابك؟</b><p class="mut" style="font-size:13px;margin:6px 0 12px">سيتم حذف بياناتك وتقدّمك وشهاداتك نهائياً.</p><button class="btn" style="background:#E11D48;color:#fff;height:46px" onclick="A.delAcc()">نعم، احذف حسابي</button>';
+  [...$('#scr').querySelectorAll('.menu')].pop().after(m);m.scrollIntoView({behavior:'smooth'})},
+ logout(){S.started=false;S.name='';S.phone='';S.owned={};S.result=null;S.quizDone=false;S.lead={n:'',w:'',e:{}};S.login={ph:'',step:0,code:''};S.stack=[{s:'welcome'}];S.tab='home';A.render()}
+};
+window.A=A;window.S=S;
+
+/* ===== board ===== */
+const BOARD=[
+ ['splash','شاشة البداية','أول ما يفتح التطبيق'],['welcome','الترحيب','تعريف سريع وزر البدء'],['login','تسجيل الدخول','رقم الهاتف ورمز واتساب'],
+ ['home','الرئيسية','المجالات والبحث والاختبار والباقة'],['field','صفحة المجال','المحتوى والسعر وزر الاشتراك'],['qintro','بداية الاختبار','شرح مختصر قبل الأسئلة'],
+ ['quiz','سؤال الاختبار','10 أسئلة مع شريط تقدّم'],['lead','الاسم والواتساب','قبل إظهار النتيجة'],['result','النتيجة','مجال رئيسي ومكمّل وبدائل'],
+ ['checkout','إتمام الشراء','زين كاش وكي كارد والبطاقات'],['pay','الدفع بزين كاش','رقم المحفظة ثم الرمز'],['success','تم الاشتراك','تأكيد وبدء أول درس'],
+ ['mine','كورساتي','الكورسات وتقدّمك فيها'],['player','مشغّل الدروس','الفيديو والدروس والملفات والملاحظات'],['ach','إنجازاتي','الأوسمة والأيام المتتالية والشهادات'],
+ ['cert','الشهادة','باسمك وبرقم تحقق'],['me','حسابي','المظهر والدعم والفواتير']];
+function sample(){
+ S.name='سارة';S.phone='07701234567';S.owned={trading:{done:[0,1,2,3,4,5,6,7,8]},ai:{done:Array.from({length:22},(_,i)=>i)}};
+ S.quiz={i:2,ans:[1,0,1]};S.quizDone=false;S.result={main:'marketing',comp:'ads',alts:['content','sales'],why:['من ساعتين إلى أربع','بين الاثنين','مخاطرة محسوبة فقط'],pct:91};
+ S.cart={items:['marketing','ads'],combo:true,bundle:false};S.pay='zain';S.pstep=0;S.cur={k:'trading',i:9};S.ptab='ls';S.mtab='on';S.open=0;S.filter='all';S.q='';S.lead={n:'سارة',w:'07701234567',e:{}};S.login={ph:'',step:0,code:''}}
+const PARAMS={field:{k:'trading'},cert:{k:'ai'}};
+function board(){const snap=JSON.stringify(S);sample();
+ const tabOf={home:'home',mine:'mine',ach:'ach',me:'me'};
+ const html=BOARD.map(([s,t,d])=>{S.tab=tabOf[s]||'home';return `<div class="bcell"><div class="fz"><div class="frame">${screenHTML({s,p:PARAMS[s]},S.theme)}</div></div><div class="bt">${t}</div><div class="bs">${d}</div></div>`}).join('');
+ const keepTheme=S.theme;Object.assign(S,JSON.parse(snap));S.theme=keepTheme;
+ $('#stage').innerHTML=`<div class="board"><h2>كل شاشات التطبيق</h2><p>${BOARD.length} شاشة في رحلة المستخدم، من أول فتح للتطبيق حتى الشهادة.</p><div class="bgrid">${html}</div></div>`}
+
+/* ===== panel ===== */
+let mode='app';
+function syncTheme(){document.body.classList.toggle('dk',S.theme==='dark');document.querySelectorAll('#themeSeg button').forEach(b=>b.classList.toggle('on',b.dataset.t===S.theme))}
+$('#plogo').innerHTML=LOGO.D;
+$('#jump').innerHTML=BOARD.map(([s,t])=>`<button data-s="${s}">${t}</button>`).join('');
+$('#jump').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const s=b.dataset.s;
+ if(mode!=='app')setMode('app');
+ if(['field','cert'].includes(s)||(s==='player'&&!Object.keys(S.owned).length)||['result','checkout','pay','success','lead','quiz'].includes(s)){
+  if(['result','lead','quiz','checkout','pay','success','player'].includes(s)){const snapTheme=S.theme;sample();S.theme=snapTheme;S.name=s==='lead'?'':S.name;if(s==='lead'){S.lead={n:'',w:'',e:{}}}}
+ }
+ S.tab=TABS.includes(s)?s:S.tab;
+ S.stack=TABS.includes(s)?[{s}]:[{s:S.tab},{s,p:PARAMS[s]}];if(s==='splash'||s==='welcome')S.stack=[{s}];A.render()});
+function setMode(m){mode=m;document.querySelectorAll('#modeSeg button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));m==='app'?A.render():board()}
+$('#modeSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setMode(b.dataset.m)});
+$('#themeSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.theme=b.dataset.t;S.tpref=b.dataset.t;syncTheme();mode==='app'?A.render(1):board()});
+const KEY='tawrni.v1';
+function save(){if(!APP)return;try{localStorage.setItem(KEY,JSON.stringify({name:S.name,phone:S.phone,owned:S.owned,result:S.result,quizDone:S.quizDone,notes:S.notes,tpref:S.tpref||'auto',started:true}))}catch(e){}}
+function sysDark(){return matchMedia('(prefers-color-scheme: dark)').matches}
+if(APP){
+ document.body.classList.add('app');
+ let d={};try{d=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+ Object.assign(S,{name:d.name||'',phone:d.phone||'',owned:d.owned||{},result:d.result||null,quizDone:!!d.quizDone,notes:d.notes||{},tpref:d.tpref||'auto'});
+ S.theme=S.tpref==='auto'?(sysDark()?'dark':'light'):S.tpref;syncTheme();
+ S.started=!!d.started;
+ matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if(S.tpref==='auto'){S.theme=sysDark()?'dark':'light';syncTheme();A.render(1)}});
+ const r0=A.render;A.render=k=>{r0(k);save();native()};
+ const C=window.Capacitor,Pl=C&&C.Plugins||{};
+ const AND=C&&C.getPlatform&&C.getPlatform()==='android';if(AND)document.body.classList.add('android');
+ function native(){const s=cur().s,dk=S.theme==='dark'||['splash','welcome','player'].includes(s);
+  try{Pl.StatusBar&&Pl.StatusBar.setStyle({style:dk?'DARK':'LIGHT'})}catch(e){}
+  if(AND)try{Pl.StatusBar.setBackgroundColor({color:s==='player'?'#0A1022':dk?'#0F1A33':(s==='field'?'#F3EFE7':'#FAF7F2')})}catch(e){}}
+ try{Pl.StatusBar&&Pl.StatusBar.setOverlaysWebView({overlay:!AND})}catch(e){}
+ try{Pl.App&&Pl.App.addListener('backButton',()=>{const s=cur().s;if(S.stack.length>1)A.back();else if(s!=='home'&&TABS.includes(s))A.home();else Pl.App.exitApp()})}catch(e){}
+ A.render();
+ try{Pl.SplashScreen&&setTimeout(()=>Pl.SplashScreen.hide(),150)}catch(e){}
+}else if(location.hash==='#board')setMode('board');else A.render();
+}
+</script>
+</body>
+</html>
