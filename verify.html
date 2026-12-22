@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>التحقق من شهادة طوّرني</title>
+<style>
+@font-face{font-family:"Readex Pro";src:url("fonts/w/readex-pro-arabic-600-normal.woff2") format("woff2");font-weight:600}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#FAF7F2;color:#141A29;font:500 15px/1.7 system-ui,sans-serif;padding:20px;box-sizing:border-box}
+.c{max-width:440px;width:100%;background:#fff;border:1px solid #ECE6DC;border-radius:22px;padding:28px;text-align:center}
+h1{font:600 22px "Readex Pro",system-ui;color:#152347;margin:0 0 6px}
+code{display:inline-block;direction:ltr;background:#F3EFE7;padding:6px 12px;border-radius:10px;font-size:16px;margin:14px 0}
+p{color:#4F586B;margin:8px 0}
+.w{background:#FDF1DB;color:#7A5410;border-radius:14px;padding:12px 14px;font-size:14px;margin-top:16px}
+</style>
+</head>
+<body>
+<div class="c">
+ <h1>التحقق من شهادة طوّرني</h1>
+ <p>رقم الشهادة:</p>
+ <code id="id">—</code>
+ <div class="w">خدمة التحقق من الشهادات قيد الإنشاء. لا يمكن تأكيد صحة أي شهادة من هذه الصفحة حالياً.<br>Certificate verification is not live yet. This page cannot confirm any certificate at the moment.</div>
+</div>
+<script>
+var id=new URLSearchParams(location.search).get('id')||'';
+document.getElementById('id').textContent=/^TWR-[A-Z0-9-]{4,20}$/.test(id)?id:'—';
+</script>
+</body>
+</html>
