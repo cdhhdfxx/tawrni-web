@@ -20,7 +20,7 @@
 <style>
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%}
-body{font:15px/1.6 "IBM Plex Sans Arabic",system-ui,sans-serif;background:#E9E4DA;color:#1B2233;overflow-x:clip}
+body{font:500 15px/1.6 "IBM Plex Sans Arabic",system-ui,sans-serif;background:#E9E4DA;color:#1B2233;overflow-x:clip}
 body.dk{background:#070C18}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
 input{font:inherit}
@@ -48,9 +48,9 @@ svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-widt
 /* ===== phone ===== */
 .frame{width:390px;height:844px;border-radius:58px;background:#0A0E18;padding:11px;box-shadow:0 40px 80px -30px rgba(10,20,45,.55),0 0 0 2px #2A3045 inset;position:relative;flex:none}
 .frame::after{content:"";position:absolute;top:22px;left:50%;transform:translateX(-50%);width:118px;height:34px;border-radius:20px;background:#000;z-index:50}
-.ph{--navy:#152347;--gold:#E9A93A;--bg:#FAF7F2;--card:#FFFFFF;--ink:#1B2233;--head:#152347;--mut:#5B6478;--line:#ECE6DC;--soft:#F3EFE7;--hero:#152347;--nav:rgba(255,255,255,.92);
+.ph{--navy:#152347;--gold:#E9A93A;--bg:#FAF7F2;--card:#FFFFFF;--ink:#141A29;--head:#152347;--mut:#4F586B;--line:#ECE6DC;--soft:#F3EFE7;--hero:#152347;--nav:rgba(255,255,255,.92);
  width:100%;height:100%;border-radius:47px;overflow:hidden;background:var(--bg);color:var(--ink);position:relative;display:flex;flex-direction:column}
-.ph.dark{--bg:#0F1A33;--card:#18233F;--ink:#DCE3F2;--head:#FFFFFF;--mut:#8E9AB8;--line:#24304F;--soft:#1D2947;--hero:#1B2A52;--nav:rgba(20,30,56,.94)}
+.ph.dark{--bg:#0F1A33;--card:#18233F;--ink:#E8EDF7;--head:#FFFFFF;--mut:#A3AECA;--line:#24304F;--soft:#1D2947;--hero:#1B2A52;--nav:rgba(20,30,56,.94)}
 .sb{height:50px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 30px 0 34px;font:600 15px "Readex Pro";color:var(--head);direction:ltr;position:relative;z-index:5}
 .sb .ic{display:flex;gap:6px;align-items:center}
 .sb.lt{color:#fff}
@@ -149,7 +149,7 @@ svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .cont .ico{width:52px;height:52px;border-radius:16px;display:grid;place-items:center}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:0 20px;scrollbar-width:none;margin-bottom:12px}
 .chips::-webkit-scrollbar{display:none}
-.chips button{padding:8px 15px;border-radius:99px;border:1px solid var(--line);background:var(--card);font:500 13px "Readex Pro";color:var(--mut);white-space:nowrap}
+.chips button{flex:none;padding:8px 15px;border-radius:99px;border:1px solid var(--line);background:var(--card);font:500 13px "Readex Pro";color:var(--mut);white-space:nowrap}
 .chips button.on{background:var(--navy);border-color:var(--navy);color:#fff}
 .ph.dark .chips button.on{background:#fff;color:#152347;border-color:#fff}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 20px}
@@ -241,7 +241,7 @@ svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .main-r .ring b{position:absolute;inset:0;display:grid;place-items:center;font:700 22px "Readex Pro"}
 .main-r .lbl{font:500 13px "Readex Pro";opacity:.85}
 .main-r h2{font-size:24px;margin:6px 0 10px;max-width:190px}
-.main-r p{font-size:14px;opacity:.92}
+.main-r p{font-size:14px;opacity:.92;padding-inline-end:92px;min-height:44px}
 .main-r .why{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 18px}
 .main-r .why span{background:rgba(255,255,255,.18);padding:4px 10px;border-radius:99px;font-size:12px}
 .main-r .btn{background:#fff;color:#152347}
@@ -375,7 +375,7 @@ textarea.notes:focus{border-color:var(--gold)}
 .ph.dark .av{background:#E9A93A;color:#152347}
 .prof h2{font-size:20px;color:var(--head)}
 .menu{margin:0 20px;overflow:hidden}
-.menu>*{display:flex;align-items:center;gap:12px;padding:15px 16px;border-bottom:1px solid var(--line);width:100%;text-align:start;font-size:14.5px;color:var(--ink)}
+.menu>*{display:flex;align-items:center;gap:12px;padding:15px 16px;border-bottom:1px solid var(--line);width:100%;text-align:start;font-size:15px;font-weight:600;color:var(--ink)}
 .menu>*:last-child{border-bottom:0}
 .menu .mi{width:36px;height:36px;border-radius:11px;background:var(--soft);display:grid;place-items:center;color:var(--head)}
 .menu .mi svg{width:19px;height:19px}
@@ -419,6 +419,21 @@ body.dk .bcell .bs{color:#8E9AB8}
  .frame.live::after{display:none}
  .frame.live .ph{border-radius:0}
 }
+/* ===== LTR (English) ===== */
+.ph[dir=ltr] svg.fl{transform:scaleX(-1)}
+.ph[dir=ltr] .hero .cmp{left:auto;right:-26px}
+.ph[dir=ltr] .main-r .ring{left:auto;right:18px}
+.ph[dir=ltr] .bundle .stack{left:auto;right:16px}
+.ph[dir=ltr] .fc .own{left:auto;right:12px}
+.ph[dir=ltr] .vid .bk{right:auto;left:14px}
+.ph[dir=ltr] .vid .wm{left:auto;right:16px}
+.ph[dir=ltr] .sample{left:auto;right:18px}
+.ph[dir=ltr] .prof p{text-align:left!important}
+.ph[dir=ltr] .cert .ft{text-align:left}
+.ph[dir=ltr] .vid .pl svg{margin-right:0;margin-left:4px}
+.lchip{position:absolute;top:calc(env(safe-area-inset-top,0px) + 58px);left:20px;z-index:6;display:flex;align-items:center;gap:6px;padding:7px 12px;border-radius:99px;background:rgba(255,255,255,.1);color:#fff;font:500 13px "Readex Pro"}
+.ph[dir=ltr] .lchip{left:auto;right:20px}
+body.app .lchip{top:calc(env(safe-area-inset-top,24px) + 12px)}
 /* ===== native app mode ===== */
 body.app{background:var(--appbg,#FAF7F2);overscroll-behavior:none;user-select:none;-webkit-user-select:none}
 body.app.dk{--appbg:#0F1A33}
@@ -455,6 +470,104 @@ body.app input,body.app textarea{user-select:text;-webkit-user-select:text}
 
 <script>
 const LOGO={"L": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-45 -1041 2116 1270\"><g fill=\"#152347\"><path d=\"M384.0 148.0 441.0 35.0Q446.0 27.0 441.0 21.5Q436.0 16.0 429.0 18.0Q384.0 27.0 338.5 35.5Q293.0 44.0 246.0 52.0Q244.0 53.0 241.0 54.5Q238.0 56.0 237.0 58.0L181.0 172.0Q177.0 179.0 181.5 184.5Q186.0 190.0 193.0 189.0Q239.0 181.0 284.5 172.0Q330.0 163.0 376.0 155.0Q382.0 152.0 384.0 148.0Z\"/><path d=\"M71.0 -258.0Q71.0 -288.0 81.0 -318.0Q85.0 -329.0 88.5 -338.5Q92.0 -348.0 96.0 -358.0Q108.0 -387.0 123.5 -414.0Q139.0 -441.0 151.0 -468.0H150.0Q154.0 -478.0 153.0 -484.0Q149.0 -495.0 138.5 -492.0Q128.0 -489.0 123.0 -484.0Q108.0 -463.0 92.5 -438.5Q77.0 -414.0 63.0 -388.0Q55.0 -373.0 47.0 -357.5Q39.0 -342.0 32.0 -325.0Q18.0 -290.0 6.5 -252.5Q-5.0 -215.0 -5.0 -167.0Q-5.0 -162.0 -5.0 -156.0Q-5.0 -150.0 -5.0 -145.0Q-2.0 -81.0 46.0 -40.5Q94.0 0.0 169.0 0.0Q252.0 0.0 326.0 -30.5Q400.0 -61.0 454.0 -98.0Q491.0 -124.0 515.0 -150.5Q539.0 -177.0 558.5 -207.5Q578.0 -238.0 598.0 -276.0V-275.0L604.0 -287.0Q610.0 -298.0 615.0 -313.5Q620.0 -329.0 619.5 -344.0Q619.0 -359.0 606.0 -370.0Q588.0 -384.0 563.0 -392.5Q538.0 -401.0 512.0 -407.0L412.0 -431.0Q408.0 -432.0 404.0 -429.5Q400.0 -427.0 398.0 -425.0Q384.0 -400.0 370.0 -371.0Q356.0 -342.0 345.0 -315.0Q333.0 -287.0 354.0 -281.0L389.0 -273.0Q421.0 -267.0 450.5 -260.0Q480.0 -253.0 508.0 -243.0L510.0 -242.0Q462.0 -216.0 410.0 -193.5Q358.0 -171.0 296.0 -160.0Q277.0 -157.0 259.0 -155.0Q241.0 -153.0 222.0 -153.0Q180.0 -153.0 146.0 -163.0Q112.0 -173.0 91.5 -196.0Q71.0 -219.0 71.0 -258.0Z\"/><path d=\"M597.0 -893.0 531.0 -956.0Q527.0 -960.0 521.5 -959.0Q516.0 -958.0 513.0 -954.0Q494.0 -929.0 474.5 -905.0Q455.0 -881.0 435.0 -856.0Q429.0 -848.0 436.0 -841.0L503.0 -778.0Q507.0 -774.0 512.0 -774.5Q517.0 -775.0 520.0 -779.0Q530.0 -791.0 534.5 -797.5Q539.0 -804.0 544.0 -810.0Q549.0 -816.0 559.0 -828.0Q569.0 -840.0 579.0 -852.0Q589.0 -864.0 599.0 -877.0Q604.0 -886.0 597.0 -893.0Z\"/><path d=\"M427.0 -454.0Q426.0 -454.0 423.5 -451.5Q421.0 -449.0 420.0 -448.0L413.0 -432.0Q410.0 -426.0 413.5 -421.5Q417.0 -417.0 421.0 -415.0L515.0 -391.0Q519.0 -390.0 522.5 -392.0Q526.0 -394.0 527.0 -396.0Q541.0 -416.0 557.0 -443.0Q573.0 -470.0 581.0 -495.0Q598.0 -540.0 598.0 -591.0Q600.0 -684.0 541.0 -741.0Q537.0 -746.0 531.5 -744.5Q526.0 -743.0 523.0 -738.0L461.0 -630.0Q457.0 -624.0 461.0 -618.0Q490.0 -576.0 500.0 -545.0Q504.0 -535.0 506.5 -527.0Q509.0 -519.0 510.0 -511.0L514.0 -494.0Q497.0 -480.0 473.5 -471.0Q450.0 -462.0 427.0 -454.0Z\"/><path d=\"M1032.0 -292.0Q1016.0 -292.0 1012.0 -279.0Q990.0 -231.0 950.0 -204.0Q904.0 -174.0 848.5 -153.0Q793.0 -132.0 736.0 -114.0Q714.0 -107.0 695.5 -100.5Q677.0 -94.0 663.0 -89.0Q649.0 -84.0 632.5 -77.0Q616.0 -70.0 604.0 -60.5Q592.0 -51.0 592.0 -38.0Q592.0 -28.0 597.0 -23.0Q611.0 -10.0 656.0 -6.0Q698.0 -2.0 755.0 0.0H764.0Q837.0 0.0 886.5 -23.0Q936.0 -46.0 970.0 -85.0Q987.0 -106.0 1001.5 -137.0Q1016.0 -168.0 1028.0 -204.0Q1040.0 -240.0 1047.0 -272.0V-276.0Q1045.0 -291.0 1032.0 -292.0Z\"/><path d=\"M1454.0 -600.0Q1461.0 -593.0 1472.0 -586.0Q1483.0 -579.0 1496.0 -579.0Q1504.0 -579.0 1511.0 -582.0Q1531.0 -591.0 1541.0 -612.5Q1551.0 -634.0 1555.0 -661.5Q1559.0 -689.0 1561.0 -716.0Q1561.0 -718.0 1561.5 -720.0Q1562.0 -722.0 1562.0 -724.0Q1562.0 -731.0 1556.0 -734.0Q1550.0 -737.0 1545.0 -732.0L1527.0 -716.0Q1524.0 -713.0 1524.0 -708.0V-704.0Q1524.0 -697.0 1521.0 -686.0L1522.0 -687.0Q1520.0 -679.0 1515.5 -671.5Q1511.0 -664.0 1503.0 -662.0H1502.0Q1497.0 -662.0 1487.0 -672.0Q1483.0 -676.0 1481.5 -682.5Q1480.0 -689.0 1480.0 -697.0Q1480.0 -699.0 1480.0 -700.0Q1480.0 -701.0 1480.0 -703.0Q1480.0 -705.0 1480.5 -706.0Q1481.0 -707.0 1481.0 -708.0V-711.0Q1481.0 -712.0 1481.0 -712.5Q1481.0 -713.0 1481.0 -714.0Q1481.0 -721.0 1475.0 -723.5Q1469.0 -726.0 1464.0 -721.0L1446.0 -705.0Q1444.0 -675.0 1431.0 -657.0Q1427.0 -651.0 1418.5 -648.0Q1410.0 -645.0 1402.0 -645.0Q1401.0 -645.0 1400.5 -644.5Q1400.0 -644.0 1400.0 -644.0Q1388.0 -648.0 1385.0 -661.0V-667.0Q1385.0 -683.0 1388.0 -696.0Q1388.0 -697.0 1388.5 -698.5Q1389.0 -700.0 1389.0 -701.0Q1390.0 -703.0 1389.5 -703.5Q1389.0 -704.0 1389.0 -705.0Q1389.0 -714.0 1381.0 -716.0Q1369.0 -717.0 1363.5 -708.0Q1358.0 -699.0 1355.0 -691.0L1356.0 -693.0Q1355.0 -691.0 1354.5 -689.5Q1354.0 -688.0 1354.0 -686.0Q1354.0 -685.0 1353.5 -685.0Q1353.0 -685.0 1353.0 -684.0Q1349.0 -671.0 1345.0 -656.5Q1341.0 -642.0 1341.0 -625.0Q1341.0 -624.0 1341.0 -623.0Q1341.0 -622.0 1341.0 -620.0Q1341.0 -566.0 1395.0 -563.0H1397.0Q1414.0 -565.0 1430.0 -576.0Q1446.0 -587.0 1454.0 -600.0Z\"/><path d=\"M1373.0 -266.0V-267.0Q1391.0 -245.0 1435.0 -245.0Q1451.0 -245.0 1464.0 -248.0Q1466.0 -244.0 1467.0 -241.0Q1467.0 -240.0 1467.0 -238.5Q1467.0 -237.0 1467.0 -235.0Q1467.0 -234.0 1467.5 -233.5Q1468.0 -233.0 1468.0 -233.0V-232.0Q1441.0 -202.0 1400.0 -185.0Q1317.0 -151.0 1231.0 -118.0Q1145.0 -85.0 1069.0 -43.0Q1060.0 -37.0 1060.0 -25.0Q1060.0 -10.0 1076.0 -8.0Q1105.0 -6.0 1135.0 -3.0Q1165.0 0.0 1195.0 0.0Q1199.0 0.0 1200.0 0.0Q1201.0 0.0 1205.0 0.0Q1230.0 0.0 1252.0 -2.0Q1274.0 -4.0 1296.0 -8.0Q1346.0 -18.0 1388.0 -46.5Q1430.0 -75.0 1463.5 -113.5Q1497.0 -152.0 1519.0 -193.0Q1534.0 -222.0 1545.0 -257.5Q1556.0 -293.0 1557.0 -333.0V-339.0Q1557.0 -408.0 1509.0 -457.0Q1502.0 -464.0 1490.5 -471.0Q1479.0 -478.0 1465.0 -478.0Q1452.0 -478.0 1439.0 -465.0Q1421.0 -445.0 1409.0 -420.5Q1397.0 -396.0 1385.0 -370.0Q1378.0 -356.0 1368.5 -337.5Q1359.0 -319.0 1359.0 -301.0Q1359.0 -289.0 1363.0 -281.0Q1367.0 -273.0 1373.0 -266.0Z\"/><path fill-rule=\"evenodd\" d=\"M1508.0 -397.0 1487.0 -273.0Q1486.0 -268.0 1489.5 -263.5Q1493.0 -259.0 1498.0 -259.0Q1504.0 -259.0 1506.0 -260.0Q1574.0 -266.0 1637.0 -279.5Q1700.0 -293.0 1761.0 -311.0Q1832.0 -332.0 1885.0 -366.0Q1931.0 -396.0 1963.0 -437.0Q1995.0 -478.0 2021.0 -527.0V-526.0Q2031.0 -543.0 2031.0 -564.0Q2031.0 -592.0 2011.0 -616.0Q1989.0 -643.0 1952.0 -643.0Q1922.0 -643.0 1896.0 -631.5Q1870.0 -620.0 1856.0 -608.0Q1810.0 -564.0 1767.0 -519.5Q1724.0 -475.0 1682.0 -426.0Q1645.0 -419.0 1606.0 -415.0Q1567.0 -411.0 1518.0 -407.0Q1510.0 -405.0 1508.0 -397.0Z M1758.0,-418.5 Q1806.0,-471.5 1854.0,-506.5 C1884.0,-528.5 1928.0,-526.5 1924.0,-492.5 C1920.0,-464.5 1876.0,-440.5 1758.0,-418.5 Z\"/></g><path d=\"M1677.0 -761.0 1698.0 -447.0Q1699.0 -438.0 1707.0 -436.5Q1715.0 -435.0 1720.0 -442.0L1792.0 -559.0L1772.0 -872.0Q1771.0 -881.0 1763.0 -883.5Q1755.0 -886.0 1750.0 -878.0L1677.0 -761.0Z\" fill=\"#E9A93A\"/><path d=\"M1761.0,-981.1 L1869.7,-851.8 L1652.3,-851.8 Z\" fill=\"#E9A93A\" stroke=\"#E9A93A\" stroke-width=\"18\" stroke-linejoin=\"round\"/></svg>", "D": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-45 -1041 2116 1270\"><g fill=\"#FFFFFF\"><path d=\"M384.0 148.0 441.0 35.0Q446.0 27.0 441.0 21.5Q436.0 16.0 429.0 18.0Q384.0 27.0 338.5 35.5Q293.0 44.0 246.0 52.0Q244.0 53.0 241.0 54.5Q238.0 56.0 237.0 58.0L181.0 172.0Q177.0 179.0 181.5 184.5Q186.0 190.0 193.0 189.0Q239.0 181.0 284.5 172.0Q330.0 163.0 376.0 155.0Q382.0 152.0 384.0 148.0Z\"/><path d=\"M71.0 -258.0Q71.0 -288.0 81.0 -318.0Q85.0 -329.0 88.5 -338.5Q92.0 -348.0 96.0 -358.0Q108.0 -387.0 123.5 -414.0Q139.0 -441.0 151.0 -468.0H150.0Q154.0 -478.0 153.0 -484.0Q149.0 -495.0 138.5 -492.0Q128.0 -489.0 123.0 -484.0Q108.0 -463.0 92.5 -438.5Q77.0 -414.0 63.0 -388.0Q55.0 -373.0 47.0 -357.5Q39.0 -342.0 32.0 -325.0Q18.0 -290.0 6.5 -252.5Q-5.0 -215.0 -5.0 -167.0Q-5.0 -162.0 -5.0 -156.0Q-5.0 -150.0 -5.0 -145.0Q-2.0 -81.0 46.0 -40.5Q94.0 0.0 169.0 0.0Q252.0 0.0 326.0 -30.5Q400.0 -61.0 454.0 -98.0Q491.0 -124.0 515.0 -150.5Q539.0 -177.0 558.5 -207.5Q578.0 -238.0 598.0 -276.0V-275.0L604.0 -287.0Q610.0 -298.0 615.0 -313.5Q620.0 -329.0 619.5 -344.0Q619.0 -359.0 606.0 -370.0Q588.0 -384.0 563.0 -392.5Q538.0 -401.0 512.0 -407.0L412.0 -431.0Q408.0 -432.0 404.0 -429.5Q400.0 -427.0 398.0 -425.0Q384.0 -400.0 370.0 -371.0Q356.0 -342.0 345.0 -315.0Q333.0 -287.0 354.0 -281.0L389.0 -273.0Q421.0 -267.0 450.5 -260.0Q480.0 -253.0 508.0 -243.0L510.0 -242.0Q462.0 -216.0 410.0 -193.5Q358.0 -171.0 296.0 -160.0Q277.0 -157.0 259.0 -155.0Q241.0 -153.0 222.0 -153.0Q180.0 -153.0 146.0 -163.0Q112.0 -173.0 91.5 -196.0Q71.0 -219.0 71.0 -258.0Z\"/><path d=\"M597.0 -893.0 531.0 -956.0Q527.0 -960.0 521.5 -959.0Q516.0 -958.0 513.0 -954.0Q494.0 -929.0 474.5 -905.0Q455.0 -881.0 435.0 -856.0Q429.0 -848.0 436.0 -841.0L503.0 -778.0Q507.0 -774.0 512.0 -774.5Q517.0 -775.0 520.0 -779.0Q530.0 -791.0 534.5 -797.5Q539.0 -804.0 544.0 -810.0Q549.0 -816.0 559.0 -828.0Q569.0 -840.0 579.0 -852.0Q589.0 -864.0 599.0 -877.0Q604.0 -886.0 597.0 -893.0Z\"/><path d=\"M427.0 -454.0Q426.0 -454.0 423.5 -451.5Q421.0 -449.0 420.0 -448.0L413.0 -432.0Q410.0 -426.0 413.5 -421.5Q417.0 -417.0 421.0 -415.0L515.0 -391.0Q519.0 -390.0 522.5 -392.0Q526.0 -394.0 527.0 -396.0Q541.0 -416.0 557.0 -443.0Q573.0 -470.0 581.0 -495.0Q598.0 -540.0 598.0 -591.0Q600.0 -684.0 541.0 -741.0Q537.0 -746.0 531.5 -744.5Q526.0 -743.0 523.0 -738.0L461.0 -630.0Q457.0 -624.0 461.0 -618.0Q490.0 -576.0 500.0 -545.0Q504.0 -535.0 506.5 -527.0Q509.0 -519.0 510.0 -511.0L514.0 -494.0Q497.0 -480.0 473.5 -471.0Q450.0 -462.0 427.0 -454.0Z\"/><path d=\"M1032.0 -292.0Q1016.0 -292.0 1012.0 -279.0Q990.0 -231.0 950.0 -204.0Q904.0 -174.0 848.5 -153.0Q793.0 -132.0 736.0 -114.0Q714.0 -107.0 695.5 -100.5Q677.0 -94.0 663.0 -89.0Q649.0 -84.0 632.5 -77.0Q616.0 -70.0 604.0 -60.5Q592.0 -51.0 592.0 -38.0Q592.0 -28.0 597.0 -23.0Q611.0 -10.0 656.0 -6.0Q698.0 -2.0 755.0 0.0H764.0Q837.0 0.0 886.5 -23.0Q936.0 -46.0 970.0 -85.0Q987.0 -106.0 1001.5 -137.0Q1016.0 -168.0 1028.0 -204.0Q1040.0 -240.0 1047.0 -272.0V-276.0Q1045.0 -291.0 1032.0 -292.0Z\"/><path d=\"M1454.0 -600.0Q1461.0 -593.0 1472.0 -586.0Q1483.0 -579.0 1496.0 -579.0Q1504.0 -579.0 1511.0 -582.0Q1531.0 -591.0 1541.0 -612.5Q1551.0 -634.0 1555.0 -661.5Q1559.0 -689.0 1561.0 -716.0Q1561.0 -718.0 1561.5 -720.0Q1562.0 -722.0 1562.0 -724.0Q1562.0 -731.0 1556.0 -734.0Q1550.0 -737.0 1545.0 -732.0L1527.0 -716.0Q1524.0 -713.0 1524.0 -708.0V-704.0Q1524.0 -697.0 1521.0 -686.0L1522.0 -687.0Q1520.0 -679.0 1515.5 -671.5Q1511.0 -664.0 1503.0 -662.0H1502.0Q1497.0 -662.0 1487.0 -672.0Q1483.0 -676.0 1481.5 -682.5Q1480.0 -689.0 1480.0 -697.0Q1480.0 -699.0 1480.0 -700.0Q1480.0 -701.0 1480.0 -703.0Q1480.0 -705.0 1480.5 -706.0Q1481.0 -707.0 1481.0 -708.0V-711.0Q1481.0 -712.0 1481.0 -712.5Q1481.0 -713.0 1481.0 -714.0Q1481.0 -721.0 1475.0 -723.5Q1469.0 -726.0 1464.0 -721.0L1446.0 -705.0Q1444.0 -675.0 1431.0 -657.0Q1427.0 -651.0 1418.5 -648.0Q1410.0 -645.0 1402.0 -645.0Q1401.0 -645.0 1400.5 -644.5Q1400.0 -644.0 1400.0 -644.0Q1388.0 -648.0 1385.0 -661.0V-667.0Q1385.0 -683.0 1388.0 -696.0Q1388.0 -697.0 1388.5 -698.5Q1389.0 -700.0 1389.0 -701.0Q1390.0 -703.0 1389.5 -703.5Q1389.0 -704.0 1389.0 -705.0Q1389.0 -714.0 1381.0 -716.0Q1369.0 -717.0 1363.5 -708.0Q1358.0 -699.0 1355.0 -691.0L1356.0 -693.0Q1355.0 -691.0 1354.5 -689.5Q1354.0 -688.0 1354.0 -686.0Q1354.0 -685.0 1353.5 -685.0Q1353.0 -685.0 1353.0 -684.0Q1349.0 -671.0 1345.0 -656.5Q1341.0 -642.0 1341.0 -625.0Q1341.0 -624.0 1341.0 -623.0Q1341.0 -622.0 1341.0 -620.0Q1341.0 -566.0 1395.0 -563.0H1397.0Q1414.0 -565.0 1430.0 -576.0Q1446.0 -587.0 1454.0 -600.0Z\"/><path d=\"M1373.0 -266.0V-267.0Q1391.0 -245.0 1435.0 -245.0Q1451.0 -245.0 1464.0 -248.0Q1466.0 -244.0 1467.0 -241.0Q1467.0 -240.0 1467.0 -238.5Q1467.0 -237.0 1467.0 -235.0Q1467.0 -234.0 1467.5 -233.5Q1468.0 -233.0 1468.0 -233.0V-232.0Q1441.0 -202.0 1400.0 -185.0Q1317.0 -151.0 1231.0 -118.0Q1145.0 -85.0 1069.0 -43.0Q1060.0 -37.0 1060.0 -25.0Q1060.0 -10.0 1076.0 -8.0Q1105.0 -6.0 1135.0 -3.0Q1165.0 0.0 1195.0 0.0Q1199.0 0.0 1200.0 0.0Q1201.0 0.0 1205.0 0.0Q1230.0 0.0 1252.0 -2.0Q1274.0 -4.0 1296.0 -8.0Q1346.0 -18.0 1388.0 -46.5Q1430.0 -75.0 1463.5 -113.5Q1497.0 -152.0 1519.0 -193.0Q1534.0 -222.0 1545.0 -257.5Q1556.0 -293.0 1557.0 -333.0V-339.0Q1557.0 -408.0 1509.0 -457.0Q1502.0 -464.0 1490.5 -471.0Q1479.0 -478.0 1465.0 -478.0Q1452.0 -478.0 1439.0 -465.0Q1421.0 -445.0 1409.0 -420.5Q1397.0 -396.0 1385.0 -370.0Q1378.0 -356.0 1368.5 -337.5Q1359.0 -319.0 1359.0 -301.0Q1359.0 -289.0 1363.0 -281.0Q1367.0 -273.0 1373.0 -266.0Z\"/><path fill-rule=\"evenodd\" d=\"M1508.0 -397.0 1487.0 -273.0Q1486.0 -268.0 1489.5 -263.5Q1493.0 -259.0 1498.0 -259.0Q1504.0 -259.0 1506.0 -260.0Q1574.0 -266.0 1637.0 -279.5Q1700.0 -293.0 1761.0 -311.0Q1832.0 -332.0 1885.0 -366.0Q1931.0 -396.0 1963.0 -437.0Q1995.0 -478.0 2021.0 -527.0V-526.0Q2031.0 -543.0 2031.0 -564.0Q2031.0 -592.0 2011.0 -616.0Q1989.0 -643.0 1952.0 -643.0Q1922.0 -643.0 1896.0 -631.5Q1870.0 -620.0 1856.0 -608.0Q1810.0 -564.0 1767.0 -519.5Q1724.0 -475.0 1682.0 -426.0Q1645.0 -419.0 1606.0 -415.0Q1567.0 -411.0 1518.0 -407.0Q1510.0 -405.0 1508.0 -397.0Z M1758.0,-418.5 Q1806.0,-471.5 1854.0,-506.5 C1884.0,-528.5 1928.0,-526.5 1924.0,-492.5 C1920.0,-464.5 1876.0,-440.5 1758.0,-418.5 Z\"/></g><path d=\"M1677.0 -761.0 1698.0 -447.0Q1699.0 -438.0 1707.0 -436.5Q1715.0 -435.0 1720.0 -442.0L1792.0 -559.0L1772.0 -872.0Q1771.0 -881.0 1763.0 -883.5Q1755.0 -886.0 1750.0 -878.0L1677.0 -761.0Z\" fill=\"#E9A93A\"/><path d=\"M1761.0,-981.1 L1869.7,-851.8 L1652.3,-851.8 Z\" fill=\"#E9A93A\" stroke=\"#E9A93A\" stroke-width=\"18\" stroke-linejoin=\"round\"/></svg>", "I": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1024 1024\"><rect width=\"1024\" height=\"1024\" rx=\"230.4\" fill=\"#152347\"/><g transform=\"translate(233.8,194.6) scale(0.88390) translate(4.5,718.3)\"><g fill=\"#FFFFFF\"><path fill-rule=\"evenodd\" d=\"M13.0 -122.0Q9.0 -122.0 6.5 -121.0Q4.0 -120.0 2.0 -118.0Q-4.0 -114.0 -4.5 -103.0Q-5.0 -92.0 2.0 -88.0Q37.0 -57.0 81.0 -34.5Q125.0 -12.0 179.0 -1.0Q183.0 0.0 187.0 0.0Q191.0 0.0 195.0 0.0Q234.0 0.0 282.0 -13.0Q329.0 -26.0 371.5 -41.5Q414.0 -57.0 451.0 -78.0Q490.0 -100.0 523.0 -130.5Q556.0 -161.0 584.0 -197.0Q598.0 -216.0 611.5 -240.5Q625.0 -265.0 625.0 -292.0Q625.0 -313.0 614.0 -330.0Q592.0 -358.0 550.0 -361.0Q510.0 -364.0 459.0 -325.0Q413.0 -282.0 369.0 -235.5Q325.0 -189.0 284.0 -141.0Q232.0 -133.0 175.5 -127.0Q119.0 -121.0 60.0 -121.0Q48.0 -121.0 36.5 -121.0Q25.0 -121.0 13.0 -122.0Z M360.0,-135.0 Q408.0,-188.0 456.0,-223.0 C486.0,-245.0 530.0,-243.0 526.0,-209.0 C522.0,-181.0 478.0,-157.0 360.0,-135.0 Z\"/></g><path d=\"M278.0 -478.0 299.0 -164.0Q300.0 -155.0 308.5 -153.5Q317.0 -152.0 321.0 -159.0L394.0 -275.0L374.0 -589.0Q373.0 -598.0 365.0 -600.0Q357.0 -602.0 352.0 -594.0L278.0 -478.0Z\" fill=\"#E9A93A\"/><path d=\"M363.0,-698.3 L472.6,-567.8 L253.4,-567.8 Z\" fill=\"#E9A93A\" stroke=\"#E9A93A\" stroke-width=\"18\" stroke-linejoin=\"round\"/></g></svg>"};
+const EN={
+'طوّر نفسك من بيتك':'Grow yourself from home','تعلّم مهارة':'Learn a skill','تفتح لك باب الدخل':'that opens the door to income','، من بيتك':', from home',
+'13 مجالاً عملياً، واختبار قصير يحدد لك من أين تبدأ.':'13 practical fields, and a short quiz that tells you where to start.',
+'ابدأ الآن':'Get started','لديّ حساب؟':'Have an account?','تسجيل الدخول':'Log in','مرحباً بك':'Welcome','ماذا ستتعلم اليوم؟':'What will you learn today?',
+'تابع التعلم':'Continue learning','لا تعرف من أين تبدأ؟':'Not sure where to start?','أجب عن 10 أسئلة في دقيقتين، ونرشح لك المجال الأنسب.':'Answer 10 questions in two minutes and we’ll recommend the best field for you.',
+'اختر مجالي':'Find my field','نتيجتي':'My result','كل المجالات':'All fields','الكل':'All','الأكثر طلباً':'Most in demand','بدون رأس مال':'No capital needed','بالهاتف فقط':'Phone only','مشترك':'Enrolled',
+'التداول':'Trading','التسويق الرقمي':'Digital Marketing','المبيعات':'Sales','الذكاء الاصطناعي':'AI','الذكاء الاصطناعي في العمل':'AI at Work','الإعلانات الممولة':'Paid Ads',
+'التجارة الإلكترونية':'E-commerce','صناعة المحتوى':'Content Creation','صناعة المحتوى والعلامة الشخصية':'Content Creation & Personal Brand','المونتاج':'Video Editing',
+'المونتاج بالذكاء الاصطناعي':'AI Video Editing','التصميم':'Design','التصميم بالذكاء الاصطناعي':'AI Graphic Design','إدارة السوشيال':'Social Media','إدارة السوشيال ميديا':'Social Media Management',
+'بناء المواقع':'Websites','بناء المواقع بالذكاء الاصطناعي':'AI Website Building','الأتمتة':'Automation','الأتمتة وروبوتات المحادثة':'Automation & Chatbots','العمل الحر':'Freelancing',
+'كل المجالات في باقة واحدة':'All fields in one bundle','13 كورساً، وكل التحديثات القادمة، وشهادة لكل مجال.':'13 courses, all future updates, and a certificate for every field.',
+'اشترك بالباقة':'Get the bundle','الرئيسية':'Home','كورساتي':'My courses','إنجازاتي':'Achievements','حسابي':'Account','ابحث عن مجال…':'Search fields…',
+'اكتشف مجالك في دقيقتين':'Find your field in two minutes','لا توجد إجابات صحيحة أو خاطئة، أجب بما يشبهك.':'There are no right or wrong answers. Just answer like yourself.',
+'10 أسئلة قصيرة':'10 short questions','نتيجة مخصصة لوقتك وأهدافك':'A result tailored to your time and goals','عرض خاص على المجال المكمّل':'A special offer on the matching field','لنبدأ':'Let’s start',
+'ما الذي يصفك أكثر؟':'What describes you best?','أحب التحدث مع الناس':'I like talking to people','أحب العمل وحدي بهدوء':'I like working alone, quietly','بين الاثنين':'Somewhere in between',
+'نتيجتك جاهزة!':'Your result is ready!','أخبرنا باسمك ورقم واتساب، لنرسل لك النتيجة وخطة البداية.':'Tell us your name and WhatsApp number so we can send you your result and a starter plan.',
+'الاسم':'Name','رقم واتساب':'WhatsApp number','بياناتك محفوظة، ولن نرسل لك رسائل مزعجة.':'Your data is safe, and we won’t spam you.','اعرض نتيجتي':'Show my result','اسمك الكريم':'Your name',
+'نتيجة الاختبار':'Quiz result','بناءً على وقتك وأسلوبك وأهدافك':'Based on your time, style and goals','المجال الأنسب لك':'Your best match',
+'يكمّله بقوة':'A strong match for it','خصم 20%':'20% off','خذ الاثنين':'Get both','بدائل تناسبك':'Other good options','أعد الاختبار':'Retake the quiz',
+'إتمام الشراء':'Checkout','تطبيق':'Apply','المجموع':'Subtotal','خصم المجال المكمّل':'Matching field discount','الإجمالي':'Total','طريقة الدفع':'Payment method',
+'زين كاش':'ZainCash','الدفع من محفظتك مباشرة':'Pay directly from your wallet','كي كارد':'Qi Card','بطاقة كي أو بطاقة الراتب':'Qi card or salary card','ماستر كارد أو فيزا':'Mastercard or Visa','أي بطاقة دولية':'Any international card',
+'يُحسب المبلغ بالدينار العراقي عند الدفع':'Charged in Iraqi dinars at payment','كود الخصم (اختياري)':'Discount code (optional)','المبلغ المطلوب':'Amount due','رقم محفظة زين كاش':'ZainCash wallet number',
+'سيصلك رمز تأكيد برسالة نصية لإتمام الدفع.':'You’ll get a confirmation code by SMS to complete the payment.','متابعة':'Continue','مبروك! تم الاشتراك':'Congrats! You’re enrolled',
+'ابدأ أول درس':'Start the first lesson','العودة للرئيسية':'Back to home','تابع':'Continue','أكملت الدرس':'Mark as done','مكتمل':'Done','الدروس':'Lessons','الملفات':'Files','ملاحظاتي':'My notes',
+'درس مكتمل':'Lessons done','كورس':'Courses','شهادة':'Certificates','تعلّم كل يوم ولو درساً واحداً':'Learn every day, even just one lesson','الأوسمة':'Badges',
+'أول خطوة':'First step','أكمل أول درس':'Finish your first lesson','عرفت طريقي':'Found my path','أكمل اختبار المجالات':'Complete the field quiz','أول كورس':'First course','اشترك في كورس':'Enroll in a course',
+'أكمل 10 دروس':'Finish 10 lessons','أول شهادة':'First certificate','أكمل كورساً كاملاً':'Finish a whole course','متعلّم مستمر':'Steady learner','تعلّم 7 أيام متتالية':'Learn 7 days in a row',
+'شهاداتي':'My certificates','معاينة':'Preview','جاهزة للتحميل':'Ready to download','عرض':'View','التفضيلات':'Preferences','المظهر':'Appearance','فاتح':'Light','غامق':'Dark','تلقائي':'Auto',
+'اللغة':'Language','الإشعارات':'Notifications','مفعّلة':'On','الحساب':'Account','المشتريات والفواتير':'Purchases & invoices','نتيجة اختبار المجالات':'Field quiz result','الدعم عبر واتساب':'WhatsApp support',
+'الشروط والخصوصية':'Terms & privacy','حذف الحساب':'Delete account','تسجيل الخروج':'Log out','طوّرني · الإصدار 1.0':'Tawrni · Version 1.0','ضيف':'Guest','لم تسجّل بعد':'Not signed in yet','لم يُجرَ':'Not taken',
+'درساً':'lessons','محتوى':'content','مبتدئ إلى متوسط':'Beginner to intermediate','مبتدئ':'Beginner','المستوى':'Level','ماذا ستتعلم':'What you’ll learn','ماذا تحصل':'What you get',
+'شهادة إتمام':'Certificate','باسمك، قابلة للتحقق':'In your name, verifiable','وصول دائم':'Lifetime access','شاهد متى ما تريد':'Watch anytime','ملفات وتمارين':'Files & exercises','لكل وحدة':'For every unit',
+'دعم عبر واتساب':'WhatsApp support','للأسئلة والاستفسارات':'For your questions','المدرّب':'Instructor','اسم المدرّب':'Instructor name','صورة حقيقية ونبذة قصيرة عن خبرته':'A real photo and a short bio',
+'الشهادة':'Certificate','شهادة إتمام':'Certificate of Completion','تشهد منصة طوّرني بأنّ':'Tawrni certifies that','أتمّ بنجاح جميع دروس':'has successfully completed all lessons of',
+'تاريخ الإصدار':'Issue date','رقم التحقق':'Verification ID','أكمل الكورس للحصول عليها':'Finish the course to earn it','يمكن لأي جهة التحقق من الشهادة عبر رقمها على موقع طوّرني':'Anyone can verify this certificate by its ID on the Tawrni website',
+'اسمك هنا':'Your name here','مجاني':'Free','السعر':'Price','اشترك الآن':'Enroll now','تحميل':'Download','مشاركة':'Share',
+'أهلاً بك من جديد':'Welcome back','أدخل رقم هاتفك وسنرسل لك رمز تحقق عبر واتساب.':'Enter your phone number and we’ll send you a verification code on WhatsApp.','رقم الهاتف':'Phone number',
+'إرسال الرمز':'Send code','أدخل الرمز':'Enter the code','أرسلنا رمزاً من 6 أرقام إلى':'We sent a 6-digit code to','للتجربة: اكتب أي 6 أرقام':'For testing: type any 6 digits','تحقق':'Verify','لم يصلك الرمز؟':'Didn’t get the code?','إعادة الإرسال':'Resend',
+'كم ساعة يمكنك أن تخصص يومياً؟':'How many hours can you give each day?','أقل من ساعتين':'Less than two hours','من ساعتين إلى أربع':'Two to four hours','أكثر من أربع ساعات':'More than four hours',
+'هل لديك مبلغ تبدأ به؟':'Do you have money to start with?','لا، أريد البدء بدون رأس مال':'No, I want to start without capital','مبلغ بسيط (100 إلى 500$)':'A small amount ($100 to $500)','أكثر من 500$':'More than $500',
+'هل تشعر بالراحة أمام الكاميرا؟':'Are you comfortable on camera?','نعم، تماماً':'Yes, totally','أحياناً':'Sometimes','لا، أفضّل البقاء خلفها':'No, I prefer to stay behind it',
+'ما الذي يجذبك أكثر؟':'What attracts you most?','الأرقام والتحليل':'Numbers and analysis','الإبداع والتصميم':'Creativity and design','الإقناع والتفاوض':'Persuasion and negotiation','التقنية والأدوات الجديدة':'Tech and new tools',
+'كيف تتعامل مع المخاطرة؟':'How do you handle risk?','أتقبلها إذا كان الربح يستحق':'I accept it if the reward is worth it','مخاطرة محسوبة فقط':'Calculated risk only','أفضّل دخلاً ثابتاً ومضموناً':'I prefer a steady, secure income',
+'ما الأجهزة التي لديك؟':'What devices do you have?','هاتف فقط':'Just a phone','لابتوب أو حاسوب':'A laptop or computer','ما هدفك الأساسي؟':'What’s your main goal?','دخل سريع بأقرب وقت':'Quick income as soon as possible',
+'بناء مشروعي الخاص':'Building my own business','تطوير عملي الحالي':'Growing my current work','استثمار أموالي وتنميتها':'Investing and growing my money',
+'كم تستخدم أدوات الذكاء الاصطناعي مثل ChatGPT؟':'How much do you use AI tools like ChatGPT?','لم أستخدمها أبداً':'Never','أستخدمها قليلاً':'A little','أستخدمها كثيراً':'A lot',
+'لو عندك ساعة فراغ، ماذا تفعل؟':'With a free hour, what do you do?','أتابع الأسواق والتحليلات':'Follow markets and analysis','أصمم أو أعدّل فيديو':'Design or edit a video','أتصفح تيك توك وإنستغرام':'Scroll TikTok and Instagram',
+'أجرّب تطبيقات وأدوات جديدة':'Try new apps and tools','أبيع وأشتري أشياء':'Buy and sell things','اكتب اسمك':'Enter your name','أدخل رقماً عراقياً صحيحاً، مثل 07701234567':'Enter a valid Iraqi number, e.g. 07701234567',
+'رقم البطاقة':'Card number','تاريخ الانتهاء':'Expiry date','نموذج تجريبي، لا تكتب بيانات بطاقة حقيقية':'Demo only. Don’t enter real card details.','بطاقة بنكية':'Bank card','أكّد الدفع':'Confirm payment',
+'أدخل الرمز الذي وصلك من زين كاش.':'Enter the code you received from ZainCash.','نموذج تجريبي، اضغط تأكيد':'Demo only. Tap confirm.','باقة كل المجالات':'All-fields bundle','خصم الباقة':'Bundle discount',
+'صارت كل المجالات متاحة لك. أرسلنا الفاتورة على واتساب.':'All fields are now unlocked. We sent your invoice on WhatsApp.','ملخص الدرس.pdf':'Lesson summary.pdf','تمرين تطبيقي.pdf':'Practice exercise.pdf','قالب جاهز للاستخدام':'Ready-to-use template',
+'تُحفظ ملاحظاتك تلقائياً':'Your notes are saved automatically','اكتب ملاحظاتك عن هذا الدرس…':'Write your notes on this lesson…','مراجعة':'Review','لم تشترك في أي كورس بعد':'You haven’t enrolled in any course yet',
+'ابدأ بالاختبار، ونرشح لك المجال الأنسب.':'Start with the quiz and we’ll recommend the best field for you.','شهادة لكل كورس تكمله':'A certificate for every course you finish','باسمك، وبرقم تحقق فريد':'In your name, with a unique ID',
+'أكملت كل كورساتك':'You finished all your courses','لم تكمل أي كورس بعد':'You haven’t finished a course yet','متأكد من حذف حسابك؟':'Delete your account?','سيتم حذف بياناتك وتقدّمك وشهاداتك نهائياً.':'Your data, progress and certificates will be permanently deleted.','نعم، احذف حسابي':'Yes, delete my account',
+'أدخل رقماً عراقياً صحيحاً يبدأ بـ07':'Enter a valid Iraqi number starting with 07','أكملت الكورس! شهادتك جاهزة':'Course complete! Your certificate is ready','الشروط وسياسة الخصوصية':'Terms and privacy policy','الكود غير صالح':'Invalid code',
+'بدأ التحميل':'Download started','بدأ تحميل الشهادة PDF':'Certificate PDF download started','تم تسجيل الدخول':'Logged in','تم نسخ رابط التحقق':'Verification link copied','تم نسخ رابط المجال':'Field link copied','تم نسخ رابط النتيجة':'Result link copied',
+'حصلت على وسام «أول خطوة»':'You earned the “First step” badge','الإشعارات مفعّلة':'Notifications are on','لا توجد إشعارات جديدة':'No new notifications','لا توجد فواتير بعد':'No invoices yet','هنا يشتغل الفيديو':'The video plays here','يفتح محادثة واتساب مع الدعم':'Opens a WhatsApp chat with support',
+'أساسيات الأسواق والتحليل وإدارة المخاطر، بطريقة واضحة ومسؤولة.':'Market basics, analysis and risk management, taught clearly and responsibly.',
+'كيف توصل أي منتج أو خدمة إلى الناس المناسبين وتقنعهم بالشراء.':'How to get any product or service to the right people and convince them to buy.',
+'كيف تبيع بثقة، وترد على الاعتراضات، وتُغلق الصفقة.':'How to sell with confidence, handle objections and close the deal.',
+'اجعل الذكاء الاصطناعي يعمل معك: يوفر وقتك ويضاعف إنتاجك.':'Make AI work for you: save time and multiply your output.',
+'إدارة إعلانات ميتا وتيك توك للمتاجر والشركات بأقل تكلفة.':'Run Meta and TikTok ads for shops and businesses at the lowest cost.',
+'افتح متجرك الإلكتروني: من اختيار المنتج حتى التوصيل.':'Open your online store: from choosing the product to delivery.',
+'ابنِ جمهوراً وحوّله إلى مصدر دخل.':'Build an audience and turn it into income.','مهارة عليها طلب كبير، وتبدأ بها من هاتفك.':'A skill in high demand that you can start from your phone.',
+'صمّم منشورات وهويات احترافية حتى لو بدأت من الصفر.':'Design professional posts and brand identities, even from zero.','كل متجر يحتاج من يدير حساباته، ويمكن أن تكون أنت.':'Every shop needs someone to run its accounts, and that can be you.',
+'ابنِ مواقع وتطبيقات بدون كتابة كود.':'Build websites and apps without writing code.','خدمة مطلوبة وسعرها مرتفع: اجعل أعمال الشركات تسير تلقائياً.':'A well-paid service in demand: make businesses run on autopilot.',
+'كيف تجد العملاء، وتسعّر عملك، وتستلم أموالك في العراق.':'How to find clients, price your work and get paid in Iraq.',
+'أساسيات الأسواق':'Market basics','التحليل الفني والأساسي':'Technical and fundamental analysis','إدارة رأس المال والمخاطر':'Capital and risk management','نفسية المتداول وخطة التداول':'Trader psychology and trading plan',
+'فهم العميل والسوق':'Understanding the customer and market','صياغة العرض والعلامة':'Crafting the offer and brand','التسويق عبر السوشيال ميديا':'Social media marketing','قياس النتائج وتحسينها':'Measuring and improving results',
+'نفسية الشراء':'Buyer psychology','الرد على الاعتراضات':'Handling objections','إغلاق الصفقة':'Closing the deal','البيع عبر واتساب والرسائل':'Selling on WhatsApp and DMs',
+'كتابة الأوامر الصحيحة':'Writing the right prompts','الذكاء الاصطناعي في الكتابة':'AI for writing','الصور والفيديو بالذكاء الاصطناعي':'AI images and video','أتمتة المهام اليومية':'Automating daily tasks',
+'إعلانات ميتا':'Meta ads','إعلانات تيك توك':'TikTok ads','استهداف الجمهور المناسب':'Targeting the right audience','قراءة الأرقام وخفض التكلفة':'Reading the numbers and cutting costs',
+'اختيار المنتج الرابح':'Picking a winning product','الاستيراد والتوريد':'Importing and sourcing','بناء المتجر':'Building the store','الشحن والدفع عند الاستلام':'Shipping and cash on delivery',
+'اختيار المجال المناسب':'Choosing the right niche','كتابة النص':'Scriptwriting','التصوير بالهاتف':'Filming with your phone','تحويل المتابعين إلى دخل':'Turning followers into income',
+'أساسيات المونتاج':'Editing basics','CapCut وأدوات الذكاء الاصطناعي':'CapCut and AI tools','مونتاج الريلز والإعلانات':'Editing reels and ads','بيع الخدمة للعملاء':'Selling the service to clients',
+'أساسيات التصميم':'Design basics','Canva وأدوات الذكاء الاصطناعي':'Canva and AI tools','المنشورات والهويات':'Posts and brand identities','بناء معرض أعمال':'Building a portfolio',
+'خطة المحتوى الشهرية':'Monthly content plan','إدارة الحسابات باحتراف':'Managing accounts professionally','التعامل مع العملاء':'Working with clients','تسعير الخدمة':'Pricing the service',
+'بناء موقع في دقائق':'A website in minutes','صفحات الهبوط':'Landing pages','تطبيقات بسيطة بدون برمجة':'Simple no-code apps','بيع الخدمة للشركات':'Selling the service to businesses',
+'روبوت محادثة لواتساب وإنستغرام':'WhatsApp and Instagram chatbots','أدوات n8n وMake':'n8n and Make tools','أتمتة أعمال الشركات':'Automating business work','تسعير المشاريع':'Pricing projects',
+'بناء ملف احترافي':'Building a professional profile','منصات العمل الحر':'Freelance platforms','الوصول إلى العملاء':'Reaching clients','استلام الأموال في العراق':'Getting paid in Iraq'
+};
+const ENR=[
+[/^مرحباً (.+)$/,m=>`Hi ${m[1]}`],[/^(\d+) (?:درساً|دروس)$/,m=>`${m[1]} lessons`],[/^(\d+) كورساً$/,m=>`${m[1]} courses`],[/^(\d+) مجالاً$/,m=>`${m[1]} fields`],
+[/^وفّر (\d+)%$/,m=>`Save ${m[1]}%`],[/^(\d+) من (\d+)$/,m=>`${m[1]} of ${m[2]}`],[/^السؤال (\d+)$/,m=>`Question ${m[1]}`],
+[/^(.*)، هذا مجالك$/,m=>m[1]?`${m[1]}, this is your field`:'This is your field'],[/^تفاصيل المجال · (.+)$/,m=>`Field details · ${m[1]}`],
+[/^يضاعف نتائجك في (.+)$/,m=>`Boosts your results in ${tr(m[1])}`],[/^(\d+) درساً · شهادة$/,m=>`${m[1]} lessons · Certificate`],[/^ادفع (.+)$/,m=>`Pay ${m[1]}`],[/^تأكيد ودفع (.+)$/,m=>`Confirm & pay ${m[1]}`],
+[/^صار (.+) متاحاً لك\. أرسلنا الفاتورة على واتساب\.$/,m=>{const j=joinNames(m[1]);return `${j} ${j.includes(' and ')?'are':'is'} now unlocked. We sent your invoice on WhatsApp.`}],
+[/^قيد التعلم \((\d+)\)$/,m=>`In progress (${m[1]})`],[/^مكتملة \((\d+)\)$/,m=>`Completed (${m[1]})`],[/^(\d+) من (\d+) درساً$/,m=>`${m[1]} of ${m[2]} lessons`],
+[/^(\d+)% مكتمل$/,m=>`${m[1]}% complete`],[/^(\d+)% من الكورس$/,m=>`${m[1]}% of the course`],[/^(.+) · الدرس (\d+) من (\d+)$/,m=>`${tr(m[1])} · Lesson ${m[2]} of ${m[3]}`],
+[/^الوحدة (\d+): (.+)$/,m=>`Unit ${m[1]}: ${tr(m[2])}`],[/^(\d+) د$/,m=>`${m[1]} min`],[/^(\d+) (?:يوم|أيام) متتالية$/,m=>`${m[1]}-day streak`],
+[/^أكمل الكورس للحصول عليها · (\d+)%$/,m=>`Finish the course to earn it · ${m[1]}%`],[/^(\d+) ساعات$/,m=>`${m[1]} hours`],[/^(\d+) وحدات$/,m=>`${m[1]} units`],
+[/^(\d+) دروس · (\d+) دقيقة$/,m=>`${m[1]} lessons · ${m[2]} min`],[/^(\d+) درساً · (\d+) ساعات تعليمية$/,m=>`${m[1]} lessons · ${m[2]} learning hours`],
+[/^مقدمة: (.+)$/,m=>`Intro: ${tr(m[1])}`],[/^تطبيق عملي: (.+)$/,m=>`Practice: ${tr(m[1])}`],[/^(.+) · الجزء (\d+)$/,m=>`${tr(m[1])} · Part ${m[2]}`],
+[/^لا توجد نتائج لـ "(.*)"$/,m=>`No results for "${m[1]}"`]
+];
+function joinNames(s){const t=s.split(' و'),out=[];let i=0;while(i<t.length){let j=t.length;for(;j>i;j--){const c=t.slice(i,j).join(' و');if(EN[c]){out.push(EN[c]);break}}if(j===i){out.push(t[i]);j=i+1}i=j}return out.join(' and ')}
+function tr(s){if(EN[s])return EN[s];for(const [r,f] of ENR){const m=s.match(r);if(m)return f(m)}return s}
+
 const APP=true;
 {
 const P={
@@ -506,7 +619,7 @@ target:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0zM17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 
 tagp:'M9 14l6-6M9.5 8.5h.01M14.5 13.5h.01M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z',
 img:'M4 4h16v16H4zM4 16l5-5 4 4 3-3 4 4M15 9h.01'
 };
-const ic=(n,s)=>`<svg class="i" viewBox="0 0 24 24"${s?` style="width:${s}px;height:${s}px"`:''}><path d="${P[n]}"/></svg>`;
+const ic=(n,s)=>`<svg class="i${['back','fwd','logout'].includes(n)?' fl':''}" viewBox="0 0 24 24"${s?` style="width:${s}px;height:${s}px"`:''}><path d="${P[n]}"/></svg>`;
 
 const F={
 trading:{t:'التداول',tf:'التداول',p:200,l:24,h:9,c:'#16A34A',lv:'مبتدئ إلى متوسط',d:'أساسيات الأسواق والتحليل وإدارة المخاطر، بطريقة واضحة ومسؤولة.',u:['أساسيات الأسواق','التحليل الفني والأساسي','إدارة رأس المال والمخاطر','نفسية المتداول وخطة التداول']},
@@ -553,8 +666,13 @@ function course(k){
  return COURSE[k]={units,all:units.flatMap(u=>u.ls)};
 }
 
+/* i18n */
+const ARX=/[\u0600-\u06FF]/;
+function loc(root){if(S.lang!=='en'||!root)return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentNode.closest('.lg-l,.lg-d,.lg,svg,.nm')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});const ns=[];let n;while(n=w.nextNode())ns.push(n);
+ ns.forEach(n=>{const v=n.nodeValue,t=v.trim();if(!t||!ARX.test(t))return;const r=tr(t);if(r!==t)n.nodeValue=v.replace(t,r)});
+ root.querySelectorAll('[placeholder]').forEach(e=>{if(ARX.test(e.placeholder))e.placeholder=tr(e.placeholder)})}
 /* state */
-const S={theme:'light',stack:[{s:'splash'}],tab:'home',name:'',phone:'',owned:{},quiz:{i:0,ans:[]},result:null,cart:null,pay:'zain',pstep:0,filter:'all',q:'',cur:null,ptab:'ls',mtab:'on',quizDone:false,notes:{},lead:{n:'',w:'',e:{}},login:{ph:'',step:0,code:''},open:0};
+const S={lang:'ar',theme:'light',stack:[{s:'splash'}],tab:'home',name:'',phone:'',owned:{},quiz:{i:0,ans:[]},result:null,cart:null,pay:'zain',pstep:0,filter:'all',q:'',cur:null,ptab:'ls',mtab:'on',quizDone:false,notes:{},lead:{n:'',w:'',e:{}},login:{ph:'',step:0,code:''},open:0};
 const cur=()=>S.stack[S.stack.length-1];
 const isOwned=k=>!!S.owned[k];
 const prog=k=>{const o=S.owned[k];if(!o)return 0;return Math.round(o.done.length/course(k).all.length*100)};
@@ -571,7 +689,7 @@ const SC={};
 SC.splash=()=>`<div class="splash"><div><div class="lg">${LOGO.D}</div><div class="en">Tawrn<b>i</b></div><div class="tg">طوّر نفسك من بيتك</div></div></div>`;
 SC.welcome=()=>{
  const pos=[[8,16,'trading'],[68,14,'ai'],[78,44,'marketing'],[4,50,'design'],[64,76,'ecom'],[14,80,'video'],[38,10,'sales']];
- return `<div class="wel"><div class="orbit">${pos.map(([x,y,k],i)=>`<div class="t" style="left:${x}%;top:${y}%;background:${F[k].c};animation-delay:${-i*.8}s;opacity:.92">${ic(k)}</div>`).join('')}<div class="core">${LOGO.I}</div></div>
+ return `<div class="wel"><button class="lchip" onclick="A.lang(S.lang==='en'?'ar':'en')">${ic('globe',16)} ${S.lang==='en'?'عربي':'English'}</button><div class="orbit">${pos.map(([x,y,k],i)=>`<div class="t" style="left:${x}%;top:${y}%;background:${F[k].c};animation-delay:${-i*.8}s;opacity:.92">${ic(k)}</div>`).join('')}<div class="core">${LOGO.I}</div></div>
  <div class="txt"><h1>تعلّم مهارة <b>تفتح لك باب الدخل</b>، من بيتك</h1><p>13 مجالاً عملياً، واختبار قصير يحدد لك من أين تبدأ.</p>
  <button class="btn" onclick="A.go('home',1)">ابدأ الآن</button><button class="lnk" onclick="A.go('login')">لديّ حساب؟ <b style="color:#E9A93A">تسجيل الدخول</b></button></div></div>`};
 SC.login=()=>{const L=S.login;
@@ -630,7 +748,7 @@ SC.qintro=()=>{
  <button class="btn" onclick="A.startQuiz()">لنبدأ</button></div>`};
 SC.quiz=()=>{const i=S.quiz.i,q=Q[i],sel=S.quiz.ans[i];
  return `<div class="qhead"><div class="row"><button class="ibtn" onclick="A.qBack()">${ic('back')}</button><span class="cnt">${i+1} من ${Q.length}</span><button class="ibtn" onclick="A.back()">${ic('logout',18).replace(P.logout,'M18 6L6 18M6 6l12 12')}</button></div><div class="bar"><i style="width:${(i)/Q.length*100}%"></i></div></div>
- <div class="qbody"><span class="tag">السؤال ${i+1}</span><h2>${q.q}</h2>${q.o.map((o,j)=>`<button class="card opt ${sel===j?'sel':''}" onclick="A.pick(${j})"><span class="k">${'أبجدهـ'[j]}</span>${o[0]}</button>`).join('')}</div>`};
+ <div class="qbody"><span class="tag">السؤال ${i+1}</span><h2>${q.q}</h2>${q.o.map((o,j)=>`<button class="card opt ${sel===j?'sel':''}" onclick="A.pick(${j})"><span class="k">${(S.lang==='en'?'ABCDE':'أبجده')[j]}</span>${o[0]}</button>`).join('')}</div>`};
 SC.lead=()=>{const L=S.lead;
  return `<div class="topbar"><button class="ibtn" onclick="A.qBack()">${ic('back')}</button><span></span></div>
  <div class="lead"><div class="gift">${ic('gift')}</div><h1>نتيجتك جاهزة!</h1><p>أخبرنا باسمك ورقم واتساب، لنرسل لك النتيجة وخطة البداية.</p>
@@ -701,7 +819,7 @@ SC.player=()=>{const {k,i}=S.cur,f=F[k],c=course(k),l=c.all[i],o=S.owned[k],done
  <div style="height:30px"></div></div>`};
 
 const BADGES=[['flame','أول خطوة','أكمل أول درس',()=>totalDone()>=1],['target','عرفت طريقي','أكمل اختبار المجالات',()=>S.quizDone],['book','أول كورس','اشترك في كورس',()=>Object.keys(S.owned).length>0],['layers','10 دروس','أكمل 10 دروس',()=>totalDone()>=10],['award','أول شهادة','أكمل كورساً كاملاً',()=>certs().length>0],['star','متعلّم مستمر','تعلّم 7 أيام متتالية',()=>false]];
-SC.ach=()=>{const ks=Object.keys(S.owned);const days=['س','ح','ن','ث','ر','خ','ج'];const st=Math.min(totalDone(),7);
+SC.ach=()=>{const ks=Object.keys(S.owned);const days=S.lang==='en'?['Sa','Su','Mo','Tu','We','Th','Fr']:['س','ح','ن','ث','ر','خ','ج'];const st=Math.min(totalDone(),7);
  return `<div class="topbar" style="padding-top:10px"><h2 style="font-size:22px">إنجازاتي</h2></div>
  <div class="stat3">${[[totalDone(),'درس مكتمل'],[ks.length,'كورس'],[certs().length,'شهادة']].map(([n,t])=>`<div class="card"><b>${n}</b><span>${t}</span></div>`).join('')}</div>
  <div class="streak"><div class="fl">${ic('flame',26)}</div><div><b class="rx" style="font-size:16px">${st} ${st===1?'يوم':'أيام'} متتالية</b><p style="font-size:12.5px;color:#9FB0D6">تعلّم كل يوم ولو درساً واحداً</p><div class="days">${days.map((d,i)=>`<i class="${i<st?'on':''}">${d}</i>`).join('')}</div></div></div>
@@ -717,12 +835,12 @@ SC.cert=({k})=>{const done=prog(k)===100;const d=new Date();const ds=`${d.getDat
  <div class="ft"><div>تاريخ الإصدار<b>${ds}</b><span style="display:block;margin-top:6px">رقم التحقق</span><b>TWR-${k.slice(0,3).toUpperCase()}-${(d.getFullYear()%100)}${String(KEYS.indexOf(k)+1).padStart(2,'0')}-4821</b></div><div class="seal">${LOGO.I}</div></div></div>
  <div class="pad" style="margin-top:18px;display:flex;gap:10px">${done?`<button class="btn" onclick="A.toast('بدأ تحميل الشهادة PDF')">${ic('download',18)} تحميل</button><button class="btn sec" onclick="A.toast('تم نسخ رابط التحقق')">${ic('share',18)} مشاركة</button>`:`<button class="btn sec" onclick="A.back()">أكمل الكورس للحصول عليها</button>`}</div>
  <p class="note" style="margin-top:12px">يمكن لأي جهة التحقق من الشهادة عبر رقمها على موقع طوّرني</p>`};
-SC.me=()=>{const nm=S.name||'ضيف';
+SC.me=()=>{const nm=S.name||(S.lang==='en'?'Guest':'ضيف');
  return `<div class="topbar" style="padding-top:10px"><h2 style="font-size:22px">حسابي</h2></div>
  <div class="prof"><div class="av">${esc(nm.trim()[0]||'ط')}</div><div><h2>${esc(nm)}</h2><p class="mut" dir="ltr" style="text-align:right;font-size:13.5px">${S.phone?'+964 '+esc(S.phone.replace(/^0/,'')):'لم تسجّل بعد'}</p></div></div>
  <div class="h-sec pad" style="padding:0 20px"><h3 style="font-size:15px">التفضيلات</h3></div>
  <div class="card menu"><div><span class="mi">${ic('moon')}</span>المظهر<div class="tseg">${[['light','فاتح'],['dark','غامق'],['auto','تلقائي']].map(([v,t])=>`<button class="${(S.tpref||S.theme)===v?'on':''}" onclick="A.theme('${v}')">${t}</button>`).join('')}</div></div>
- <button onclick="A.toast('الإنجليزية قريباً')"><span class="mi">${ic('globe')}</span>اللغة<span class="v">العربية ${ic('fwd',16)}</span></button>
+ <div><span class="mi">${ic('globe')}</span>اللغة<div class="tseg" dir="ltr"><button class="${S.lang==='en'?'on':''}" onclick="A.lang('en')">English</button><button class="${S.lang==='ar'?'on':''}" onclick="A.lang('ar')">عربي</button></div></div>
  <button onclick="A.toast('الإشعارات مفعّلة')"><span class="mi">${ic('bell')}</span>الإشعارات<span class="v">مفعّلة ${ic('fwd',16)}</span></button></div>
  <div class="h-sec pad" style="padding:0 20px"><h3 style="font-size:15px">الحساب</h3></div>
  <div class="card menu"><button onclick="A.tab('mine')"><span class="mi">${ic('book')}</span>كورساتي<span class="v">${Object.keys(S.owned).length} ${ic('fwd',16)}</span></button>
@@ -741,13 +859,13 @@ const sbar=lt=>`<div class="sb ${lt?'lt':''}"><span>9:41</span><span class="ic">
 function screenHTML(st,theme){
  const s=st.s,full=s==='splash'||s==='welcome';const tabbed=TABS.includes(s);const isPl=s==='player';
  const body=SC[s](st.p||{});
- return `<div class="ph ${theme==='dark'?'dark':''}">${full?`<div style="position:absolute;inset:0">${body}</div>${sbar(1)}`:isPl?`<div style="background:#0A1022">${sbar(1)}</div>${body}`:`${sbar(0)}<div class="scr" id="scr">${body}</div>`}${tabbed?nav():''}<div class="toast" id="toast"></div></div>`}
+ return `<div class="ph ${theme==='dark'?'dark':''}" dir="${S.lang==='en'?'ltr':'rtl'}" lang="${S.lang}">${full?`<div style="position:absolute;inset:0">${body}</div>${sbar(1)}`:isPl?`<div style="background:#0A1022">${sbar(1)}</div>${body}`:(()=>{const k=body.lastIndexOf('<div class="buy">');const m=k<0?body:body.slice(0,k),b=k<0?'':body.slice(k);return `${sbar(0)}<div class="scr" id="scr">${m}</div>${b}`})()}${tabbed?nav():''}<div class="toast" id="toast"></div></div>`}
 
 /* ===== actions ===== */
 let splashT;
 const A={
  render(keep){const st=cur();const old=$('#scr');const y=keep&&old?old.scrollTop:0;
-  $('#stage').innerHTML=`<div class="frame live">${screenHTML(st,S.theme)}</div>`;
+  $('#stage').innerHTML=`<div class="frame live">${screenHTML(st,S.theme)}</div>`;loc($('#stage'));
   const n=$('#scr');if(n)n.scrollTop=y;
   if(st.s==='splash'){clearTimeout(splashT);splashT=setTimeout(()=>{if(cur().s==='splash'){S.stack=[{s:S.started?'home':'welcome'}];S.tab='home';A.render()}},1900)}
   document.querySelectorAll('#jump button').forEach(b=>b.style.outline=b.dataset.s===st.s?'1.5px solid #E9A93A':'')},
@@ -755,8 +873,8 @@ const A={
  back(){if(S.stack.length>1)S.stack.pop();else S.stack=[{s:S.tab}];A.render()},
  home(){S.tab='home';S.stack=[{s:'home'}];A.render()},
  tab(t){S.tab=t;S.stack=[{s:t}];A.render()},
- toast(m){const t=$('#toast');if(!t)return;t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2000)},
- search(v){S.q=v;$('#grid').innerHTML=gridHTML()},
+ toast(m){const t=$('#toast');if(!t)return;t.textContent=S.lang==='en'?tr(m):m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2000)},
+ search(v){S.q=v;$('#grid').innerHTML=gridHTML();loc($('#grid'))},
  filter(v){S.filter=v;A.render(1)},
  unit(i){S.open=S.open===i?-1:i;A.render(1)},
  loginNext(){const v=S.login.ph.replace(/\s/g,'');if(!/^0?7\d{9}$/.test(v)){A.toast('أدخل رقماً عراقياً صحيحاً يبدأ بـ07');return}S.login.step=1;S.login.code='';A.render();setTimeout(()=>{const o=$('#otp');o&&o.focus()},50)},
@@ -787,11 +905,12 @@ const A={
   if(totalDone()===1)A.toast('حصلت على وسام «أول خطوة»');
   if(i<n-1)S.cur.i=i+1}A.render(1)},
  theme(v){S.tpref=v;S.theme=v==='auto'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):v;syncTheme();A.render(1)},
+ lang(v){S.lang=v;A.render(1)},
  support(){const u='https://wa.me/';if(APP&&window.Capacitor){window.open(u,'_system')}else A.toast('يفتح محادثة واتساب مع الدعم')},
  delAcc(){const ok=$('#scr').querySelector('.del');if(ok){A.logout();return}
   const m=document.createElement('div');m.className='card del';m.style.cssText='margin:14px 20px;padding:16px;border-color:#E11D48';
   m.innerHTML='<b class="rx" style="color:var(--head)">متأكد من حذف حسابك؟</b><p class="mut" style="font-size:13px;margin:6px 0 12px">سيتم حذف بياناتك وتقدّمك وشهاداتك نهائياً.</p><button class="btn" style="background:#E11D48;color:#fff;height:46px" onclick="A.delAcc()">نعم، احذف حسابي</button>';
-  [...$('#scr').querySelectorAll('.menu')].pop().after(m);m.scrollIntoView({behavior:'smooth'})},
+  [...$('#scr').querySelectorAll('.menu')].pop().after(m);loc(m);m.scrollIntoView({behavior:'smooth'})},
  logout(){S.started=false;S.name='';S.phone='';S.owned={};S.result=null;S.quizDone=false;S.lead={n:'',w:'',e:{}};S.login={ph:'',step:0,code:''};S.stack=[{s:'welcome'}];S.tab='home';A.render()}
 };
 window.A=A;window.S=S;
@@ -813,7 +932,7 @@ function board(){const snap=JSON.stringify(S);sample();
  const tabOf={home:'home',mine:'mine',ach:'ach',me:'me'};
  const html=BOARD.map(([s,t,d])=>{S.tab=tabOf[s]||'home';return `<div class="bcell"><div class="fz"><div class="frame">${screenHTML({s,p:PARAMS[s]},S.theme)}</div></div><div class="bt">${t}</div><div class="bs">${d}</div></div>`}).join('');
  const keepTheme=S.theme;Object.assign(S,JSON.parse(snap));S.theme=keepTheme;
- $('#stage').innerHTML=`<div class="board"><h2>كل شاشات التطبيق</h2><p>${BOARD.length} شاشة في رحلة المستخدم، من أول فتح للتطبيق حتى الشهادة.</p><div class="bgrid">${html}</div></div>`}
+ const _b=`<div class="board"><h2>كل شاشات التطبيق</h2><p>${BOARD.length} شاشة في رحلة المستخدم، من أول فتح للتطبيق حتى الشهادة.</p><div class="bgrid">${html}</div></div>`;$('#stage').innerHTML=_b;loc($('#stage'))}
 
 /* ===== panel ===== */
 let mode='app';
@@ -831,12 +950,12 @@ function setMode(m){mode=m;document.querySelectorAll('#modeSeg button').forEach(
 $('#modeSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setMode(b.dataset.m)});
 $('#themeSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.theme=b.dataset.t;S.tpref=b.dataset.t;syncTheme();mode==='app'?A.render(1):board()});
 const KEY='tawrni.v1';
-function save(){if(!APP)return;try{localStorage.setItem(KEY,JSON.stringify({name:S.name,phone:S.phone,owned:S.owned,result:S.result,quizDone:S.quizDone,notes:S.notes,tpref:S.tpref||'auto',started:true}))}catch(e){}}
+function save(){if(!APP)return;try{localStorage.setItem(KEY,JSON.stringify({name:S.name,phone:S.phone,owned:S.owned,result:S.result,quizDone:S.quizDone,notes:S.notes,tpref:S.tpref||'auto',lang:S.lang,started:true}))}catch(e){}}
 function sysDark(){return matchMedia('(prefers-color-scheme: dark)').matches}
 if(APP){
  document.body.classList.add('app');
  let d={};try{d=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
- Object.assign(S,{name:d.name||'',phone:d.phone||'',owned:d.owned||{},result:d.result||null,quizDone:!!d.quizDone,notes:d.notes||{},tpref:d.tpref||'auto'});
+ Object.assign(S,{lang:d.lang||'ar',name:d.name||'',phone:d.phone||'',owned:d.owned||{},result:d.result||null,quizDone:!!d.quizDone,notes:d.notes||{},tpref:d.tpref||'auto'});
  S.theme=S.tpref==='auto'?(sysDark()?'dark':'light'):S.tpref;syncTheme();
  S.started=!!d.started;
  matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if(S.tpref==='auto'){S.theme=sysDark()?'dark':'light';syncTheme();A.render(1)}});
